@@ -4,3 +4,8 @@ Articles/
 # Служебные файлы Obsidian, которые меняются при каждом открытии.
 .obsidian/workspace*.json
 .trash/
+
+# Прототип: веса моделей (29 МБ, переобучаются за минуты), кэш Python и журнал установки окружения.
+prototype/runs/
+prototype/__pycache__/
+prototype/env_create.log

@@ -1,0 +1,79 @@
+{
+ "wait_600": {
+  "start": {
+   "n": 122,
+   "miss": 0.0082,
+   "bias": -4.271,
+   "med_abs": 0.057,
+   "p90_abs": 0.392,
+   "within": 0.7541
+  },
+  "hit": {
+   "n": 134,
+   "miss": 0.0448,
+   "bias": -21.633,
+   "med_abs": 0.188,
+   "p90_abs": 0.809,
+   "within": 0.5597
+  },
+  "premature_wait": 1.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 2.1982,
+  "decisions": 1335.5,
+  "sec": 161
+ },
+ "hold_600": {
+  "start": {
+   "n": 127,
+   "miss": 0.0,
+   "bias": 0.052,
+   "med_abs": 0.053,
+   "p90_abs": 0.088,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 94,
+   "miss": 0.0,
+   "bias": 0.02,
+   "med_abs": 0.025,
+   "p90_abs": 0.057,
+   "within": 1.0
+  },
+  "release": {
+   "n": 256,
+   "miss": 0.0,
+   "bias": -11.23,
+   "med_abs": 0.041,
+   "p90_abs": 0.336,
+   "within": 0.8672
+  },
+  "premature_wait": 0.0039,
+  "premature_hold": 1.0,
+  "drift_wait_max": 0.1264,
+  "decisions": 1330.2,
+  "sec": 126
+ },
+ "wait_3600": {
+  "start": {
+   "n": 66,
+   "miss": 0.0152,
+   "bias": -998.945,
+   "med_abs": 0.744,
+   "p90_abs": 2768.427,
+   "within": 0.4545
+  },
+  "hit": {
+   "n": 62,
+   "miss": 0.1129,
+   "bias": -1188.491,
+   "med_abs": 6.747,
+   "p90_abs": 2841.594,
+   "within": 0.1129
+  },
+  "premature_wait": 1.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 2.8332,
+  "decisions": 3552.2,
+  "sec": 142
+ }
+}

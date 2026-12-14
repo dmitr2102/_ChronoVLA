@@ -1,0 +1,1 @@
+pausable {"start": {"n": 501, "miss": 0.0, "bias": 0.053, "med_abs": 0.044, "p90_abs": 0.111, "within": 1.0}, "hit": {"n": 523, "miss": 0.0, "bias": 0.035, "med_abs": 0.032, "p90_abs": 0.1, "within": 0.9866}, "premature_wait": 0.0088, "premature_hold": 0.0, "drift_wait_max": 0.1576, "decisions": 59.5, "sec": 18}

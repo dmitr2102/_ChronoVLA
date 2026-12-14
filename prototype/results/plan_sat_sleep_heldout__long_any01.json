@@ -1,0 +1,34 @@
+{
+ "long_any01": {
+  "start": {
+   "n": 28,
+   "miss": 0.0,
+   "bias": 0.053,
+   "med_abs": 0.054,
+   "p90_abs": 0.087,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 100,
+   "miss": 0.0,
+   "bias": 0.024,
+   "med_abs": 0.031,
+   "p90_abs": 0.071,
+   "within": 1.0
+  },
+  "release": {
+   "n": 128,
+   "miss": 0.0,
+   "bias": 0.049,
+   "med_abs": 0.048,
+   "p90_abs": 0.094,
+   "within": 1.0
+  },
+  "premature_wait": 0.0078,
+  "premature_start_role": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0358,
+  "decisions": 33.0,
+  "sec": 133
+ }
+}

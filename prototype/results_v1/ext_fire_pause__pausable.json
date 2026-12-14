@@ -1,0 +1,25 @@
+{
+ "pausable": {
+  "start": {
+   "n": 501,
+   "miss": 0.0,
+   "bias": 0.054,
+   "med_abs": 0.045,
+   "p90_abs": 0.111,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 523,
+   "miss": 0.0,
+   "bias": -0.056,
+   "med_abs": 0.451,
+   "p90_abs": 0.896,
+   "within": 0.2849
+  },
+  "premature_wait": 0.1289,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.1823,
+  "decisions": 59.9,
+  "sec": 18
+ }
+}

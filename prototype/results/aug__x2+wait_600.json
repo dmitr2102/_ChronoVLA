@@ -1,0 +1,58 @@
+{
+ "x2": {
+  "start": {
+   "n": 265,
+   "miss": 0.0,
+   "bias": 0.054,
+   "med_abs": 0.044,
+   "p90_abs": 0.115,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 247,
+   "miss": 0.0,
+   "bias": -0.001,
+   "med_abs": 0.047,
+   "p90_abs": 0.132,
+   "within": 0.9798
+  },
+  "release": {
+   "n": 389,
+   "miss": 0.0,
+   "bias": 0.057,
+   "med_abs": 0.047,
+   "p90_abs": 0.126,
+   "within": 1.0
+  },
+  "premature_wait": 0.4941,
+  "premature_start_role": 0.4189,
+  "premature_hold": 0.4859,
+  "drift_wait_max": 0.6097,
+  "decisions": 371.0,
+  "sec": 150
+ },
+ "wait_600": {
+  "start": {
+   "n": 122,
+   "miss": 0.0,
+   "bias": 0.021,
+   "med_abs": 0.047,
+   "p90_abs": 0.097,
+   "within": 0.9508
+  },
+  "hit": {
+   "n": 134,
+   "miss": 0.0,
+   "bias": -3.307,
+   "med_abs": 0.086,
+   "p90_abs": 0.402,
+   "within": 0.8134
+  },
+  "premature_wait": 0.9961,
+  "premature_start_role": 1.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 2.2741,
+  "decisions": 1335.5,
+  "sec": 272
+ }
+}

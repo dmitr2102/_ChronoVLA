@@ -1,0 +1,2 @@
+hit_dt02 {"hit": {"n": 1024, "miss": 0.001, "bias": 0.143, "med_abs": 0.102, "p90_abs": 0.357, "within": 0.9414}, "premature_wait": 0.0244, "premature_start_role": 0.0, "premature_hold": 0.0, "drift_wait_max": 0.1313, "decisions": 10.0, "sec": 4}
+hit_dt01 {"hit": {"n": 1024, "miss": 0.0, "bias": 0.02, "med_abs": 0.029, "p90_abs": 0.063, "within": 0.998}, "premature_wait": 0.0049, "premature_start_role": 0.0, "premature_hold": 0.0, "drift_wait_max": 0.0453, "decisions": 13.2, "sec": 8}

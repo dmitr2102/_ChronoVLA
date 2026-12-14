@@ -1,0 +1,162 @@
+{
+ "big_10min": {
+  "start": {
+   "n": 511,
+   "miss": 0.0,
+   "bias": 0.047,
+   "med_abs": 0.046,
+   "p90_abs": 0.088,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 513,
+   "miss": 0.0,
+   "bias": 0.02,
+   "med_abs": 0.028,
+   "p90_abs": 0.063,
+   "within": 0.9981
+  },
+  "release": {
+   "n": 790,
+   "miss": 0.0,
+   "bias": 0.051,
+   "med_abs": 0.052,
+   "p90_abs": 0.09,
+   "within": 1.0
+  },
+  "premature_wait": 0.0029,
+  "premature_start_role": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0525,
+  "decisions": 27.5,
+  "sec": 82
+ },
+ "big_1h": {
+  "start": {
+   "n": 511,
+   "miss": 0.0,
+   "bias": 0.05,
+   "med_abs": 0.05,
+   "p90_abs": 0.091,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 513,
+   "miss": 0.0,
+   "bias": 0.022,
+   "med_abs": 0.028,
+   "p90_abs": 0.065,
+   "within": 1.0
+  },
+  "release": {
+   "n": 790,
+   "miss": 0.0,
+   "bias": 0.052,
+   "med_abs": 0.053,
+   "p90_abs": 0.091,
+   "within": 1.0
+  },
+  "premature_wait": 0.002,
+  "premature_start_role": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0833,
+  "decisions": 30.1,
+  "sec": 123
+ },
+ "big_10h": {
+  "start": {
+   "n": 511,
+   "miss": 0.0,
+   "bias": 0.05,
+   "med_abs": 0.05,
+   "p90_abs": 0.091,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 513,
+   "miss": 0.0,
+   "bias": 0.02,
+   "med_abs": 0.027,
+   "p90_abs": 0.062,
+   "within": 1.0
+  },
+  "release": {
+   "n": 790,
+   "miss": 0.0,
+   "bias": 0.051,
+   "med_abs": 0.052,
+   "p90_abs": 0.091,
+   "within": 1.0
+  },
+  "premature_wait": 0.001,
+  "premature_start_role": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0472,
+  "decisions": 33.4,
+  "sec": 179
+ },
+ "big_week": {
+  "start": {
+   "n": 511,
+   "miss": 0.0,
+   "bias": 0.048,
+   "med_abs": 0.049,
+   "p90_abs": 0.089,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 513,
+   "miss": 0.0019,
+   "bias": 0.022,
+   "med_abs": 0.028,
+   "p90_abs": 0.065,
+   "within": 0.9922
+  },
+  "release": {
+   "n": 789,
+   "miss": 0.0,
+   "bias": 0.051,
+   "med_abs": 0.052,
+   "p90_abs": 0.091,
+   "within": 1.0
+  },
+  "premature_wait": 0.0,
+  "premature_start_role": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0276,
+  "decisions": 37.4,
+  "sec": 256
+ },
+ "big_hold_10h": {
+  "start": {
+   "n": 532,
+   "miss": 0.0,
+   "bias": 0.051,
+   "med_abs": 0.054,
+   "p90_abs": 0.089,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 466,
+   "miss": 0.0,
+   "bias": 0.016,
+   "med_abs": 0.028,
+   "p90_abs": 0.064,
+   "within": 1.0
+  },
+  "release": {
+   "n": 1024,
+   "miss": 0.0,
+   "bias": 0.049,
+   "med_abs": 0.049,
+   "p90_abs": 0.09,
+   "within": 1.0
+  },
+  "premature_wait": 0.0039,
+  "premature_start_role": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0517,
+  "decisions": 35.1,
+  "sec": 198
+ }
+}

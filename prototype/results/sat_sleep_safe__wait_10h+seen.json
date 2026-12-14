@@ -1,0 +1,58 @@
+{
+ "wait_10h": {
+  "start": {
+   "n": 35,
+   "miss": 0.0,
+   "bias": 0.061,
+   "med_abs": 0.062,
+   "p90_abs": 0.093,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 29,
+   "miss": 0.0,
+   "bias": 0.016,
+   "med_abs": 0.027,
+   "p90_abs": 0.052,
+   "within": 1.0
+  },
+  "premature_wait": 0.0156,
+  "premature_start_role": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0644,
+  "decisions": 30.6,
+  "sec": 10
+ },
+ "seen": {
+  "start": {
+   "n": 511,
+   "miss": 0.0,
+   "bias": 0.053,
+   "med_abs": 0.045,
+   "p90_abs": 0.111,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 258,
+   "miss": 0.0,
+   "bias": 0.027,
+   "med_abs": 0.03,
+   "p90_abs": 0.082,
+   "within": 0.9961
+  },
+  "release": {
+   "n": 789,
+   "miss": 0.0,
+   "bias": 0.053,
+   "med_abs": 0.046,
+   "p90_abs": 0.112,
+   "within": 1.0
+  },
+  "premature_wait": 0.001,
+  "premature_start_role": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0884,
+  "decisions": 20.7,
+  "sec": 6
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "seen": {
+  "start": {
+   "n": 511,
+   "miss": 0.0,
+   "bias": 0.054,
+   "med_abs": 0.046,
+   "p90_abs": 0.114,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 258,
+   "miss": 0.0,
+   "bias": 0.024,
+   "med_abs": 0.024,
+   "p90_abs": 0.081,
+   "within": 1.0
+  },
+  "release": {
+   "n": 790,
+   "miss": 0.0,
+   "bias": 0.054,
+   "med_abs": 0.048,
+   "p90_abs": 0.112,
+   "within": 1.0
+  },
+  "premature_wait": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0,
+  "decisions": 0.0,
+  "sec": 1
+ },
+ "rate_slow": {
+  "start": {
+   "n": 265,
+   "miss": 0.0,
+   "bias": 0.15,
+   "med_abs": 0.152,
+   "p90_abs": 0.269,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 247,
+   "miss": 0.0,
+   "bias": 0.129,
+   "med_abs": 0.125,
+   "p90_abs": 0.251,
+   "within": 1.0
+  },
+  "release": {
+   "n": 389,
+   "miss": 0.0,
+   "bias": 0.153,
+   "med_abs": 0.153,
+   "p90_abs": 0.286,
+   "within": 1.0
+  },
+  "premature_wait": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0,
+  "decisions": 0.0,
+  "sec": 0
+ },
+ "hit_only": {
+  "hit": {
+   "n": 1024,
+   "miss": 0.0,
+   "bias": 0.023,
+   "med_abs": 0.024,
+   "p90_abs": 0.085,
+   "within": 1.0
+  },
+  "premature_wait": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0,
+  "decisions": 0.0,
+  "sec": 0,
+  "corr_err_dist": -0.054
+ },
+ "pausable": {
+  "start": {
+   "n": 501,
+   "miss": 0.0,
+   "bias": 0.054,
+   "med_abs": 0.047,
+   "p90_abs": 0.112,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 523,
+   "miss": 0.0,
+   "bias": 0.024,
+   "med_abs": 0.023,
+   "p90_abs": 0.088,
+   "within": 1.0
+  },
+  "premature_wait": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0,
+  "decisions": 0.0,
+  "sec": 0
+ },
+ "wait_600": {
+  "start": {
+   "n": 122,
+   "miss": 0.0,
+   "bias": 0.05,
+   "med_abs": 0.046,
+   "p90_abs": 0.092,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 134,
+   "miss": 0.0,
+   "bias": 0.012,
+   "med_abs": 0.022,
+   "p90_abs": 0.057,
+   "within": 1.0
+  },
+  "premature_wait": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0,
+  "decisions": 0.0,
+  "sec": 4
+ },
+ "hold_600": {
+  "start": {
+   "n": 127,
+   "miss": 0.0,
+   "bias": 0.052,
+   "med_abs": 0.053,
+   "p90_abs": 0.088,
+   "within": 1.0
+  },
+  "hit": {
+   "n": 94,
+   "miss": 0.0,
+   "bias": 0.022,
+   "med_abs": 0.024,
+   "p90_abs": 0.054,
+   "within": 1.0
+  },
+  "release": {
+   "n": 256,
+   "miss": 0.0,
+   "bias": 0.051,
+   "med_abs": 0.052,
+   "p90_abs": 0.089,
+   "within": 1.0
+  },
+  "premature_wait": 0.0,
+  "premature_hold": 0.0,
+  "drift_wait_max": 0.0,
+  "decisions": 0.0,
+  "sec": 4
+ }
+}

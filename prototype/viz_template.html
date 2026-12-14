@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Игрушечный мир: кто попадает в момент</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+  --series-5: #ee7fac; --series-6: #008a17; --series-7: #6a4ce2; --series-8: #ec4647;
+  --good: #0aac23; --critical: #dc3c3d; --lamp-red: #dc3c3d; --lamp-blue: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+    --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
+    --lamp-blue: #338ced;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+  --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
+  --lamp-blue: #338ced;
+}
+html, body { margin: 0; }
+body.viz-root { background: var(--page); color: var(--text-primary);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+h1 { font-size: 24px; line-height: 1.2; margin: 0 0 6px; font-weight: 650; }
+.lede { color: var(--text-secondary); margin: 0 0 20px; max-width: 78ch; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tabs button, .controls button, .controls select {
+  font: inherit; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { border-color: var(--text-primary); font-weight: 600; }
+.tabs button:focus-visible, .controls button:focus-visible, .controls select:focus-visible,
+.controls input:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.task { margin-bottom: 14px; }
+.task .ins { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; }
+.task .gloss { color: var(--text-secondary); margin-top: 4px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+.controls input[type=range] { flex: 1 1 260px; min-width: 180px; }
+.controls label { color: var(--text-secondary); }
+.now { font-variant-numeric: tabular-nums; margin: 0 0 14px; min-height: 1.45em; }
+.now b { font-weight: 600; }
+.panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.panel h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; display: flex; align-items: flex-start; gap: 8px; min-height: 2.9em; }
+.panel h3 .key { margin-top: 0.62em; }
+.key { flex: none; width: 18px; height: 0; border-top: 3px solid var(--text-secondary); border-radius: 2px; }
+.key.dashed { border-top: 2px dashed var(--text-secondary); }
+.panel canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 8px; }
+.outcome { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; }
+.outcome li { display: flex; gap: 6px; }
+.outcome .mark { flex: none; width: 1.2em; font-weight: 700; }
+.outcome .ok { color: var(--good); } .outcome .bad { color: var(--critical); }
+.agg { color: var(--text-secondary); font-size: 13px; margin: 6px 0 0; }
+.chart h2, .tablecard summary { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+.chart .sub { color: var(--text-secondary); font-size: 13px; margin: 0 0 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.plot { position: relative; }
+.plot canvas { display: block; width: 100%; height: 280px; cursor: crosshair; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  min-width: 190px; display: none; z-index: 2; }
+.tip .th { color: var(--text-secondary); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.tip .row { display: flex; align-items: center; gap: 6px; }
+.tip .row b { font-variant-numeric: tabular-nums; min-width: 3.2em; }
+.tip .row .nm { color: var(--text-secondary); }
+.tablecard { margin-top: 14px; }
+.tablecard summary { cursor: pointer; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-top: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 500; border-top: none; }
+.note { color: var(--text-secondary); font-size: 13px; margin-top: 14px; max-width: 90ch; }
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <h1>Игрушечный мир: кто попадает в момент</h1>
+  <p class="lede">Точечный робот на столе должен действовать в назначенный момент. Каждая панель — одна и та же задача,
+  решённая разным вариантом модели. Это записи настоящих прогонов обученных моделей, а не рисунок.</p>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Задача"></div>
+
+  <div class="card task">
+    <div class="ins" id="ins"></div>
+    <div class="gloss" id="gloss"></div>
+  </div>
+
+  <div class="controls">
+    <button id="play" type="button">Пауза</button>
+    <label for="speed">Скорость</label>
+    <select id="speed"></select>
+    <input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Время эпизода">
+  </div>
+  <p class="now" id="now"></p>
+
+  <div class="panels" id="panels"></div>
+
+  <div class="card chart">
+    <h2>Расстояние от стартовой точки</h2>
+    <p class="sub">В долях стороны стола, по времени эпизода. Наведите курсор, чтобы прочитать значения; щелчок переносит анимацию в этот момент.</p>
+    <div class="legend" id="legend"></div>
+    <div class="plot"><canvas id="chart"></canvas><div class="tip" id="tip"></div></div>
+  </div>
+
+  <details class="card tablecard">
+    <summary>Итоги в виде таблицы</summary>
+    <table id="table"></table>
+  </details>
+
+  <p class="note" id="note"></p>
+</main>
+
+<script>
+const DATA = /*DATA*/null;
+const SERIES = { ours: '--series-1', chunk: '--series-2', raw: '--series-3', ext: '--series-4', none: '--series-5',
+                 v1sleep: '--series-6', v2sleep: '--series-7', v2awake: '--series-8', oracle: '--text-secondary' };
+const $ = id => document.getElementById(id);
+const root = document.body;
+const num = (v, d = 2) => v.toFixed(d).replace('.', ',');
+let sc = null, t = 0, playing = true, speed = 1, last = null, hoverT = null, panelCtx = [];
+
+function theme() {
+  const cs = getComputedStyle(root), g = n => cs.getPropertyValue(n).trim();
+  const th = { surface: g('--surface-1'), page: g('--page'), ink: g('--text-primary'), ink2: g('--text-secondary'),
+               grid: g('--grid'), axis: g('--axis'), lampRed: g('--lamp-red'), lampBlue: g('--lamp-blue') };
+  for (const k in SERIES) th[k] = g(SERIES[k]);
+  return th;
+}
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function keyEl(run) {
+  const k = el('span', 'key' + (run.key === 'oracle' ? ' dashed' : ''));
+  k.style.borderTopColor = `var(${SERIES[run.key]})`;
+  return k;
+}
+function fit(canvas, cssH) {
+  const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = cssH || canvas.clientHeight;
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return [ctx, w, h];
+}
+function at(run, time) {             // interpolated position and sleep flag
+  const f = Math.max(0, Math.min(run.x.length - 1, time / sc.step)), i = Math.floor(f), j = Math.min(run.x.length - 1, i + 1), a = f - i;
+  return { x: run.x[i] + (run.x[j] - run.x[i]) * a, y: run.y[i] + (run.y[j] - run.y[i]) * a, asleep: run.sleep[i] === '1' };
+}
+const dist = (p) => Math.hypot(p.x - sc.home[0], p.y - sc.home[1]);
+
+function select(i) {
+  sc = DATA.scenarios[i];
+  t = 0; playing = true; hoverT = null; speed = sc.speed;
+  [...$('tabs').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  $('ins').textContent = sc.instruction;
+  $('gloss').textContent = sc.gloss;
+  $('seek').max = sc.tmax; $('seek').step = sc.step;
+  const sp = $('speed'); sp.replaceChildren();
+  for (const v of (sc.tmax > 120 ? [10, 30, 60, 120] : [0.5, 1, 2, 4])) {
+    const o = el('option', null, '×' + String(v).replace('.', ',')); o.value = v; sp.append(o);
+  }
+  sp.value = sc.speed;
+  for (const r of sc.runs) r.dist = r.x.map((x, k) => Math.hypot(x - sc.home[0], r.y[k] - sc.home[1]));
+  sc.ymax = Math.max(sc.d, ...sc.runs.map(r => Math.max(...r.dist))) * 1.12;
+
+  const panels = $('panels'); panels.replaceChildren(); panelCtx = [];
+  const legend = $('legend'); legend.replaceChildren();
+  const table = $('table'); table.replaceChildren();
+  const hr = el('tr'); for (const h of ['Вариант', 'Этот эпизод', 'Полная проверка']) hr.append(el('th', null, h)); table.append(hr);
+  for (const run of sc.runs) {
+    const card = el('div', 'card panel'), h = el('h3');
+    h.append(keyEl(run), el('span', null, run.name));
+    const cv = el('canvas'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Стол: ' + run.name);
+    const ul = el('ul', 'outcome');
+    for (const [ok, text] of run.outcome) {
+      const li = el('li');
+      li.append(el('span', 'mark ' + (ok === true ? 'ok' : ok === false ? 'bad' : ''), ok === true ? '✓' : ok === false ? '✕' : '·'),
+                el('span', null, text));
+      ul.append(li);
+    }
+    card.append(h, cv, ul, el('p', 'agg', run.agg));
+    panels.append(card); panelCtx.push([run, cv]);
+    const li = el('span'); li.append(keyEl(run), el('span', null, run.name)); legend.append(li);
+    const tr = el('tr');
+    tr.append(el('td', null, run.name),
+              el('td', null, run.outcome.map(o => (o[0] === true ? '✓ ' : o[0] === false ? '✕ ' : '') + o[1]).join('; ')),
+              el('td', null, run.agg));
+    table.append(tr);
+  }
+  $('note').textContent = 'Допуск по моменту: ' + num(sc.tol) + ' с (два шага управления плюс 0,05 с). ✓ — в допуске, ✕ — нет. ' +
+    'Один эпизод — это пример; надёжнее смотреть на строку «полная проверка» под каждой панелью.';
+  draw();
+}
+
+function drawPanel(run, cv, th) {
+  const [ctx, w] = fit(cv, cv.clientWidth), pad = 16, W = w - 2 * pad;
+  const X = x => pad + x * W, Y = y => pad + (1 - y) * W, col = th[run.key];
+  ctx.clearRect(0, 0, w, w);
+  ctx.fillStyle = th.page; ctx.fillRect(0, 0, w, w);
+  ctx.strokeStyle = th.axis; ctx.lineWidth = 1; ctx.strokeRect(pad + .5, pad + .5, W - 1, W - 1);
+  ctx.font = '11px system-ui, sans-serif'; ctx.textBaseline = 'middle';
+  if (sc.kind === 'hold') {
+    const lamps = [[pad + 14, th.lampRed, 'красная', sc.t_red, 'left'], [w - pad - 14, th.lampBlue, 'синяя', sc.t_blue, 'right']];
+    for (const [lx, c, name, ton, side] of lamps) {
+      const on = t >= ton;
+      ctx.beginPath(); ctx.arc(lx, pad + 14, 6, 0, 7);
+      ctx.lineWidth = 2; ctx.strokeStyle = c; ctx.stroke();
+      if (on) { ctx.fillStyle = c; ctx.fill(); }
+      ctx.fillStyle = th.ink2; ctx.textAlign = side;
+      ctx.fillText(name + (on ? ' горит' : ''), side === 'left' ? lx + 11 : lx - 11, pad + 14);
+    }
+  }
+  const p = at(run, t), hx = X(sc.home[0]), hy = Y(sc.home[1]), bx = X(sc.btn[0]), by = Y(sc.btn[1]);
+  const touching = Math.hypot(p.x - sc.btn[0], p.y - sc.btn[1]) < 0.012;
+  ctx.textAlign = 'center';
+  ctx.strokeStyle = th.ink2; ctx.lineWidth = 1.5; ctx.strokeRect(hx - 6, hy - 6, 12, 12);
+  ctx.fillStyle = th.ink2; ctx.fillText('старт', hx, hy + 17);
+  ctx.beginPath(); ctx.arc(bx, by, 11, 0, 7); ctx.strokeStyle = th.ink; ctx.lineWidth = touching ? 3 : 1.5; ctx.stroke();
+  ctx.fillText(touching ? 'кнопка нажата' : 'кнопка', bx, by + 22);
+  // trail
+  const n = Math.min(run.x.length - 1, Math.floor(t / sc.step));
+  ctx.beginPath(); ctx.moveTo(X(run.x[0]), Y(run.y[0]));
+  for (let i = 1; i <= n; i++) ctx.lineTo(X(run.x[i]), Y(run.y[i]));
+  ctx.lineTo(X(p.x), Y(p.y));
+  ctx.globalAlpha = 0.45; ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke(); ctx.globalAlpha = 1;
+  // robot (clamped to the view so that a runaway robot stays visible at the edge)
+  const out = p.x < -0.03 || p.x > 1.03 || p.y < -0.03 || p.y > 1.03;
+  const rx = Math.max(8, Math.min(w - 8, X(p.x))), ry = Math.max(8, Math.min(w - 8, Y(p.y)));
+  ctx.beginPath(); ctx.arc(rx, ry, 7, 0, 7);
+  ctx.fillStyle = p.asleep ? th.page : col; ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = p.asleep ? col : th.page; ctx.stroke();
+  ctx.fillStyle = th.ink; ctx.textAlign = 'left';
+  if (p.asleep) ctx.fillText('спит', rx + 11, ry - 9);
+  if (out) { ctx.textAlign = 'center'; ctx.fillText('ушёл за край стола', w / 2, w - 9); }
+}
+
+function scales(w, h) {
+  const m = { l: 44, r: 18, t: 22, b: 30 };
+  return { m, X: v => m.l + v / sc.tmax * (w - m.l - m.r), Y: v => h - m.b - v / sc.ymax * (h - m.t - m.b),
+           T: px => Math.max(0, Math.min(sc.tmax, (px - m.l) / (w - m.l - m.r) * sc.tmax)) };
+}
+function ticks(max, n) {
+  const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw))), s = [1, 2, 5, 10].map(k => k * p).find(k => k >= raw);
+  const out = []; for (let v = 0; v <= max + 1e-9; v += s) out.push(+v.toFixed(6)); return out;
+}
+function drawChart(th) {
+  const [ctx, w, h] = fit($('chart'), 280), { m, X, Y } = scales(w, h);
+  ctx.clearRect(0, 0, w, h);
+  ctx.font = '12px system-ui, sans-serif'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = 1; ctx.setLineDash([]);
+  for (const v of ticks(sc.ymax, 4)) {
+    ctx.strokeStyle = v === 0 ? th.axis : th.grid;
+    ctx.beginPath(); ctx.moveTo(m.l, Math.round(Y(v)) + .5); ctx.lineTo(w - m.r, Math.round(Y(v)) + .5); ctx.stroke();
+    ctx.fillStyle = th.ink2; ctx.textAlign = 'right'; ctx.fillText(num(v, v < 1 && v > 0 ? 1 : 0), m.l - 8, Y(v));
+  }
+  ctx.textAlign = 'center';
+  for (const v of ticks(sc.tmax, 7)) ctx.fillText(v + ' с', X(v), h - m.b + 14);
+  // reference lines: dashed, secondary ink, named
+  ctx.strokeStyle = th.ink2; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
+  ctx.beginPath(); ctx.moveTo(m.l, Y(sc.d)); ctx.lineTo(w - m.r, Y(sc.d)); ctx.stroke();
+  ctx.textAlign = 'left'; ctx.fillText('кнопка', m.l + 6, Y(sc.d) - 9);
+  const marks = [[sc.t1, 'назначенный момент']];
+  if (sc.anchor !== 0) marks.push([sc.ta, 'лампа']);
+  for (const [tv, name] of marks) {
+    ctx.beginPath(); ctx.moveTo(X(tv), m.t); ctx.lineTo(X(tv), h - m.b); ctx.stroke();
+    ctx.textAlign = X(tv) > w * 0.7 ? 'right' : 'left';
+    ctx.fillText(name, X(tv) + (X(tv) > w * 0.7 ? -6 : 6), m.t - 9);
+  }
+  ctx.setLineDash([]);
+  for (const run of sc.runs) {
+    ctx.beginPath();
+    run.dist.forEach((v, i) => i ? ctx.lineTo(X(i * sc.step), Y(v)) : ctx.moveTo(X(0), Y(v)));
+    ctx.strokeStyle = th[run.key]; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    if (run.key === 'oracle') { ctx.lineWidth = 1.5; ctx.setLineDash([2, 4]); } else { ctx.lineWidth = 2; ctx.setLineDash([]); }
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  ctx.strokeStyle = th.ink; ctx.lineWidth = 1;                                   // playhead
+  ctx.beginPath(); ctx.moveTo(Math.round(X(t)) + .5, m.t); ctx.lineTo(Math.round(X(t)) + .5, h - m.b); ctx.stroke();
+  if (hoverT !== null) {                                                          // crosshair and dots
+    ctx.strokeStyle = th.axis;
+    ctx.beginPath(); ctx.moveTo(Math.round(X(hoverT)) + .5, m.t); ctx.lineTo(Math.round(X(hoverT)) + .5, h - m.b); ctx.stroke();
+    for (const run of sc.runs) {
+      ctx.beginPath(); ctx.arc(X(hoverT), Y(dist(at(run, hoverT))), 4, 0, 7);
+      ctx.fillStyle = th[run.key]; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = th.surface; ctx.stroke();
+    }
+  }
+}
+function drawNow() {
+  const n = $('now'); n.replaceChildren();
+  n.append(el('b', null, 't = ' + num(t, 1) + ' с'));
+  let s;
+  if (sc.anchor !== 0 && t < sc.ta) s = ' · красная лампа ещё не загорелась, момент пока неизвестен';
+  else if (t < sc.t1) s = ' · до назначенного момента ' + num(sc.t1 - t, 1) + ' с';
+  else s = ' · назначенный момент был ' + num(t - sc.t1, 1) + ' с назад';
+  n.append(document.createTextNode(s));
+}
+function draw() {
+  if (!sc) return;
+  const th = theme();
+  for (const [run, cv] of panelCtx) drawPanel(run, cv, th);
+  drawChart(th); drawNow();
+  $('seek').value = t;
+  $('play').textContent = playing ? 'Пауза' : (t >= sc.tmax ? 'Сначала' : 'Пуск');
+}
+function frame(now) {
+  if (playing && last !== null) {
+    t += (now - last) / 1000 * speed;
+    if (t >= sc.tmax) { t = sc.tmax; playing = false; }
+    draw();
+  }
+  last = now; requestAnimationFrame(frame);
+}
+
+DATA.scenarios.forEach((s, i) => {
+  const b = el('button', null, s.title); b.type = 'button'; b.onclick = () => select(i); $('tabs').append(b);
+});
+$('play').onclick = () => { if (!playing && t >= sc.tmax) t = 0; playing = !playing; draw(); };
+$('speed').onchange = e => { speed = +e.target.value; };
+$('seek').oninput = e => { t = +e.target.value; playing = false; draw(); };
+const chart = $('chart'), tip = $('tip');
+function chartTime(ev) { const r = chart.getBoundingClientRect(); return scales(r.width, r.height).T(ev.clientX - r.left); }
+chart.addEventListener('pointermove', ev => {
+  hoverT = Math.round(chartTime(ev) / sc.step) * sc.step;
+  tip.replaceChildren(el('div', 'th', 't = ' + num(hoverT, 1) + ' с'));
+  for (const run of sc.runs) {
+    const row = el('div', 'row');
+    row.append(keyEl(run), el('b', null, num(dist(at(run, hoverT)))), el('span', 'nm', run.name));
+    tip.append(row);
+  }
+  const r = chart.getBoundingClientRect(), x = ev.clientX - r.left;
+  tip.style.display = 'block';
+  tip.style.left = (x > r.width * 0.6 ? x - tip.offsetWidth - 14 : x + 14) + 'px';
+  tip.style.top = '24px';
+  if (!playing) draw();
+});
+chart.addEventListener('pointerleave', () => { hoverT = null; tip.style.display = 'none'; if (!playing) draw(); });
+chart.addEventListener('click', ev => { t = chartTime(ev); playing = false; draw(); });
+document.addEventListener('keydown', ev => {
+  if (ev.code === 'Space' && !['BUTTON', 'SELECT', 'INPUT', 'SUMMARY'].includes(document.activeElement.tagName)) { ev.preventDefault(); $('play').click(); }
+});
+window.addEventListener('resize', draw);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+// optional start state in the address, e.g. viz.html#s=2&t=590 opens the third task paused at 590 s
+const hp = new URLSearchParams(location.hash.slice(1));
+select(Math.max(0, Math.min(DATA.scenarios.length - 1, +(hp.get('s') || 0))));
+if (hp.has('t')) { t = Math.max(0, Math.min(sc.tmax, +hp.get('t'))); playing = false; draw(); }
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
