@@ -50,23 +50,108 @@ class ChronoTransferEnv(TimedTransferVLABaseEnv):
         self.window_end[env_idx] = sig + int(delay * (1 + self.TOLERANCE_FRAC))
 
 
+@register_env("ChronoTwoLamps-v0", max_episode_steps=10**9)
+class ChronoTwoLampsEnv(ChronoTransferEnv):
+    """Две лампы рядом за дисками: одна загорается зелёным (это лампа MIKASA), другая жёлтым.
+    Моменты загорания и сторона задаются в options; окно успеха MIKASA считается от якоря инструкции."""
+
+    LAMP_GAP = 0.07
+
+    def _load_scene(self, options):
+        super()._load_scene(options)
+        from mikasa_robo_suite.vla.utils import shapes
+        yellow = np.array([255, 200, 0, 255], dtype=np.float32) / 255.0
+        parts = shapes.build_color_switch_lamp(
+            scene=self.scene, name="second_lamp", body_type="kinematic", add_collision=False,
+            initial_pose=sapien.Pose(p=[0.0, 0.0, self.HEIGHT_OFFSET]),
+            base_radius=self.LAMP_BASE_RADIUS, base_half_height=self.LAMP_BASE_HALF_HEIGHT,
+            stem_radius=self.LAMP_STEM_RADIUS, stem_half_height=self.LAMP_STEM_HALF_HEIGHT,
+            bulb_radius=self.LAMP_BULB_RADIUS,
+            bulb_off_color=np.array([220, 220, 220, 255], dtype=np.float32) / 255.0, bulb_on_color=yellow)
+        self.lamp2_body, self.lamp2_off, self.lamp2_on = parts["body"], parts["bulb_off"], parts["bulb_on"]
+        shapes._set_actor_visual_rgba(self.lamp2_on, yellow, emission_scale=3.0, remove_textures=True)
+        n = self.num_envs
+        self.lamp2_step = torch.zeros(n, dtype=torch.int64)
+        self.lamp2_on_pos = torch.zeros((n, 3))
+        self.lamp2_off_pos = torch.zeros((n, 3))
+
+    def _initialize_episode(self, env_idx, options):
+        # gym.make делает первый сброс без options: тогда лампы загораются по умолчанию
+        options = dict(dict(lamp_g=2, lamp_y=4, green_left=True, anchor_step=2), **(options or {}))
+        super()._initialize_episode(env_idx, dict(options, signal_step=options["lamp_g"],
+                                                  delay_steps=options.get("delay_steps", self.DELAY_STEPS)))
+        from mani_skill.utils.structs.pose import Pose
+        q = torch.tensor([[1.0, 0, 0, 0]]).repeat(len(env_idx), 1)
+        base = self.lamp_on_pos[env_idx].clone()
+        side = -1.0 if options["green_left"] else 1.0      # y < 0 — слева на виде сверху
+        p1, p2 = base.clone(), base.clone()
+        p1[:, 1] += side * self.LAMP_GAP
+        p2[:, 1] -= side * self.LAMP_GAP
+        hid = torch.tensor([0, 0, self.HEIGHT_OFFSET])
+        self.lamp_body.set_pose(Pose.create_from_pq(p=p1, q=q))
+        self.lamp_bulb_off.set_pose(Pose.create_from_pq(p=p1, q=q))
+        self.lamp_bulb_on.set_pose(Pose.create_from_pq(p=p1 + hid, q=q))
+        self.lamp_on_pos[env_idx], self.lamp_off_pos[env_idx] = p1, p1 + hid
+        self.lamp2_body.set_pose(Pose.create_from_pq(p=p2, q=q))
+        self.lamp2_off.set_pose(Pose.create_from_pq(p=p2, q=q))
+        self.lamp2_on.set_pose(Pose.create_from_pq(p=p2 + hid, q=q))
+        self.lamp2_on_pos[env_idx], self.lamp2_off_pos[env_idx] = p2, p2 + hid
+        self.lamp2_step[env_idx] = int(options["lamp_y"])
+        a = int(options["anchor_step"])
+        d = int(options.get("delay_steps", self.DELAY_STEPS))
+        self.window_start[env_idx] = a + int(d * (1 - self.TOLERANCE_FRAC))
+        self.window_end[env_idx] = a + int(d * (1 + self.TOLERANCE_FRAC))
+
+    def evaluate(self):
+        info = super().evaluate()
+        el = self.elapsed_steps.to(torch.int64).reshape(-1)
+        on = el >= self.lamp2_step
+        off_pose = self.lamp2_off.pose.raw_pose.clone()
+        off_pose[:, :3] = torch.where(on[:, None], self.lamp2_off_pos, self.lamp2_on_pos)
+        self.lamp2_off.pose = off_pose
+        on_pose = self.lamp2_on.pose.raw_pose.clone()
+        on_pose[:, :3] = torch.where(on[:, None], self.lamp2_on_pos, self.lamp2_off_pos)
+        self.lamp2_on.pose = on_pose
+        info["lamp2_on"] = on
+        return info
+
+
 class PlanFail(Exception):
     pass
 
 
 class Sim:
+    """Один симулятор. Сцена выбирается по описанию эпизода: с одной лампой или с двумя (spec["dual"])."""
+
     def __init__(self):
-        self.env = gym.make("ChronoTransfer-v0", num_envs=1, obs_mode="rgb",
-                            control_mode="pd_joint_pos", render_mode="rgb_array")
-        self.u = self.env.unwrapped
-        assert abs(self.u.control_timestep - DT) < 1e-9
+        self.envs = {}
         self.planner = None
+
+    def _use(self, dual):
+        if dual not in self.envs:
+            env = gym.make("ChronoTwoLamps-v0" if dual else "ChronoTransfer-v0", num_envs=1, obs_mode="rgb",
+                           control_mode="pd_joint_pos", render_mode="rgb_array")
+            assert abs(env.unwrapped.control_timestep - DT) < 1e-9
+            self.envs[dual] = [env, None, None]
+        if getattr(self, "_dual", None) != dual:
+            if getattr(self, "_dual", None) is not None:
+                self.envs[self._dual][1:] = [self.planner, self.planner_slow]
+            self._dual = dual
+            self.env = self.envs[dual][0]
+            self.u = self.env.unwrapped
+            self.planner, self.planner_slow = self.envs[dual][1], self.envs[dual][2]
 
     # --- эпизод ---
     def reset(self, spec):
         self.spec = spec
-        obs, _ = self.u.reset(seed=spec["seed"], options=dict(signal_step=spec["signal_step"],
-                                                              delay_steps=spec["delay_steps"]))
+        self.mind = {}              # что думает модель (для подписей в ролике): присылает оценщик командой "note"
+        dual = bool(spec.get("dual"))
+        self._use(dual)
+        opts = dict(signal_step=spec["signal_step"], delay_steps=spec["delay_steps"])
+        if dual:
+            opts.update(lamp_g=spec["lamp_g"], lamp_y=spec["lamp_y"], green_left=spec["green_left"],
+                        anchor_step=spec["signal_step"])
+        obs, _ = self.u.reset(seed=spec["seed"], options=opts)
         u = self.u
         self.target = spec["signal_step"] + spec["delay_steps"]   # шаг, на котором куб должен оказаться на красном диске
         self.placed_at = None       # первый шаг, когда куб на красном диске
@@ -96,7 +181,16 @@ class Sim:
 
     @property
     def signal_on(self):
-        return bool(self.info["signal_on"][0])
+        """Наступил ли якорь инструкции. В сцене с одной лампой — лампа; с двумя — названная лампа
+        или сразу («сейчас»). Знание симулятора: модели оно не подаётся, если наблюдатель свой."""
+        if not self.spec.get("dual"):
+            return bool(self.info["signal_on"][0])
+        return self.k >= self.spec["signal_step"]
+
+    @property
+    def lamps(self):
+        """Состояние ламп (зелёная, жёлтая) для разметки наблюдателя; в сцене с одной лампой — (лампа, False)."""
+        return (bool(self.info["signal_on"][0]), bool(self.info["lamp2_on"][0]) if "lamp2_on" in self.info else False)
 
     def _track(self, info):
         self.info = info
@@ -120,7 +214,7 @@ class Sim:
         sd = obs["sensor_data"]
         return dict(base=sd["base_camera"]["rgb"][0].numpy(), hand=sd["hand_camera"]["rgb"][0].numpy(),
                     qpos=self.u.agent.robot.get_qpos()[0].numpy().astype(np.float32),
-                    k=self.k, signal_on=self.signal_on)
+                    k=self.k, signal_on=self.signal_on, lamps=self.lamps)
 
     def step(self, action):
         obs, _, _, _, info = self.u.step(np.asarray(action, dtype=np.float32))
@@ -135,6 +229,9 @@ class Sim:
         from PIL import Image, ImageDraw, ImageFont
         f = lambda size, bold=False: ImageFont.truetype(
             "/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf" % ("-Bold" if bold else ""), size)
+        s, k = self.spec, o["k"]
+        if s.get("dual"):
+            return self.frame2(o, asleep, f)
         W, TOP = 512 + 256, 118
         img = Image.new("RGB", (W, TOP + 512), (24, 24, 27))
         d = ImageDraw.Draw(img)
@@ -176,6 +273,76 @@ class Sim:
             d.ellipse([px(k) - 5, y - 5, px(k) + 5, y + 5], fill=(96, 165, 250))
         if self.placed_at is not None:
             d.ellipse([px(self.placed_at) - 6, y - 6, px(self.placed_at) + 6, y + 6], outline=(134, 239, 172), width=3)
+        return np.asarray(img)
+
+    def frame2(self, o, asleep, f):
+        """Кадр ролика для двух ламп: что происходит на самом деле и что думает модель."""
+        from PIL import Image, ImageDraw
+        W, TOP = 512 + 256, 176
+        img = Image.new("RGB", (W, TOP + 512), (24, 24, 27))
+        d = ImageDraw.Draw(img)
+        img.paste(Image.fromarray(self.u.render()[0].numpy()), (0, TOP))
+        for j, (key, name) in enumerate((("base", "камера над столом"), ("hand", "камера на руке"))):
+            img.paste(Image.fromarray(o[key]).resize((256, 256), Image.NEAREST), (512, TOP + 256 * j))
+            d.rectangle([512, TOP + 256 * j, 512 + 150, TOP + 256 * j + 20], fill=(24, 24, 27))
+            d.text((517, TOP + 256 * j + 3), name, font=f(13), fill=(228, 228, 231))
+        s, k, m = self.spec, o["k"], self.mind
+        GR, YE, WH, GY, BL = (74, 222, 128), (250, 204, 21), (250, 250, 250), (161, 161, 170), (96, 165, 250)
+        tf = lambda t: f"{t:.1f} с" if t < 120 else f"{int(t // 60)} мин {t % 60:04.1f} с"
+        d.text((12, 8), s.get("title", ""), font=f(15, True), fill=WH)
+        d.text((12, 30), s["instruction"], font=f(12), fill=GY)
+        # 1. правда симулятора: состояние ламп
+        x = 12
+        d.text((x, 52), f"время эпизода {tf(k * DT)}", font=f(14), fill=WH)
+        x = 230
+        for name, step, col in (("зелёная", s["lamp_g"], GR), ("жёлтая", s["lamp_y"], YE)):
+            on = k >= step
+            d.ellipse([x, 54, x + 14, 68], fill=col if on else (63, 63, 70), outline=col, width=2)
+            d.text((x + 20, 52), f"{name}: " + (f"горит с {tf(step * DT)}" if on else "не горит"), font=f(14),
+                   fill=col if on else GY)
+            x += 260
+        # 2. что думает модель
+        if m:
+            an = {0: "от момента инструкции", 1: "от " + {"green": "зелёной", "yellow": "жёлтой"}.get(m.get("color"), "названной") + " лампы"}
+            line = f"модель: отсчёт {an.get(m['anchor'], '?')}, {m['val']:g} с"
+            if m["anchor"] == 1:
+                line += "   наблюдатель: " + (f"лампа загорелась на {tf(m['ev'] * DT)}" if m["ev"] >= 0 else "ждёт лампу")
+            d.text((12, 76), line, font=f(14, True), fill=BL)
+        # 3. итог
+        tgt = self.target
+        if self.placed_at is not None:
+            e = (self.placed_at - tgt) * DT
+            line, col = f"куб на диске на {tf(self.placed_at * DT)}, нужно было на {tf(tgt * DT)}: ошибка {e:+.2f} с", \
+                (134, 239, 172) if abs(e) <= 0.15 + 1e-9 else (252, 165, 165)
+        else:
+            line, col = f"нужно положить куб на {tf(tgt * DT)}", WH
+        d.text((12, 100), line, font=f(14, True), fill=col)
+        if asleep:
+            note = "сон: модель не вызывается" + (f", показ ускорен в {asleep} раз" if asleep > 1 else "")
+            d.rectangle([0, TOP, 512, TOP + 30], fill=(30, 58, 138))
+            d.text((12, TOP + 6), note, font=f(15, True), fill=(219, 234, 254))
+        # шкала времени эпизода: лампы, цель, оценки модели
+        tm = m.get("tgt") if m else None
+        span = max(tgt, tm or 0, k) * 1.08 + 1
+        x0, x1, y = 12, W - 12, 150
+        px = lambda step: x0 + (x1 - x0) * min(max(step / span, 0.0), 1.0)
+        d.line([x0, y, x1, y], fill=(82, 82, 91), width=3)
+        for step, col in ((s["lamp_g"], GR), (s["lamp_y"], YE)):
+            d.line([px(step), y - 9, px(step), y + 9], fill=col, width=3)
+        d.line([px(tgt), y - 12, px(tgt), y + 12], fill=WH, width=3)
+        d.text((min(px(tgt) + 6, W - 40), y - 30), "цель", font=f(12), fill=WH)
+        d.line([x0, y, px(k), y], fill=(113, 113, 122), width=5)
+        if m and m.get("ev", -1) >= 0:
+            q = px(m["ev"])
+            d.polygon([(q - 6, y + 16), (q + 6, y + 16), (q, y + 6)], fill=BL)
+        if tm is not None:
+            q = px(tm)
+            d.polygon([(q - 6, y - 16), (q + 6, y - 16), (q, y - 6)], fill=BL)
+            d.text((max(x0, q - 86), y - 30), "цель модели", font=f(12), fill=BL)
+        if self.placed_at is not None:
+            d.ellipse([px(self.placed_at) - 6, y - 6, px(self.placed_at) + 6, y + 6], outline=(134, 239, 172), width=3)
+        d.text((x0, y + 10), "▲ наблюдатель увидел событие   ▼ цель модели   | зелёная / жёлтая лампа загорелась",
+               font=f(11), fill=GY)
         return np.asarray(img)
 
     def fast(self, action, n, stop_on_event=False):
@@ -301,13 +468,14 @@ def oracle(sim, lead, z_lift=Z_LIFT, slow=False):
 
 def run_oracle(sim, spec, lead, record=False):
     obs = sim.reset(spec)
-    rec = dict(base=[], hand=[], qpos=[], action=[], signal_on=[], phase=[])
+    rec = dict(base=[], hand=[], qpos=[], action=[], signal_on=[], lamps=[], phase=[])
     for a, phase in oracle(sim, lead, spec.get("z_lift", Z_LIFT), spec.get("slow", False)):
         if record:
             for key in ("base", "hand", "qpos"):
                 rec[key].append(obs[key])
             rec["action"].append(a)
             rec["signal_on"].append(obs["signal_on"])
+            rec["lamps"].append(obs["lamps"])
             rec["phase"].append(phase)
         obs = sim.step(a)
     res = sim.result()
@@ -346,13 +514,14 @@ def obs_msg(o):
     """Наблюдение для передачи в другое окружение: только байты и встроенные типы
     (у окружений разные версии numpy, массивы через pickle передавать нельзя)."""
     return dict(base=o["base"].tobytes(), hand=o["hand"].tobytes(), qpos=o["qpos"].astype(np.float32).tobytes(),
-                k=o["k"], signal_on=o["signal_on"])
+                k=o["k"], signal_on=o["signal_on"], lamps=o["lamps"])
 
 
 def serve(sock):
     """Сервер одного симулятора для замкнутого контура. Команды:
     ("reset", spec) -> наблюдение
-    ("run", байты команд n×8, stop_on_event) -> наблюдение, сколько шагов сделано
+    ("run", байты команд n×8, stop_on_event[, frames]) -> наблюдение, сколько шагов сделано[, кадры]
+        frames=True: вернуть ещё кадры обеих камер и состояние ламп на каждом шаге (для наблюдателя)
     ("sleep", байты одной команды, n, stop_on_event) -> то же, без отрисовки камер по пути
     ("result",) -> итоги эпизода; ("close",)
     """
@@ -368,12 +537,18 @@ def serve(sock):
             elif msg[0] == "run":
                 acts = np.frombuffer(msg[1], dtype=np.float32).reshape(-1, 8)
                 was, done, o = sim.signal_on, 0, None
+                want = len(msg) > 3 and msg[3]
+                fr = []
                 for a in acts:
                     o = sim.step(a)
                     done += 1
+                    if want:
+                        fr.append((o["k"], o["base"].tobytes(), o["hand"].tobytes()))
                     if msg[2] and o["signal_on"] and not was:
                         break
-                conn.send((obs_msg(o), done))
+                conn.send((obs_msg(o), done, fr) if want else (obs_msg(o), done))
+            elif msg[0] == "note":                     # что думает модель, для подписей ролика (без ответа)
+                sim.mind = msg[1]
             elif msg[0] == "sleep":
                 o, done = sim.fast(np.frombuffer(msg[1], dtype=np.float32), int(msg[2]), bool(msg[3]))
                 conn.send((obs_msg(o), done))
@@ -433,7 +608,7 @@ def main():
                 np.savez_compressed(os.path.join(args.out, f"ep_{i:05d}.npz"),
                                     base_u=bu, base_i=bi, hand_u=hu, hand_i=hi,
                                     qpos=np.stack(rec["qpos"]), action=np.stack(rec["action"]),
-                                    signal_on=np.array(rec["signal_on"]), phase=np.array(rec["phase"], dtype=np.int8),
+                                    signal_on=np.array(rec["signal_on"]), lamps=np.array(rec["lamps"], dtype=bool), phase=np.array(rec["phase"], dtype=np.int8),
                                     spec=json.dumps(spec), result=json.dumps(res))
         if args.cmd == "calib" or (i - args.start) % 20 == 0:
             print(f"{i:5d} N={spec['n']:6.1f} z={spec.get('z_lift', Z_LIFT):.2f} sig={spec['signal_step']:3d} цель={res['target']:5d} "

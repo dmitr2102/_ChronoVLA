@@ -1,0 +1,84 @@
+  готово 8/96, 26 с
+  готово 16/96, 35 с
+  готово 24/96, 51 с
+  готово 32/96, 63 с
+  готово 40/96, 82 с
+  готово 48/96, 94 с
+  готово 56/96, 110 с
+  готово 64/96, 122 с
+  готово 72/96, 138 с
+  готово 80/96, 155 с
+  готово 88/96, 169 с
+  готово 96/96, 190 с
+{"n": 96, "placed": 0.96875, "grasped": 0.96875, "rest": 0.96875, "false_start": 0.125, "pre_disp_cm": 1.1922989040613174, "post_move": 0.010416666666666666, "mikasa": 0.96875, "infer": 64.82291666666667, "slept": 0.0, "in_015": 0.96875, "in_05": 0.96875, "in_1": 0.96875, "med_abs": 0.0, "p90_abs": 0.0, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/plan/step_010000.pt", "suite": "dseen", "sleep": 0, "replan": 10, "variant": "plan", "seconds": 193, "anchor_ok": 1.0, "number_ok": 1.0, "event_found": 1.0, "event_exact": 1.0, "event_within1": 1.0, "event_on_other_lamp": 0.0, "in_015_now": 1.0, "in_015_green": 1.0, "in_015_yellow": 0.9142857142857143}
+записано results/plan_step_010000__dseen__awake_oracle.json
+  готово 8/96, 38 с
+  готово 16/96, 51 с
+  готово 24/96, 74 с
+  готово 32/96, 89 с
+  готово 40/96, 111 с
+  готово 48/96, 128 с
+  готово 56/96, 148 с
+  готово 64/96, 163 с
+  готово 72/96, 185 с
+  готово 80/96, 209 с
+  готово 88/96, 229 с
+  готово 96/96, 250 с
+{"n": 96, "placed": 0.96875, "grasped": 0.9895833333333334, "rest": 0.96875, "false_start": 0.14583333333333334, "pre_disp_cm": 1.1293205432593822, "post_move": 0.0, "mikasa": 0.9375, "infer": 64.52083333333333, "slept": 0.0, "in_015": 0.9166666666666666, "in_05": 0.9270833333333334, "in_1": 0.9270833333333334, "med_abs": 0.0, "p90_abs": 0.05, "bias": 0.0, "early": 0.041666666666666664, "late": 0.0, "ckpt": "runs/plan/step_010000.pt", "suite": "dseen", "sleep": 0, "replan": 10, "variant": "plan", "seconds": 253, "anchor_ok": 1.0, "number_ok": 1.0, "event_found": 1.0, "event_exact": 0.8571428571428571, "event_within1": 0.8714285714285714, "event_on_other_lamp": 0.0, "in_015_now": 1.0, "in_015_green": 0.9714285714285714, "in_015_yellow": 0.8}
+записано results/plan_step_010000__dseen__awake_self.json
+  готово 8/96, 36 с
+  готово 16/96, 56 с
+  готово 24/96, 74 с
+  готово 32/96, 91 с
+  готово 40/96, 113 с
+  готово 48/96, 131 с
+  готово 56/96, 154 с
+  готово 64/96, 175 с
+  готово 72/96, 193 с
+  готово 80/96, 212 с
+  готово 88/96, 245 с
+  готово 96/96, 264 с
+{"n": 96, "placed": 0.9895833333333334, "grasped": 0.9895833333333334, "rest": 0.9895833333333334, "false_start": 0.08333333333333333, "pre_disp_cm": 1.3637943658977747, "post_move": 0.020833333333333332, "mikasa": 0.96875, "infer": 65.66666666666667, "slept": 0.0, "in_015": 0.9479166666666666, "in_05": 0.96875, "in_1": 0.96875, "med_abs": 0.0, "p90_abs": 0.03000000000000043, "bias": 0.0, "early": 0.020833333333333332, "late": 0.0, "ckpt": "runs/plan/step_010000.pt", "suite": "dheld", "sleep": 0, "replan": 10, "variant": "plan", "seconds": 267, "anchor_ok": 1.0, "number_ok": 1.0, "event_found": 1.0, "event_exact": 0.9358974358974359, "event_within1": 0.9358974358974359, "event_on_other_lamp": 0.0, "in_015_now": 1.0, "in_015_green": 0.9743589743589743, "in_015_yellow": 0.8974358974358975}
+записано results/plan_step_010000__dheld__awake_self.json
+  готово 8/96, 32 с
+  готово 16/96, 49 с
+  готово 24/96, 68 с
+  готово 32/96, 86 с
+  готово 40/96, 106 с
+  готово 48/96, 126 с
+  готово 56/96, 146 с
+  готово 64/96, 168 с
+  готово 72/96, 186 с
+  готово 80/96, 210 с
+  готово 88/96, 227 с
+  готово 96/96, 240 с
+{"n": 96, "placed": 0.96875, "grasped": 0.9791666666666666, "rest": 0.96875, "false_start": 0.10416666666666667, "pre_disp_cm": 1.1393966618925333, "post_move": 0.010416666666666666, "mikasa": 0.9270833333333334, "infer": 61.135416666666664, "slept": 0.0, "in_015": 0.9270833333333334, "in_05": 0.9270833333333334, "in_1": 0.9270833333333334, "med_abs": 0.0, "p90_abs": 0.05, "bias": 0.0, "early": 0.041666666666666664, "late": 0.0, "ckpt": "runs/plan/step_010000.pt", "suite": "dholes", "sleep": 0, "replan": 10, "variant": "plan", "seconds": 243, "anchor_ok": 1.0, "number_ok": 1.0, "event_found": 1.0, "event_exact": 0.9178082191780822, "event_within1": 0.9315068493150684, "event_on_other_lamp": 0.0, "in_015_now": 1.0, "in_015_green": 0.8947368421052632, "in_015_yellow": 0.9142857142857143}
+записано results/plan_step_010000__dholes__awake_self.json
+  готово 8/48, 75 с
+  готово 16/48, 137 с
+  готово 24/48, 184 с
+  готово 32/48, 232 с
+  готово 40/48, 290 с
+  готово 48/48, 326 с
+{"n": 48, "placed": 0.9791666666666666, "grasped": 0.9791666666666666, "rest": 0.9791666666666666, "false_start": 0.14583333333333334, "pre_disp_cm": 0.9253562428057194, "post_move": 0.0, "mikasa": 0.9791666666666666, "infer": 205.20833333333334, "slept": 0.0, "in_015": 0.9166666666666666, "in_05": 0.9166666666666666, "in_1": 0.9583333333333334, "med_abs": 0.0, "p90_abs": 0.05, "bias": 0.0, "early": 0.0625, "late": 0.0, "ckpt": "runs/plan/step_010000.pt", "suite": "dx2", "sleep": 0, "replan": 10, "variant": "plan", "seconds": 329, "anchor_ok": 1.0, "number_ok": 1.0, "event_found": 1.0, "event_exact": 0.875, "event_within1": 0.90625, "event_on_other_lamp": 0.0, "in_015_now": 1.0, "in_015_green": 0.8571428571428571, "in_015_yellow": 0.9090909090909091}
+записано results/plan_step_010000__dx2__awake_self.json
+  готово 8/96, 22 с
+  готово 16/96, 35 с
+  готово 24/96, 50 с
+  готово 32/96, 58 с
+  готово 40/96, 71 с
+  готово 48/96, 83 с
+  готово 56/96, 93 с
+  готово 64/96, 101 с
+  готово 72/96, 115 с
+  готово 80/96, 130 с
+  готово 88/96, 142 с
+  готово 96/96, 149 с
+{"n": 96, "placed": 1.0, "grasped": 1.0, "rest": 1.0, "false_start": 0.0, "pre_disp_cm": 0.34139263443648815, "post_move": 0.0, "mikasa": 1.0, "infer": 16.708333333333332, "slept": 621.6145833333334, "in_015": 1.0, "in_05": 1.0, "in_1": 1.0, "med_abs": 0.0, "p90_abs": 0.0, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/plan/step_010000.pt", "suite": "dseen", "sleep": 1, "replan": 10, "variant": "plan", "seconds": 152, "anchor_ok": 1.0, "number_ok": 1.0, "event_found": 1.0, "event_exact": 1.0, "event_within1": 1.0, "event_on_other_lamp": 0.0, "in_015_now": 1.0, "in_015_green": 1.0, "in_015_yellow": 1.0}
+записано results/plan_step_010000__dseen__sleep_self.json
+  готово 8/24, 103 с
+  готово 16/24, 202 с
+  готово 24/24, 238 с
+{"n": 24, "placed": 1.0, "grasped": 1.0, "rest": 1.0, "false_start": 0.0, "pre_disp_cm": 0.40120595367625356, "post_move": 0.0, "mikasa": 1.0, "infer": 16.291666666666668, "slept": 12188.916666666666, "in_015": 1.0, "in_05": 1.0, "in_1": 1.0, "med_abs": 0.0, "p90_abs": 0.0, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/plan/step_010000.pt", "suite": "dw600", "sleep": 1, "replan": 10, "variant": "plan", "seconds": 240, "anchor_ok": 1.0, "number_ok": 1.0, "event_found": 1.0, "event_exact": 1.0, "event_within1": 1.0, "event_on_other_lamp": 0.0, "in_015_now": 1.0, "in_015_green": 1.0, "in_015_yellow": 1.0}
+записано results/plan_step_010000__dw600__sleep_self.json
+exit=0

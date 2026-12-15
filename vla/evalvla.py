@@ -10,6 +10,9 @@ chronovla-sim; обмен идёт через сокеты (см. serve в sim.p
   * политика выдаёт чанк из 50 команд, исполняются первые --replan, затем пересчёт;
   * для всех вариантов, кроме none, наблюдатель (здесь — сам симулятор) сообщает о загорании
     лампы, и пересчёт делается сразу; момент цели считает код: момент сигнала плюс N;
+  * вариант plan (задача с двумя лампами, наборы d*), --mode self: подсказок симулятора нет. Якорь и число
+    выбирает планировщик модели по тексту инструкции, момент события пишет наблюдатель по кадрам камер
+    (--watcher), момент цели считает код. --mode oracle: якорь, число и момент события берутся из симулятора;
   * --sleep 1: если новый чанк означает «стоять» (см. hold_pose) и на линии времени есть будущее
     намерение, исполнитель держит позу без вызовов политики до момента намерения минус --margin;
     если намерения нет — держит позу до события, проверяя всё реже (1, 2, 4, … с).
@@ -27,7 +30,8 @@ import numpy as np
 import torch
 
 from common import DT, make_spec
-from model import EXT_LEAD, Stats, Tokenizer, build_policy, make_batch
+from model import (EXT_LEAD, Stats, TextStates, Tokenizer, Watcher, build_policy, make_batch, plan_timeline,
+                   vision_tokens)
 
 SIM_PY = "/home/dmitr2102/miniconda3/envs/chronovla-sim/bin/python"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -65,10 +69,15 @@ def unpack(o):
 
 
 class Episode:
-    def __init__(self, spec, obs):
+    def __init__(self, spec, obs, plan=None):
         self.spec, self.obs = spec, obs
+        # plan: None — как раньше (одна лампа, событие от симулятора); иначе dict(mode, anchor, num, val, qv)
+        self.plan = plan
         self.sig = -1            # шаг, на котором наблюдатель увидел лампу
         self.target = 0          # шаг намерения: считает код
+        self.tvalid = False      # есть ли намерение на линии времени
+        self.wprev = None        # (шаг, уверенность наблюдателя) на предыдущем кадре
+        self.watch_left = 0      # сон без срока в режиме self: сколько шагов ещё держать позу и смотреть
         self.queue = []          # команды к исполнению
         self.sleep = None        # (команда, число шагов, будить по событию)
         self.backoff = 20        # шагов до следующей проверки при сне без срока
@@ -76,10 +85,34 @@ class Episode:
         self.slept = 0
         self.note_event()
 
+        if plan is not None and plan["anchor"] == 0:       # якорь «сейчас»: намерение известно сразу
+            self.target, self.tvalid = int(round(plan["val"] / DT)), True
+
+    @property
+    def waiting(self):
+        """Ждём события, от которого отсчитывается намерение."""
+        return self.sig < 0 and (self.plan is None or self.plan["anchor"] == 1)
+
+    @property
+    def watched(self):
+        """Событие пишет обученный наблюдатель по кадрам (а не симулятор)."""
+        return self.plan is not None and self.plan["mode"] == "self"
+
+    def set_event(self, k):
+        self.sig = k
+        val = self.spec["n"] if self.plan is None else self.plan["val"]
+        self.target, self.tvalid = k + int(round(val / DT)), True
+
     def note_event(self):
-        if self.sig < 0 and self.obs["signal_on"]:
-            self.sig = self.obs["k"]
-            self.target = self.sig + self.spec["delay_steps"]
+        """Событие от симулятора (старые варианты и режим oracle)."""
+        if self.waiting and not self.watched and self.obs["signal_on"]:
+            self.set_event(self.obs["k"])
+
+    def see(self, k, p, thr=0.5):
+        """Кадр шага k с уверенностью наблюдателя p. Событие — первый из двух подряд уверенных кадров."""
+        if self.waiting and self.wprev is not None and self.wprev[1] > thr and p > thr:
+            self.set_event(self.wprev[0])
+        self.wprev = (k, p)
 
     @property
     def k(self):
@@ -114,6 +147,28 @@ def summarize(rs):
     return out
 
 
+def plan_summary(rs):
+    """Разбор по частям: якорь, число, момент события (наблюдатель), итог — по видам якоря."""
+    out = {}
+    ok_anchor = [(r["anchor_hat"] == (0 if r["anchor"] == "now" else 1)) for r in rs]
+    out["anchor_ok"] = float(np.mean(ok_anchor))
+    out["number_ok"] = float(np.mean([abs(r["val_hat"] - r["n"]) < 1e-6 for r in rs]))
+    lamp = [r for r in rs if r["anchor"] != "now"]
+    if lamp:
+        ev_err = [None if r["event_hat"] < 0 else r["event_hat"] - r["signal_step"] for r in lamp]
+        out["event_found"] = float(np.mean([x is not None for x in ev_err]))
+        out["event_exact"] = float(np.mean([x == 0 for x in ev_err]))
+        out["event_within1"] = float(np.mean([x is not None and abs(x) <= 1 for x in ev_err]))
+        other = [r["lamp_y"] if r["anchor"] == "green" else r["lamp_g"] for r in lamp]
+        out["event_on_other_lamp"] = float(np.mean([r["event_hat"] >= 0 and abs(r["event_hat"] - o) <= 1
+                                                    and abs(r["event_hat"] - r["signal_step"]) > 1 for r, o in zip(lamp, other)]))
+    for a in ("now", "green", "yellow"):
+        sub = [r for r in rs if r["anchor"] == a]
+        if sub:
+            out[f"in_015_{a}"] = float(np.mean([r["err"] is not None and abs(r["err"]) <= 0.15 + 1e-9 for r in sub]))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
@@ -130,6 +185,8 @@ def main():
     ap.add_argument("--indices", default=None, help="номера эпизодов через запятую вместо --start/--n")
     ap.add_argument("--record", default=None, help="папка, куда записать ролики эпизодов")
     ap.add_argument("--title", default="", help="заголовок в ролике")
+    ap.add_argument("--mode", default="self", choices=["self", "oracle"], help="вариант plan: кто пишет линию времени")
+    ap.add_argument("--watcher", default="runs/watch/watcher.pt")
     args = ap.parse_args()
 
     ck = torch.load(args.ckpt, map_location="cpu", weights_only=False)
@@ -143,6 +200,24 @@ def main():
     tok = Tokenizer(policy)
     stats = Stats(**ck["stats"])
     use_event = variant != "none"
+    plan_v = variant == "plan"
+    ts = TextStates(policy) if plan_v else None
+    watcher = None
+    if plan_v and args.mode == "self":
+        watcher = Watcher(din=policy.model.vlm_with_expert.config.text_config.hidden_size).to(dev).eval()
+        watcher.load_state_dict(torch.load(args.watcher, map_location="cpu")["state"])
+
+    @torch.no_grad()
+    def make_plan(spec):
+        """Что модель решила по тексту инструкции (self) или что было задано (oracle)."""
+        if args.mode == "oracle":
+            return dict(mode="oracle", anchor=0 if spec["anchor"] == "now" else 1, num=0, val=spec["n"])
+        st = ts([spec["instruction"]], dev)
+        al, nl = policy.planner(*st[:4])
+        a, n = int(al.argmax(-1)), int(nl.argmax(-1))
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            qv = watcher.query(st[0], st[1]).float()
+        return dict(mode="self", anchor=a, num=n, val=float(st[4][0, n]), qv=qv)
     margin = int(round(args.margin / DT))
     after = int(round(args.after / DT))
 
@@ -166,7 +241,7 @@ def main():
         if todo:
             spec = todo.pop(0)
             workers[i].conn.send(("reset", spec))
-            eps[i] = Episode(spec, unpack(workers[i].conn.recv()))
+            eps[i] = Episode(spec, unpack(workers[i].conn.recv()), make_plan(spec) if plan_v else None)
         else:
             eps[i] = None
 
@@ -175,13 +250,17 @@ def main():
 
     while any(e is not None for e in eps):
         # 1. пересчёт для тех, у кого нет команд
-        need = [i for i, e in enumerate(eps) if e is not None and not e.queue and e.sleep is None]
+        need = [i for i, e in enumerate(eps) if e is not None and not e.queue and e.sleep is None and e.watch_left <= 0]
         if need:
             es = [eps[i] for i in need]
             batch = make_batch(policy, tok, stats, variant, sat,
                                np.stack([e.obs["base"] for e in es]), np.stack([e.obs["hand"] for e in es]),
                                np.stack([e.obs["qpos"] for e in es]), [e.k for e in es], [e.sig for e in es],
                                [e.target for e in es], [e.spec["instruction"] for e in es], dev)
+            if plan_v:
+                with torch.no_grad():
+                    plan_timeline(policy, ts([e.spec["instruction"] for e in es], dev), [e.sig for e in es],
+                                  [e.k for e in es], sat, dev, force=[(e.plan["anchor"], e.plan["num"]) for e in es])
             with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
                 images, img_masks = policy.prepare_images(batch)
                 state = policy.prepare_state(batch)
@@ -192,44 +271,85 @@ def main():
                 e.n_infer += 1
                 hold, still = hold_pose(a, args.still)
                 if args.sleep and still:
-                    pending = e.sig >= 0 and e.target - margin > e.k
+                    pending = (e.sig >= 0 or e.tvalid) and e.tvalid and e.target - margin > e.k
+                    if plan_v:
+                        pending = e.tvalid and e.target - margin > e.k
                     if pending:                       # сон до своего намерения
                         e.sleep = (hold, e.target - margin - e.k, False)
+                    elif e.watched and e.waiting:     # сон без срока, будит обученный наблюдатель: смотреть кадры
+                        e.watch_left, e.hold = e.backoff, hold
+                        e.backoff = min(e.backoff * 2, 1200)
                     else:                             # сон без срока: проверки всё реже
                         e.sleep = (hold, e.backoff, use_event and e.sig < 0)
                         e.backoff = min(e.backoff * 2, 1200)
                 else:
                     e.backoff = 20
                     n = args.replan
-                    if variant == "ext" and e.sig >= 0:       # внешний таймер: пересчёт ровно в момент срабатывания
+                    if variant == "ext" and e.sig >= 0:  # noqa: SIM102       # внешний таймер: пересчёт ровно в момент срабатывания
                         fire = e.target - EXT_LEAD
                         if e.k < fire < e.k + n:
                             n = fire - e.k
                     e.queue = list(a[:n])
         # 2. шаги симуляторов (все процессы работают одновременно)
         active = [i for i, e in enumerate(eps) if e is not None]
+        got = {}                                       # кадры для наблюдателя: i -> [(шаг, base, hand)]
         for i in active:
             e = eps[i]
+            if args.record and e.plan is not None:     # подписи ролика: что думает модель
+                workers[i].conn.send(("note", dict(anchor=e.plan["anchor"], val=e.plan["val"], color=e.spec["anchor"],
+                                                   ev=e.sig if e.plan["anchor"] == 1 else -1,
+                                                   tgt=e.target if e.tvalid else None)))
+            stop = use_event and e.waiting and not e.watched     # симулятор останавливает на событии (знание симулятора)
+            want = e.watched and e.waiting                        # наблюдатель смотрит каждый кадр
             if e.sleep is not None:
                 a, n, ev = e.sleep
                 workers[i].conn.send(("sleep", np.asarray(a, dtype=np.float32).tobytes(), int(n), ev))
+            elif e.watch_left > 0:
+                n = min(10, e.watch_left)
+                e.watch_left -= n
+                workers[i].conn.send(("run", np.stack([e.hold] * n).astype(np.float32).tobytes(), False, True))
             else:
-                workers[i].conn.send(("run", np.stack(e.queue).astype(np.float32).tobytes(), use_event and e.sig < 0))
+                workers[i].conn.send(("run", np.stack(e.queue).astype(np.float32).tobytes(), stop, want))
         for i in active:
             e = eps[i]
-            o, done = workers[i].conn.recv()
+            msg = workers[i].conn.recv()
+            o, done = msg[0], msg[1]
+            if len(msg) > 2:
+                got[i] = msg[2]
             e.obs = unpack(o)
             if e.sleep is not None:
                 e.slept += done
                 e.sleep = None
             e.queue = []
             e.note_event()
+        if got:                                        # наблюдатель на всех новых кадрах
+            items = [(i, k, b, h) for i, fr in got.items() for k, b, h in fr]
+            ps = []
+            for j in range(0, len(items), 96):
+                part = items[j:j + 96]
+                base = np.stack([np.frombuffer(b, dtype=np.uint8).reshape(128, 128, 3) for _, _, b, _ in part])
+                hand = np.stack([np.frombuffer(h, dtype=np.uint8).reshape(128, 128, 3) for _, _, _, h in part])
+                qv = torch.cat([eps[i].plan["qv"] for i, _, _, _ in part])
+                with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+                    ps.append(torch.sigmoid(watcher(qv, vision_tokens(policy, base, hand, dev))).float().cpu().numpy())
+            for (i, k, _, _), p in zip(items, np.concatenate(ps)):
+                eps[i].see(k, float(p))
+            for i in got:
+                if not eps[i].waiting:
+                    eps[i].watch_left = 0              # событие найдено: разбудить модель
+        for i in active:
+            e = eps[i]
             # конец эпизода: прошло --after секунд после цели (или после сигнала + N, если сигнал не замечен)
-            end = (e.target if e.sig >= 0 else e.spec["signal_step"] + e.spec["delay_steps"]) + after
+            true_t = e.spec["signal_step"] + e.spec["delay_steps"]
+            end = (max(true_t, e.target) if (e.sig >= 0 or e.tvalid) else true_t) + after
             if e.k >= end:
                 workers[i].conn.send(("result",))
                 r = workers[i].conn.recv()
                 r.update(n_infer=e.n_infer, slept=e.slept)
+                if e.plan is not None:
+                    r.update(anchor=e.spec["anchor"], held=e.spec["held"], lamp_g=e.spec["lamp_g"], lamp_y=e.spec["lamp_y"],
+                             instruction=e.spec["instruction"], mode=e.plan["mode"], anchor_hat=e.plan["anchor"],
+                             val_hat=e.plan["val"], event_hat=e.sig, target_hat=e.target if e.tvalid else None)
                 results.append(r)
                 if len(results) % 8 == 0:
                     print(f"  готово {len(results)}/{args.n}, {time.time() - t0:.0f} с", flush=True)
@@ -242,6 +362,9 @@ def main():
              seconds=round(time.time() - t0))
     name = os.path.basename(os.path.dirname(args.ckpt)) + "_" + os.path.basename(args.ckpt).replace(".pt", "")
     os.makedirs("results", exist_ok=True)
+    if plan_v:
+        args.tag = f"_{args.mode}" + args.tag
+        s.update(plan_summary(results))
     fn = f"results/{name}__{args.suite}__{'sleep' if args.sleep else 'awake'}{args.tag}.json"
     with open(fn, "w") as f:
         json.dump(dict(summary=s, episodes=results), f, ensure_ascii=False, indent=1)

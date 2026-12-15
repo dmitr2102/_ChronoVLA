@@ -12,7 +12,10 @@ import time
 import numpy as np
 import torch
 
-from model import H, VARIANTS, Stats, Tokenizer, build_policy, extra_state, make_batch, trainable_state
+import torch.nn.functional as F
+
+from model import (H, VARIANTS, Stats, TextStates, Tokenizer, build_policy, extra_state, make_batch, plan_timeline,
+                   trainable_state)
 
 
 class Demos:
@@ -29,10 +32,15 @@ class Demos:
             a = d["action"].astype(np.float32)
             T = len(a)
             sig = spec["signal_step"]
-            assert bool(d["signal_on"][sig]) and not bool(d["signal_on"][sig - 1])
+            dual = bool(spec.get("dual"))
+            if dual:   # две лампы: якорь — названная лампа или «сейчас» (шаг 0)
+                assert spec["anchor"] == "now" or bool(d["lamps"][sig, ("green", "yellow").index(spec["anchor"])])
+            else:
+                assert bool(d["signal_on"][sig]) and not bool(d["signal_on"][sig - 1])
             self.eps.append(dict(base_u=d["base_u"], base_i=d["base_i"], hand_u=d["hand_u"], hand_i=d["hand_i"],
                                  qpos=d["qpos"].astype(np.float32), action=a, T=T, sig=sig,
-                                 target=sig + spec["delay_steps"], text=spec["instruction"]))
+                                 target=sig + spec["delay_steps"], text=spec["instruction"], dual=dual,
+                                 now=dual and spec["anchor"] == "now"))
             # кадр «содержательный», если в ближайшие H шагов команда меняется
             ch = np.abs(a[1:] - a[:-1]).max(1) > 1e-6                     # изменение между шагами j и j+1
             cs = np.concatenate([[0], np.cumsum(ch)])
@@ -59,7 +67,10 @@ class Demos:
         return out
 
     def known(self, ep, j):
-        """Что робот знает на кадре j: шаг сигнала (или -1) и шаг цели."""
+        """Что робот знает на кадре j: шаг сигнала (или -1) и шаг цели. При якоре «сейчас» события нет,
+        а намерение известно с начала."""
+        if ep.get("now"):
+            return -1, ep["target"]
         return (ep["sig"], ep["target"]) if j >= ep["sig"] else (-1, 0)
 
     def stats(self, variant):
@@ -84,7 +95,7 @@ class Demos:
             ep = self.eps[rng.integers(len(self.eps))]
             extra = int(np.exp(rng.uniform(0, np.log(800))))
             items.append((ep, ep["T"] - 1, ep["T"] - 1 + extra))
-        out = dict(base=[], hand=[], qpos=[], k0=[], sig=[], target=[], texts=[], actions=[])
+        out = dict(base=[], hand=[], qpos=[], k0=[], sig=[], target=[], texts=[], actions=[], y_anchor=[])
         for ep, j, k0 in items:
             sig, tgt = self.known(ep, j)
             out["base"].append(ep["base_u"][ep["base_i"][j]])
@@ -95,6 +106,7 @@ class Demos:
             out["target"].append(tgt)
             out["texts"].append(ep["text"])
             out["actions"].append(self.chunk(ep, j))
+            out["y_anchor"].append(0 if ep.get("now") else 1)
         return {k: (v if k == "texts" else np.stack(v)) for k, v in out.items()}
 
 
@@ -113,6 +125,7 @@ def main():
     ap.add_argument("--amp", type=int, default=1)
     ap.add_argument("--save_every", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--sup", type=float, default=1.0, help="вариант plan: вес подсказок для указателей (0 — без подсказок)")
     ap.add_argument("--bench", type=int, default=0, help="сделать столько шагов и напечатать скорость и память")
     args = ap.parse_args()
 
@@ -125,6 +138,7 @@ def main():
     print(f"эпизодов {len(ds.eps)}, кадров {ds.n}, содержательных {len(ds.inf_idx)}; загрузка {time.time() - t0:.0f} с", flush=True)
     policy = build_policy(args.variant, dev)
     tok = Tokenizer(policy)
+    ts = TextStates(policy) if args.variant == "plan" else None
     params = [p for p in policy.parameters() if p.requires_grad]
     print(f"обучаемых параметров {sum(p.numel() for p in params) / 1e6:.1f} млн из "
           f"{sum(p.numel() for p in policy.parameters()) / 1e6:.1f} млн", flush=True)
@@ -143,12 +157,22 @@ def main():
     policy.train()
     torch.cuda.reset_peak_memory_stats()
     t0, acc, log = time.time(), [], open(os.path.join(out, "train.log"), "a")
+    acc_ptr = []
     for step in range(1, total + 1):
         b = ds.sample(args.batch, rng, frac_idle=args.idle)
         batch = make_batch(policy, tok, stats, args.variant, args.sat, b["base"], b["hand"], b["qpos"],
                            b["k0"], b["sig"], b["target"], b["texts"], dev, actions=b["actions"])
+        l_ptr = None
+        if args.variant == "plan":
+            al, nl = plan_timeline(policy, ts(b["texts"], dev), b["sig"], b["k0"], args.sat, dev)
+            y = torch.as_tensor(b["y_anchor"], device=dev)
+            # подсказка числа: число в инструкции одно, поэтому указатель числа здесь всегда 0
+            l_ptr = F.cross_entropy(al.float(), y) + F.cross_entropy(nl.float(), torch.zeros_like(y))
+            acc_ptr.append(float((al.argmax(-1) == y).float().mean()))
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=bool(args.amp)):
             loss, _ = policy.forward(batch)
+        if l_ptr is not None and args.sup > 0:
+            loss = loss + args.sup * l_ptr
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(params, 10.0)
@@ -159,7 +183,9 @@ def main():
             el = time.time() - t0
             msg = (f"шаг {step:6d}/{total} потеря {np.mean(acc):.4f} lr {sched.get_last_lr()[0]:.2e} "
                    f"{step / el:.2f} шаг/с осталось {(total - step) / (step / el) / 60:.0f} мин "
-                   f"память {torch.cuda.max_memory_allocated() / 2**30:.1f} ГБ")
+                   f"память {torch.cuda.max_memory_allocated() / 2**30:.1f} ГБ"
+                   + (f" якорь верно {np.mean(acc_ptr):.3f}" if acc_ptr else ""))
+            acc_ptr = []
             print(msg, flush=True)
             log.write(msg + "\n")
             log.flush()

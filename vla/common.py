@@ -90,3 +90,96 @@ def phi(d, sat=30.0):
                           (np.sign(d) * np.log1p(np.abs(d) / 0.05) / 12.0)[..., None],
                           np.clip(d[..., None] / _CS, -1, 1)], -1)
     return out.astype(np.float32)
+
+
+# --- Задача с двумя лампами (наборы с префиксом d): наблюдатель и планировщик намерений ---
+# Как в игрушечной проверке (prototype/tl.py): две лампы загораются в случайные моменты,
+# инструкция отсчитывает время от одной из них или от «сейчас» (момента инструкции).
+# Обе лампы в выключенном состоянии белые; одна загорается зелёным, другая жёлтым.
+LAMP_STEPS = (10, 200)          # каждая лампа загорается через 0,5–10 с после начала
+ANCHORS = ("now", "green", "yellow")
+EVENTS = ("the {c} lamp lights up", "the lamp turns {c}", "the {c} light comes on")
+FORMS_LAMP = (
+    "Move the blue cube from the green disc to the red disc exactly {n} seconds after {e}.",
+    "When {e}, wait {n} seconds, then put the blue cube on the red disc.",
+    "Place the blue cube on the red disc {n} seconds after {e}.",
+    "Wait {n} seconds after {e} and then move the blue cube to the red disc.",
+)
+FORMS_NOW = (
+    "Move the blue cube from the green disc to the red disc exactly {n} seconds from now.",
+    "Wait {n} seconds, then put the blue cube on the red disc.",
+    "Place the blue cube on the red disc in {n} seconds.",
+    "Wait {n} seconds from now and then move the blue cube to the red disc.",
+)
+
+
+def _build_templates2():
+    """Все шаблоны: (якорь, форма, событие или -1, отложен ли). Отложенные сочетания в обучение не входят."""
+    held = {("yellow", 1, 2), ("green", 3, 0), ("yellow", 2, 1), ("green", 0, 2), ("now", 3, -1)}
+    rows = []
+    for f in range(len(FORMS_NOW)):
+        rows.append(dict(anchor="now", form=f, event=-1, held=("now", f, -1) in held))
+    for c in ("green", "yellow"):
+        for f in range(len(FORMS_LAMP)):
+            for e in range(len(EVENTS)):
+                rows.append(dict(anchor=c, form=f, event=e, held=(c, f, e) in held))
+    return rows
+
+
+TEMPLATES2 = _build_templates2()
+
+
+def render2(t, n):
+    if t["anchor"] == "now":
+        return FORMS_NOW[t["form"]].format(n=fmt_n(n))
+    e = EVENTS[t["event"]].format(c=t["anchor"])
+    s = FORMS_LAMP[t["form"]].format(n=fmt_n(n), e=e)
+    return s[0].upper() + s[1:]
+
+
+for _k, _v in {"dtrain": dict(kind="train"), "dseen": dict(kind="train"), "dheld": dict(kind="train", held=True),
+               "dholes": dict(kind="holes"), "dx2": dict(kind="range", lo=60.0, hi=120.0),
+               "dw600": dict(kind="range", lo=570.0, hi=630.0), "dw3600": dict(kind="range", lo=3570.0, hi=3630.0)}.items():
+    SUITES[_k] = dict(_v, dual=True)
+for _j, _k in enumerate(("dtrain", "dseen", "dheld", "dholes", "dx2", "dw600", "dw3600")):
+    SEED_BASE[_k] = 100_000_000 + _j * 1_000_000
+
+
+def make_spec2(suite, i):
+    cfg = SUITES[suite]
+    seed = SEED_BASE[suite] + i
+    rng = np.random.default_rng(seed)
+    if cfg["kind"] == "train":
+        while True:
+            n = math.exp(rng.uniform(math.log(N_MIN), math.log(N_MAX)))
+            if not in_hole(round(n, 1)):
+                break
+    elif cfg["kind"] == "holes":
+        lo, hi = HOLES[int(rng.integers(len(HOLES)))]
+        n = rng.uniform(lo, hi - 0.1)
+    else:
+        n = rng.uniform(cfg["lo"], cfg["hi"])
+    n = round(float(n), 1)
+    anchor = ANCHORS[int(rng.integers(3))]
+    cand = [j for j, t in enumerate(TEMPLATES2) if t["anchor"] == anchor and t["held"] == cfg.get("held", False)]
+    tpl = cand[int(rng.integers(len(cand)))]
+    lamp_g = int(rng.integers(LAMP_STEPS[0], LAMP_STEPS[1] + 1))
+    lamp_y = int(rng.integers(LAMP_STEPS[0], LAMP_STEPS[1] + 1))
+    anchor_step = {"now": 0, "green": lamp_g, "yellow": lamp_y}[anchor]
+    return dict(suite=suite, index=i, seed=seed, n=n, delay_steps=int(round(n / DT)), dual=True,
+                lamp_g=lamp_g, lamp_y=lamp_y, green_left=bool(rng.integers(2)), anchor=anchor,
+                signal_step=anchor_step, template=tpl, held=TEMPLATES2[tpl]["held"],
+                instruction=render2(TEMPLATES2[tpl], n))
+
+
+_make_spec1 = make_spec
+
+
+def make_spec(suite, i):  # noqa: F811
+    return make_spec2(suite, i) if SUITES[suite].get("dual") else _make_spec1(suite, i)
+
+
+def number_spans(text):
+    """Числа, записанные цифрами: [(начало, конец, значение)]. Значение читает код, а не сеть."""
+    import re
+    return [(m.start(), m.end(), float(m.group())) for m in re.finditer(r"\d+(?:\.\d+)?", text)]
