@@ -129,20 +129,35 @@ def _build_templates2():
 TEMPLATES2 = _build_templates2()
 
 
-def render2(t, n):
+def render2(t, n, dec=1):
+    ns = fmt_n(n) if dec == 1 else f"{n:.{dec}f}"
     if t["anchor"] == "now":
-        return FORMS_NOW[t["form"]].format(n=fmt_n(n))
+        return FORMS_NOW[t["form"]].format(n=ns)
     e = EVENTS[t["event"]].format(c=t["anchor"])
-    s = FORMS_LAMP[t["form"]].format(n=fmt_n(n), e=e)
+    s = FORMS_LAMP[t["form"]].format(n=ns, e=e)
     return s[0].upper() + s[1:]
 
 
 for _k, _v in {"dtrain": dict(kind="train"), "dseen": dict(kind="train"), "dheld": dict(kind="train", held=True),
                "dholes": dict(kind="holes"), "dx2": dict(kind="range", lo=60.0, hi=120.0),
-               "dw600": dict(kind="range", lo=570.0, hi=630.0), "dw3600": dict(kind="range", lo=3570.0, hi=3630.0)}.items():
+               "dw600": dict(kind="range", lo=570.0, hi=630.0), "dw3600": dict(kind="range", lo=3570.0, hi=3630.0),
+               # числа, которых точно не было в обучении: тот же диапазон 4–60 с, значения из dtrain отброшены;
+               # dnovel2 — ещё и запись с двумя знаками после запятой (в обучении только один)
+               "dnovel": dict(kind="novel", dec=1), "dnovel2": dict(kind="novel", dec=2)}.items():
     SUITES[_k] = dict(_v, dual=True)
-for _j, _k in enumerate(("dtrain", "dseen", "dheld", "dholes", "dx2", "dw600", "dw3600")):
+for _j, _k in enumerate(("dtrain", "dseen", "dheld", "dholes", "dx2", "dw600", "dw3600", "dnovel", "dnovel2")):
     SEED_BASE[_k] = 100_000_000 + _j * 1_000_000
+
+
+_TRAIN_VALUES = None
+
+
+def _train_values():
+    """Все числа из инструкций обучающего набора dtrain: собирались эпизоды 0–799 (сохранено 777)."""
+    global _TRAIN_VALUES
+    if _TRAIN_VALUES is None:
+        _TRAIN_VALUES = {round(make_spec2("dtrain", i)["n"], 2) for i in range(800)}
+    return _TRAIN_VALUES
 
 
 def make_spec2(suite, i):
@@ -157,9 +172,21 @@ def make_spec2(suite, i):
     elif cfg["kind"] == "holes":
         lo, hi = HOLES[int(rng.integers(len(HOLES)))]
         n = rng.uniform(lo, hi - 0.1)
+    elif cfg["kind"] == "novel":       # значение, которого нет в обучении и которое не в «дырах» (их проверяет dholes)
+        seen = _train_values()
+        if cfg["dec"] == 1:            # равномерно из всех незнакомых значений с одним знаком
+            pool = [v / 10 for v in range(int(N_MIN * 10), int(N_MAX * 10) + 1)
+                    if v / 10 not in seen and not in_hole(v / 10)]
+            n = pool[int(rng.integers(len(pool)))]
+        else:
+            while True:
+                n = round(math.exp(rng.uniform(math.log(N_MIN), math.log(N_MAX))), cfg["dec"])
+                if round(n, 2) not in seen and round(n, 1) != n and not in_hole(round(n, 1)):
+                    break
     else:
         n = rng.uniform(cfg["lo"], cfg["hi"])
-    n = round(float(n), 1)
+    dec = cfg.get("dec", 1)
+    n = round(float(n), dec)
     anchor = ANCHORS[int(rng.integers(3))]
     cand = [j for j, t in enumerate(TEMPLATES2) if t["anchor"] == anchor and t["held"] == cfg.get("held", False)]
     tpl = cand[int(rng.integers(len(cand)))]
@@ -169,7 +196,7 @@ def make_spec2(suite, i):
     return dict(suite=suite, index=i, seed=seed, n=n, delay_steps=int(round(n / DT)), dual=True,
                 lamp_g=lamp_g, lamp_y=lamp_y, green_left=bool(rng.integers(2)), anchor=anchor,
                 signal_step=anchor_step, template=tpl, held=TEMPLATES2[tpl]["held"],
-                instruction=render2(TEMPLATES2[tpl], n))
+                instruction=render2(TEMPLATES2[tpl], n, dec))
 
 
 _make_spec1 = make_spec

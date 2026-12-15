@@ -16,22 +16,33 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+from common import TEMPLATES2, render2
 from model import TextStates, Watcher, build_policy, vision_tokens
 
 COLORS = ("green", "yellow")
 
 
-def load(root):
+def load(root, use_now=True, seed=0):
+    """Эпизоды с отсчётом от лампы — как есть. Эпизоды с якорем «сейчас» (use_now) — с инструкцией, где названа
+    одна из ламп (обычная формулировка, не отложенная), и разметкой по настоящему состоянию этой лампы.
+    Зачем: в эпизодах с якорем-лампой рука двигается только после события, и наблюдатель выучивает примету
+    «рука пошла — лампа горит». В эпизодах с якорем «сейчас» рука движется при любом состоянии ламп."""
+    rng = np.random.default_rng(seed)
+    lamp_t = {c: [t for t in TEMPLATES2 if t["anchor"] == c and not t["held"]] for c in COLORS}
     eps = []
     for f in sorted(glob.glob(os.path.join(root, "ep_*.npz"))):
         d = np.load(f)
         spec = json.loads(str(d["spec"]))
-        if spec["anchor"] == "now":       # в инструкции нет события — наблюдателю нечего искать
+        now = spec["anchor"] == "now"
+        if now and not use_now:
             continue
-        c = COLORS.index(spec["anchor"])
+        c = int(rng.integers(2)) if now else COLORS.index(spec["anchor"])
+        lab = d["lamps"][:, c]
+        text = render2(lamp_t[COLORS[c]][int(rng.integers(len(lamp_t[COLORS[c]])))], spec["n"]) if now \
+            else spec["instruction"]
         eps.append(dict(base_u=d["base_u"], base_i=d["base_i"], hand_u=d["hand_u"], hand_i=d["hand_i"],
-                        lab=d["lamps"][:, c].astype(np.float32), other=d["lamps"][:, 1 - c],
-                        text=spec["instruction"], sig=spec["signal_step"], spec=spec))
+                        lab=lab.astype(np.float32), other=d["lamps"][:, 1 - c], qpos=d["qpos"],
+                        text=text, sig=int(np.argmax(lab)) if lab.any() else len(lab), now=now, spec=spec))
     return eps
 
 
@@ -61,8 +72,13 @@ def event_check(watcher, policy, ts, eps, dev, bs=128):
         p = np.concatenate(ps)
         f = fire_step(p)
         other_first = int(np.argmax(ep["other"])) if ep["other"].any() else -1
-        out.append(dict(index=ep["spec"]["index"], sig=ep["sig"], fire=f, err=None if f < 0 else f - ep["sig"],
-                        other_on=other_first, other_before=0 <= other_first < ep["sig"]))
+        mv = np.linalg.norm(ep["qpos"][js] - ep["qpos"][0], axis=1) > 0.02
+        off = ep["lab"][js] < 0.5
+        out.append(dict(index=ep["spec"]["index"], now=ep["now"], sig=ep["sig"], fire=f,
+                        err=None if (f < 0 or ep["sig"] >= len(ep["lab"])) else f - ep["sig"],
+                        missed_none=bool(ep["sig"] >= len(ep["lab"]) and f >= 0),
+                        other_on=other_first, other_before=0 <= other_first < ep["sig"],
+                        moving_off=int((mv & off).sum()), moving_off_fp=int(((p > 0.5) & mv & off).sum())))
     return out
 
 
@@ -75,14 +91,16 @@ def main():
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--val", type=float, default=0.1, help="доля эпизодов для проверки")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--use_now", type=int, default=1, help="учить и на эпизодах с якорем «сейчас» (рука движется)")
     args = ap.parse_args()
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
     dev = "cuda"
-    eps = load(args.data)
+    eps = load(args.data, use_now=bool(args.use_now), seed=args.seed)
     n_val = max(1, int(len(eps) * args.val))
     train, val = eps[:-n_val], eps[-n_val:]
-    print(f"эпизодов с событием: обучение {len(train)}, проверка {len(val)}", flush=True)
+    print(f"эпизодов: обучение {len(train)} (из них с якорем «сейчас» {sum(e['now'] for e in train)}), "
+          f"проверка {len(val)}", flush=True)
     policy = build_policy("none", dev).eval()
     for p in policy.parameters():
         p.requires_grad_(False)
@@ -126,16 +144,22 @@ def main():
             ls, acc = [], []
     torch.save(dict(state=watcher.state_dict(), args=vars(args)), os.path.join(out, "watcher.pt"))
     watcher.eval()
-    r = event_check(watcher, policy, ts, val, dev)
+    r_all = event_check(watcher, policy, ts, val, dev)
+    r = [x for x in r_all if not x["now"]]
+    rn = [x for x in r_all if x["now"]]
     err = np.array([x["err"] for x in r if x["err"] is not None])
     s = dict(n=len(r), fired=len(err) / len(r), exact=float(np.mean(err == 0)) * len(err) / len(r),
              within1=float(np.mean(np.abs(err) <= 1)) * len(err) / len(r),
              early=float(np.mean(err < 0)) * len(err) / len(r), late2=float(np.mean(err > 1)) * len(err) / len(r),
              other_before=int(sum(x["other_before"] for x in r)),
-             exact_when_other_before=float(np.mean([x["err"] == 0 for x in r if x["other_before"]] or [np.nan])))
+             exact_when_other_before=float(np.mean([x["err"] == 0 for x in r if x["other_before"]] or [np.nan])),
+             # эпизоды с якорем «сейчас» (рука движется): доля кадров «рука движется, лампа не горит» с ответом «горит»
+             now_eps=len(rn), moving_off_frames=sum(x["moving_off"] for x in rn),
+             moving_off_fp=sum(x["moving_off_fp"] for x in rn) / max(1, sum(x["moving_off"] for x in rn)),
+             now_exact=float(np.mean([x["err"] == 0 for x in rn if x["err"] is not None] or [np.nan])))
     print(json.dumps(s, ensure_ascii=False))
     with open(os.path.join(out, "event_check.json"), "w") as f:
-        json.dump(dict(summary=s, episodes=r), f, ensure_ascii=False, indent=1)
+        json.dump(dict(summary=s, episodes=r_all), f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
