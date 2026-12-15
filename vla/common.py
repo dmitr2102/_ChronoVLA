@@ -143,10 +143,18 @@ for _k, _v in {"dtrain": dict(kind="train"), "dseen": dict(kind="train"), "dheld
                "dw600": dict(kind="range", lo=570.0, hi=630.0), "dw3600": dict(kind="range", lo=3570.0, hi=3630.0),
                # числа, которых точно не было в обучении: тот же диапазон 4–60 с, значения из dtrain отброшены;
                # dnovel2 — ещё и запись с двумя знаками после запятой (в обучении только один)
-               "dnovel": dict(kind="novel", dec=1), "dnovel2": dict(kind="novel", dec=2)}.items():
+               "dnovel": dict(kind="novel", dec=1), "dnovel2": dict(kind="novel", dec=2),
+               # своя команда: время относится к взятию куба, а не к постановке (такого смысла в обучении нет);
+               # dgrasp_ctl — та же задержка и лампа в обычной формулировке
+               "dgrasp": dict(kind="fixed", n=5.0, anchor="green",
+                              text="Pick up the blue cube 5 seconds after the green lamp lights up and put it on the red disc."),
+               "dgrasp_ctl": dict(kind="fixed", n=5.0, anchor="green",
+                                  text="Place the blue cube on the red disc 5 seconds after the green lamp lights up.")}.items():
     SUITES[_k] = dict(_v, dual=True)
-for _j, _k in enumerate(("dtrain", "dseen", "dheld", "dholes", "dx2", "dw600", "dw3600", "dnovel", "dnovel2")):
+for _j, _k in enumerate(("dtrain", "dseen", "dheld", "dholes", "dx2", "dw600", "dw3600", "dnovel", "dnovel2",
+                         "dgrasp", "dgrasp_ctl")):
     SEED_BASE[_k] = 100_000_000 + _j * 1_000_000
+SEED_BASE["dgrasp_ctl"] = SEED_BASE["dgrasp"]     # те же сцены, что у dgrasp: отличается только команда
 
 
 _TRAIN_VALUES = None
@@ -183,11 +191,13 @@ def make_spec2(suite, i):
                 n = round(math.exp(rng.uniform(math.log(N_MIN), math.log(N_MAX))), cfg["dec"])
                 if round(n, 2) not in seen and round(n, 1) != n and not in_hole(round(n, 1)):
                     break
+    elif cfg["kind"] == "fixed":
+        n = cfg["n"]
     else:
         n = rng.uniform(cfg["lo"], cfg["hi"])
     dec = cfg.get("dec", 1)
     n = round(float(n), dec)
-    anchor = ANCHORS[int(rng.integers(3))]
+    anchor = cfg.get("anchor") or ANCHORS[int(rng.integers(3))]
     cand = [j for j, t in enumerate(TEMPLATES2) if t["anchor"] == anchor and t["held"] == cfg.get("held", False)]
     tpl = cand[int(rng.integers(len(cand)))]
     lamp_g = int(rng.integers(LAMP_STEPS[0], LAMP_STEPS[1] + 1))
@@ -196,7 +206,7 @@ def make_spec2(suite, i):
     return dict(suite=suite, index=i, seed=seed, n=n, delay_steps=int(round(n / DT)), dual=True,
                 lamp_g=lamp_g, lamp_y=lamp_y, green_left=bool(rng.integers(2)), anchor=anchor,
                 signal_step=anchor_step, template=tpl, held=TEMPLATES2[tpl]["held"],
-                instruction=render2(TEMPLATES2[tpl], n, dec))
+                instruction=cfg.get("text") or render2(TEMPLATES2[tpl], n, dec))
 
 
 _make_spec1 = make_spec

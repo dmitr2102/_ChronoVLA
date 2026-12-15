@@ -1,0 +1,10 @@
+  готово 8/24, 28 с
+  готово 16/24, 46 с
+  готово 24/24, 52 с
+{"n": 24, "placed": 1.0, "grasped": 1.0, "rest": 1.0, "false_start": 0.0, "pre_disp_cm": 1.324025308713317, "post_move": 0.0, "mikasa": 1.0, "infer": 36.791666666666664, "slept": 0.0, "in_015": 1.0, "in_05": 1.0, "in_1": 1.0, "med_abs": 0.0, "p90_abs": 0.0, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/plan/step_010000.pt", "suite": "dgrasp", "sleep": 0, "replan": 10, "variant": "plan", "seconds": 55, "anchor_ok": 1.0, "number_ok": 1.0, "event_found": 1.0, "event_exact": 1.0, "event_within1": 1.0, "event_on_other_lamp": 0.0, "in_015_green": 1.0}
+записано results/plan_step_010000__dgrasp__awake_self_w2.json
+  готово 8/24, 28 с
+  готово 16/24, 46 с
+  готово 24/24, 52 с
+{"n": 24, "placed": 0.9583333333333334, "grasped": 0.9583333333333334, "rest": 0.9583333333333334, "false_start": 0.2916666666666667, "pre_disp_cm": 2.798374183475971, "post_move": 0.0, "mikasa": 0.9583333333333334, "infer": 36.791666666666664, "slept": 0.0, "in_015": 0.9583333333333334, "in_05": 0.9583333333333334, "in_1": 0.9583333333333334, "med_abs": 0.0, "p90_abs": 0.0, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/plan/step_010000.pt", "suite": "dgrasp_ctl", "sleep": 0, "replan": 10, "variant": "plan", "seconds": 55, "anchor_ok": 1.0, "number_ok": 1.0, "event_found": 1.0, "event_exact": 1.0, "event_within1": 1.0, "event_on_other_lamp": 0.0, "in_015_green": 0.9583333333333334}
+записано results/plan_step_010000__dgrasp_ctl__awake_self_w2.json
