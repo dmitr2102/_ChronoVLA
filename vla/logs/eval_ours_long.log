@@ -1,0 +1,9 @@
+  готово 8/16, 1906 с
+  готово 16/16, 4011 с
+{"n": 16, "placed": 1.0, "grasped": 1.0, "rest": 1.0, "false_start": 0.0, "pre_disp_cm": 0.3640447510406375, "post_move": 0.0, "mikasa": 1.0, "infer": 16.9375, "slept": 720277.5625, "in_015": 1.0, "in_05": 1.0, "in_1": 1.0, "med_abs": 0.0, "p90_abs": 0.0, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/ours/step_010000.pt", "suite": "w36000", "sleep": 1, "replan": 10, "variant": "ours", "seconds": 4024}
+записано results/ours_step_010000__w36000__sleep.json
+  готово 8/16, 684 с
+  готово 16/16, 1225 с
+{"n": 16, "placed": 1.0, "grasped": 1.0, "rest": 1.0, "false_start": 0.0, "pre_disp_cm": 1.0947431903332472, "post_move": 1.0, "mikasa": 1.0, "infer": 1230.3125, "slept": 0.0, "in_015": 1.0, "in_05": 1.0, "in_1": 1.0, "med_abs": 0.0, "p90_abs": 0.05, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/ours/step_010000.pt", "suite": "w600", "sleep": 0, "replan": 10, "variant": "ours", "seconds": 1229}
+записано results/ours_step_010000__w600__awake.json
+exit=0

@@ -9,3 +9,8 @@ Articles/
 prototype/runs/
 prototype/__pycache__/
 prototype/env_create.log
+.ext/
+vla/data/
+vla/runs/
+vla/__pycache__/
+vla/videos/

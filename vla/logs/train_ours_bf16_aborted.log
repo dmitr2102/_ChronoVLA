@@ -1,0 +1,20 @@
+эпизодов 394, кадров 221598, содержательных 48129; загрузка 13 с
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 6009.33it/s]
+Reducing the number of VLM layers to 16 ...
+обучаемых параметров 100.3 млн из 450.5 млн
+шаг    100/20000 потеря 1.9765 lr 2.02e-05 2.59 шаг/с осталось 128 мин память 6.6 ГБ
+шаг    200/20000 потеря 0.5429 lr 4.02e-05 2.60 шаг/с осталось 127 мин память 6.6 ГБ
+шаг    300/20000 потеря 0.2907 lr 6.02e-05 2.60 шаг/с осталось 126 мин память 6.6 ГБ
+шаг    400/20000 потеря 0.1991 lr 8.02e-05 2.60 шаг/с осталось 126 мин память 6.6 ГБ
+шаг    500/20000 потеря 0.1709 lr 1.00e-04 2.60 шаг/с осталось 125 мин память 6.6 ГБ
+шаг    600/20000 потеря 0.1413 lr 1.00e-04 2.60 шаг/с осталось 124 мин память 6.6 ГБ
+шаг    700/20000 потеря 0.1183 lr 1.00e-04 2.60 шаг/с осталось 124 мин память 6.6 ГБ
+шаг    800/20000 потеря 0.1015 lr 9.99e-05 2.60 шаг/с осталось 123 мин память 6.6 ГБ
+шаг    900/20000 потеря 0.0880 lr 9.99e-05 2.57 шаг/с осталось 124 мин память 6.6 ГБ
+шаг   1000/20000 потеря 0.0798 lr 9.98e-05 2.57 шаг/с осталось 123 мин память 6.6 ГБ
+шаг   1100/20000 потеря 0.0740 lr 9.98e-05 2.56 шаг/с осталось 123 мин память 6.6 ГБ
+exit=143

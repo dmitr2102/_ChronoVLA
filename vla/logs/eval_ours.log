@@ -1,0 +1,72 @@
+  готово 8/96, 40 с
+  готово 16/96, 76 с
+  готово 24/96, 108 с
+  готово 32/96, 131 с
+  готово 40/96, 176 с
+  готово 48/96, 195 с
+  готово 56/96, 224 с
+  готово 64/96, 258 с
+  готово 72/96, 287 с
+  готово 80/96, 319 с
+  готово 88/96, 349 с
+  готово 96/96, 369 с
+{"n": 96, "placed": 1.0, "grasped": 1.0, "rest": 1.0, "false_start": 0.0, "pre_disp_cm": 1.1068415362387896, "post_move": 1.0, "mikasa": 1.0, "infer": 64.0, "slept": 0.0, "in_015": 1.0, "in_05": 1.0, "in_1": 1.0, "med_abs": 0.0, "p90_abs": 0.0, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/ours/step_010000.pt", "suite": "seen", "sleep": 0, "replan": 10, "variant": "ours", "seconds": 372}
+записано results/ours_step_010000__seen__awake.json
+  готово 8/96, 22 с
+  готово 16/96, 61 с
+  готово 24/96, 95 с
+  готово 32/96, 118 с
+  готово 40/96, 145 с
+  готово 48/96, 172 с
+  готово 56/96, 193 с
+  готово 64/96, 219 с
+  готово 72/96, 250 с
+  готово 80/96, 288 с
+  готово 88/96, 311 с
+  готово 96/96, 327 с
+{"n": 96, "placed": 1.0, "grasped": 1.0, "rest": 1.0, "false_start": 0.010416666666666666, "pre_disp_cm": 0.8324265480041504, "post_move": 1.0, "mikasa": 1.0, "infer": 57.84375, "slept": 0.0, "in_015": 1.0, "in_05": 1.0, "in_1": 1.0, "med_abs": 0.0, "p90_abs": 0.0, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/ours/step_010000.pt", "suite": "holes", "sleep": 0, "replan": 10, "variant": "ours", "seconds": 330}
+записано results/ours_step_010000__holes__awake.json
+  готово 8/96, 10 с
+  готово 16/96, 20 с
+  готово 24/96, 29 с
+  готово 32/96, 38 с
+  готово 40/96, 48 с
+  готово 48/96, 56 с
+  готово 56/96, 64 с
+  готово 64/96, 73 с
+  готово 72/96, 82 с
+  готово 80/96, 92 с
+  готово 88/96, 101 с
+  готово 96/96, 109 с
+{"n": 96, "placed": 1.0, "grasped": 1.0, "rest": 1.0, "false_start": 0.0, "pre_disp_cm": 0.47014099545776844, "post_move": 0.010416666666666666, "mikasa": 1.0, "infer": 16.9375, "slept": 694.09375, "in_015": 1.0, "in_05": 1.0, "in_1": 1.0, "med_abs": 0.0, "p90_abs": 0.0, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/ours/step_010000.pt", "suite": "seen", "sleep": 1, "replan": 10, "variant": "ours", "seconds": 112}
+записано results/ours_step_010000__seen__sleep.json
+  готово 8/48, 14 с
+  готово 16/48, 28 с
+  готово 24/48, 43 с
+  готово 32/48, 59 с
+  готово 40/48, 74 с
+  готово 48/48, 90 с
+{"n": 48, "placed": 1.0, "grasped": 1.0, "rest": 1.0, "false_start": 0.0, "pre_disp_cm": 0.4335675621405244, "post_move": 0.0, "mikasa": 1.0, "infer": 16.770833333333332, "slept": 2073.9791666666665, "in_015": 1.0, "in_05": 1.0, "in_1": 1.0, "med_abs": 0.0, "p90_abs": 0.0, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/ours/step_010000.pt", "suite": "x2", "sleep": 1, "replan": 10, "variant": "ours", "seconds": 94}
+записано results/ours_step_010000__x2__sleep.json
+  готово 8/48, 43 с
+  готово 16/48, 97 с
+  готово 24/48, 161 с
+  готово 32/48, 233 с
+  готово 40/48, 294 с
+  готово 48/48, 363 с
+{"n": 48, "placed": 1.0, "grasped": 1.0, "rest": 1.0, "false_start": 0.0, "pre_disp_cm": 0.5014696856960654, "post_move": 0.0, "mikasa": 1.0, "infer": 16.895833333333332, "slept": 12309.229166666666, "in_015": 1.0, "in_05": 1.0, "in_1": 1.0, "med_abs": 0.0, "p90_abs": 0.0, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/ours/step_010000.pt", "suite": "w600", "sleep": 1, "replan": 10, "variant": "ours", "seconds": 366}
+записано results/ours_step_010000__w600__sleep.json
+  готово 8/24, 270 с
+  готово 16/24, 472 с
+  готово 24/24, 675 с
+{"n": 24, "placed": 1.0, "grasped": 1.0, "rest": 1.0, "false_start": 0.0, "pre_disp_cm": 0.43440356384962797, "post_move": 0.0, "mikasa": 1.0, "infer": 17.0, "slept": 72317.25, "in_015": 1.0, "in_05": 1.0, "in_1": 1.0, "med_abs": 0.0, "p90_abs": 0.05, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/ours/step_010000.pt", "suite": "w3600", "sleep": 1, "replan": 10, "variant": "ours", "seconds": 678}
+записано results/ours_step_010000__w3600__sleep.json
+  готово 8/48, 120 с
+  готово 16/48, 211 с
+  готово 24/48, 324 с
+  готово 32/48, 417 с
+  готово 40/48, 506 с
+  готово 48/48, 563 с
+{"n": 48, "placed": 1.0, "grasped": 1.0, "rest": 1.0, "false_start": 0.0, "pre_disp_cm": 1.1152362450957298, "post_move": 1.0, "mikasa": 1.0, "infer": 201.70833333333334, "slept": 0.0, "in_015": 1.0, "in_05": 1.0, "in_1": 1.0, "med_abs": 0.0, "p90_abs": 0.0, "bias": 0.0, "early": 0.0, "late": 0.0, "ckpt": "runs/ours/step_010000.pt", "suite": "x2", "sleep": 0, "replan": 10, "variant": "ours", "seconds": 566}
+записано results/ours_step_010000__x2__awake.json
+exit=0

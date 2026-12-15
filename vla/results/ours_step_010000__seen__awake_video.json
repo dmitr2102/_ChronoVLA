@@ -1,0 +1,51 @@
+{
+ "summary": {
+  "n": 1,
+  "placed": 1.0,
+  "grasped": 1.0,
+  "rest": 1.0,
+  "false_start": 0.0,
+  "pre_disp_cm": 0.3571703564375639,
+  "post_move": 1.0,
+  "mikasa": 1.0,
+  "infer": 29.0,
+  "slept": 0.0,
+  "in_015": 1.0,
+  "in_05": 1.0,
+  "in_1": 1.0,
+  "med_abs": 0.05,
+  "p90_abs": 0.05,
+  "bias": -0.05,
+  "early": 0.0,
+  "late": 0.0,
+  "ckpt": "runs/ours/step_010000.pt",
+  "suite": "seen",
+  "sleep": 0,
+  "replan": 10,
+  "variant": "ours",
+  "seconds": 10
+ },
+ "episodes": [
+  {
+   "suite": "seen",
+   "index": 4,
+   "n": 5.4,
+   "signal_step": 20,
+   "target": 128,
+   "placed_at": 127,
+   "grasped_at": 39,
+   "moved_at": 24,
+   "err": -0.05,
+   "pre_disp": 0.003571703564375639,
+   "post_disp": 0.16326461732387543,
+   "post_move": true,
+   "false_start": false,
+   "rest_on_red": true,
+   "mikasa_success": true,
+   "too_early": false,
+   "steps": 290,
+   "n_infer": 29,
+   "slept": 0
+  }
+ ]
+}
