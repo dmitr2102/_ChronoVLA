@@ -16,7 +16,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from common import TEMPLATES2, render2
+from common import TEMPLATES2, TEMPLATES3, render2, render3
 from model import TextStates, Watcher, build_policy, vision_tokens
 
 COLORS = ("green", "yellow")
@@ -29,6 +29,7 @@ def load(root, use_now=True, seed=0):
     «рука пошла — лампа горит». В эпизодах с якорем «сейчас» рука движется при любом состоянии ламп."""
     rng = np.random.default_rng(seed)
     lamp_t = {c: [t for t in TEMPLATES2 if t["anchor"] == c and not t["held"]] for c in COLORS}
+    lamp_t3 = {c: [t for t in TEMPLATES3 if t["anchor"] == c and not t["held"]] for c in COLORS}   # наборы с ролями
     eps = []
     for f in sorted(glob.glob(os.path.join(root, "ep_*.npz"))):
         d = np.load(f)
@@ -38,8 +39,8 @@ def load(root, use_now=True, seed=0):
             continue
         c = int(rng.integers(2)) if now else COLORS.index(spec["anchor"])
         lab = d["lamps"][:, c]
-        text = render2(lamp_t[COLORS[c]][int(rng.integers(len(lamp_t[COLORS[c]])))], spec["n"]) if now \
-            else spec["instruction"]
+        lt, rd = (lamp_t3, render3) if "role" in spec else (lamp_t, render2)
+        text = rd(lt[COLORS[c]][int(rng.integers(len(lt[COLORS[c]])))], spec["n"]) if now else spec["instruction"]
         eps.append(dict(base_u=d["base_u"], base_i=d["base_i"], hand_u=d["hand_u"], hand_i=d["hand_i"],
                         lab=lab.astype(np.float32), other=d["lamps"][:, 1 - c], qpos=d["qpos"],
                         text=text, sig=int(np.argmax(lab)) if lab.any() else len(lab), now=now, spec=spec))

@@ -13,6 +13,10 @@ chronovla-sim; обмен идёт через сокеты (см. serve в sim.p
   * вариант plan (задача с двумя лампами, наборы d*), --mode self: подсказок симулятора нет. Якорь и число
     выбирает планировщик модели по тексту инструкции, момент события пишет наблюдатель по кадрам камер
     (--watcher), момент цели считает код. --mode oracle: якорь, число и момент события берутся из симулятора;
+  * вмешательства в линию времени (варианты plan и role; текст и картинки не меняются):
+    --shift S — момент намерения сдвинут на S секунд; --erase 1 — намерения на линии времени нет;
+    --swap 1 — событием записано загорание другой лампы (только --mode oracle);
+    --force_role R — на линии времени записана роль R, а не та, что в тексте (вариант role);
   * --sleep 1: если новый чанк означает «стоять» (см. hold_pose) и на линии времени есть будущее
     намерение, исполнитель держит позу без вызовов политики до момента намерения минус --margin;
     если намерения нет — держит позу до события, проверяя всё реже (1, 2, 4, … с).
@@ -30,7 +34,7 @@ import numpy as np
 import torch
 
 from common import DT, make_spec
-from model import (EXT_LEAD, Stats, TextStates, Tokenizer, Watcher, build_policy, make_batch, plan_timeline,
+from model import (EXT_LEAD, PLAN_VARIANTS, ROLES, Stats, TextStates, Tokenizer, Watcher, build_policy, make_batch, plan_timeline,
                    vision_tokens)
 
 SIM_PY = "/home/dmitr2102/miniconda3/envs/chronovla-sim/bin/python"
@@ -69,8 +73,13 @@ def unpack(o):
 
 
 class Episode:
-    def __init__(self, spec, obs, plan=None):
+    def __init__(self, spec, obs, plan=None, shift=0, swap=False):
         self.spec, self.obs = spec, obs
+        self.shift = shift       # вмешательство: сдвиг момента намерения, шагов
+        # вмешательство: событием записывается загорание другой лампы (шаг известен из описания эпизода)
+        self.swap_step = None
+        if swap and spec["anchor"] != "now":
+            self.swap_step = spec["lamp_y"] if spec["anchor"] == "green" else spec["lamp_g"]
         # plan: None — как раньше (одна лампа, событие от симулятора); иначе dict(mode, anchor, num, val, qv)
         self.plan = plan
         self.sig = -1            # шаг, на котором наблюдатель увидел лампу
@@ -86,7 +95,7 @@ class Episode:
         self.note_event()
 
         if plan is not None and plan["anchor"] == 0:       # якорь «сейчас»: намерение известно сразу
-            self.target, self.tvalid = int(round(plan["val"] / DT)), True
+            self.target, self.tvalid = int(round(plan["val"] / DT)) + self.shift, True
 
     @property
     def waiting(self):
@@ -101,11 +110,14 @@ class Episode:
     def set_event(self, k):
         self.sig = k
         val = self.spec["n"] if self.plan is None else self.plan["val"]
-        self.target, self.tvalid = k + int(round(val / DT)), True
+        self.target, self.tvalid = k + int(round(val / DT)) + self.shift, True
 
     def note_event(self):
         """Событие от симулятора (старые варианты и режим oracle)."""
-        if self.waiting and not self.watched and self.obs["signal_on"]:
+        if self.swap_step is not None:
+            if self.waiting and self.obs["k"] >= self.swap_step:
+                self.set_event(self.swap_step)
+        elif self.waiting and not self.watched and self.obs["signal_on"]:
             self.set_event(self.obs["k"])
 
     def see(self, k, p, thr=0.5):
@@ -166,6 +178,12 @@ def plan_summary(rs):
         sub = [r for r in rs if r["anchor"] == a]
         if sub:
             out[f"in_015_{a}"] = float(np.mean([r["err"] is not None and abs(r["err"]) <= 0.15 + 1e-9 for r in sub]))
+    if any("role_hat" in r for r in rs):          # вариант role: роль намерения и итог по ролям
+        out["role_ok"] = float(np.mean([r["role_hat"] == r["role"] for r in rs]))
+        for role in ROLES:
+            sub = [r for r in rs if r["role"] == role]
+            if sub:
+                out[f"in_015_{role}"] = float(np.mean([r["err"] is not None and abs(r["err"]) <= 0.15 + 1e-9 for r in sub]))
     return out
 
 
@@ -187,6 +205,10 @@ def main():
     ap.add_argument("--title", default="", help="заголовок в ролике")
     ap.add_argument("--mode", default="self", choices=["self", "oracle"], help="вариант plan: кто пишет линию времени")
     ap.add_argument("--watcher", default="runs/watch/watcher.pt")
+    ap.add_argument("--shift", type=float, default=0.0, help="вмешательство: сдвиг момента намерения на линии времени, с")
+    ap.add_argument("--erase", type=int, default=0, help="вмешательство: намерения на линии времени нет")
+    ap.add_argument("--swap", type=int, default=0, help="вмешательство: событием записывается загорание другой лампы")
+    ap.add_argument("--force_role", default=None, choices=ROLES, help="вмешательство: роль на линии времени (вариант role)")
     args = ap.parse_args()
 
     ck = torch.load(args.ckpt, map_location="cpu", weights_only=False)
@@ -200,8 +222,15 @@ def main():
     tok = Tokenizer(policy)
     stats = Stats(**ck["stats"])
     use_event = variant != "none"
-    plan_v = variant == "plan"
+    plan_v = variant in PLAN_VARIANTS
+    role_v = variant == "role"
     ts = TextStates(policy) if plan_v else None
+    shift_steps = int(round(args.shift / DT))
+    interv = bool(shift_steps or args.erase or args.swap or args.force_role)
+    assert not interv or plan_v, "вмешательства в линию времени есть только у вариантов plan и role"
+    assert not interv or not args.sleep, "вмешательства проверяются без сна"
+    assert not args.swap or args.mode == "oracle", "--swap: шаг другой лампы берётся из симулятора, нужен --mode oracle"
+    assert not args.force_role or role_v, "--force_role только для варианта role"
     watcher = None
     if plan_v and args.mode == "self":
         watcher = Watcher(din=policy.model.vlm_with_expert.config.text_config.hidden_size).to(dev).eval()
@@ -211,13 +240,18 @@ def main():
     def make_plan(spec):
         """Что модель решила по тексту инструкции (self) или что было задано (oracle)."""
         if args.mode == "oracle":
-            return dict(mode="oracle", anchor=0 if spec["anchor"] == "now" else 1, num=0, val=spec["n"])
+            role = args.force_role or spec.get("role", "place")
+            return dict(mode="oracle", anchor=0 if spec["anchor"] == "now" else 1, num=0, val=spec["n"],
+                        role=ROLES.index(role))
         st = ts([spec["instruction"]], dev)
-        al, nl = policy.planner(*st[:4])
-        a, n = int(al.argmax(-1)), int(nl.argmax(-1))
+        out = policy.planner(*st[:4])
+        a, n = int(out[0].argmax(-1)), int(out[1].argmax(-1))
+        r = int(out[2].argmax(-1)) if len(out) > 2 else 0
         with torch.autocast("cuda", dtype=torch.bfloat16):
             qv = watcher.query(st[0], st[1]).float()
-        return dict(mode="self", anchor=a, num=n, val=float(st[4][0, n]), qv=qv)
+        if args.force_role:
+            r = ROLES.index(args.force_role)
+        return dict(mode="self", anchor=a, num=n, val=float(st[4][0, n]), qv=qv, role=r)
     margin = int(round(args.margin / DT))
     after = int(round(args.after / DT))
 
@@ -241,7 +275,8 @@ def main():
         if todo:
             spec = todo.pop(0)
             workers[i].conn.send(("reset", spec))
-            eps[i] = Episode(spec, unpack(workers[i].conn.recv()), make_plan(spec) if plan_v else None)
+            eps[i] = Episode(spec, unpack(workers[i].conn.recv()), make_plan(spec) if plan_v else None,
+                             shift=shift_steps, swap=bool(args.swap))
         else:
             eps[i] = None
 
@@ -260,7 +295,11 @@ def main():
             if plan_v:
                 with torch.no_grad():
                     plan_timeline(policy, ts([e.spec["instruction"] for e in es], dev), [e.sig for e in es],
-                                  [e.k for e in es], sat, dev, force=[(e.plan["anchor"], e.plan["num"]) for e in es])
+                                  [e.k for e in es], sat, dev,
+                                  force=[(e.plan["anchor"], e.plan["num"]) + ((e.plan["role"],) if role_v else ())
+                                         for e in es],
+                                  shift=np.full(len(es), shift_steps) if shift_steps else None,
+                                  erase=np.ones(len(es), dtype=bool) if args.erase else None)
             with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
                 images, img_masks = policy.prepare_images(batch)
                 state = policy.prepare_state(batch)
@@ -298,8 +337,13 @@ def main():
             if args.record and e.plan is not None:     # подписи ролика: что думает модель
                 workers[i].conn.send(("note", dict(anchor=e.plan["anchor"], val=e.plan["val"], color=e.spec["anchor"],
                                                    ev=e.sig if e.plan["anchor"] == 1 else -1,
-                                                   tgt=e.target if e.tvalid else None)))
+                                                   tgt=e.target if e.tvalid else None,
+                                                   role=ROLES[e.plan["role"]] if role_v else None)))
             stop = use_event and e.waiting and not e.watched     # симулятор останавливает на событии (знание симулятора)
+            if e.swap_step is not None:                           # подмена события: пересчёт ровно на шаге другой лампы
+                stop = False
+                if e.waiting and e.queue:
+                    e.queue = e.queue[:max(1, e.swap_step - e.k)]
             want = e.watched and e.waiting                        # наблюдатель смотрит каждый кадр
             if e.sleep is not None:
                 a, n, ev = e.sleep
@@ -350,6 +394,10 @@ def main():
                     r.update(anchor=e.spec["anchor"], held=e.spec["held"], lamp_g=e.spec["lamp_g"], lamp_y=e.spec["lamp_y"],
                              instruction=e.spec["instruction"], mode=e.plan["mode"], anchor_hat=e.plan["anchor"],
                              val_hat=e.plan["val"], event_hat=e.sig, target_hat=e.target if e.tvalid else None)
+                    if role_v:
+                        r.update(role=e.spec.get("role", "place"), role_hat=ROLES[e.plan["role"]])
+                    if interv:
+                        r.update(shift_steps=e.shift, erased=bool(args.erase), swap_step=e.swap_step)
                 results.append(r)
                 if len(results) % 8 == 0:
                     print(f"  готово {len(results)}/{args.n}, {time.time() - t0:.0f} с", flush=True)
@@ -360,6 +408,8 @@ def main():
     s = summarize(results)
     s.update(ckpt=args.ckpt, suite=args.suite, sleep=args.sleep, replan=args.replan, variant=variant,
              seconds=round(time.time() - t0))
+    if interv:
+        s.update(shift=args.shift, erase=args.erase, swap=args.swap, force_role=args.force_role)
     name = os.path.basename(os.path.dirname(args.ckpt)) + "_" + os.path.basename(args.ckpt).replace(".pt", "")
     os.makedirs("results", exist_ok=True)
     if plan_v:

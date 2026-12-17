@@ -1,0 +1,18 @@
+{
+ "data": "data/raw_dtrain",
+ "episodes": 777,
+ "episodes_now": 263,
+ "frames": 417181,
+ "informative": 95017,
+ "distr_frames": 17614,
+ "distr_share_of_frames": 0.042221481802862545,
+ "pre_event_share_of_frames": 0.13156639444269994,
+ "distr_among_informative": 0,
+ "batch": 32,
+ "batch_informative": 16,
+ "batch_idle": 3,
+ "batch_random": 13,
+ "distr_share_of_batch": 0.017152476982412908,
+ "distr_frames_per_batch": 0.548879263437213,
+ "distr_share_of_batch_simulated": 0.01765625
+}

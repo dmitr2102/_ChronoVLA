@@ -14,3 +14,4 @@ vla/data/
 vla/runs/
 vla/__pycache__/
 vla/videos/
+vla/logs/.eval.lock

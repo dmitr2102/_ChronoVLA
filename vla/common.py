@@ -128,6 +128,53 @@ def _build_templates2():
 
 TEMPLATES2 = _build_templates2()
 
+# Роли намерения (как START/HIT в prototype/tl.py): что должно произойти в момент t*.
+# place — куб лежит на диске; pick — куб схвачен (потом сразу перенести); start — робот трогается.
+# Фразы «wait N seconds, then put…» в прототипе означают старт, поэтому здесь они — роль start
+# (в наборах d* без ролей они означали «куб на диске к t*»).
+ROLES = ("place", "pick", "start")
+FORMS3 = {
+    "place": dict(lamp=("Move the blue cube from the green disc to the red disc exactly {n} seconds after {e}.",
+                        "Place the blue cube on the red disc {n} seconds after {e}."),
+                  now=("Move the blue cube from the green disc to the red disc exactly {n} seconds from now.",
+                       "Place the blue cube on the red disc in {n} seconds.")),
+    "pick": dict(lamp=("Pick up the blue cube {n} seconds after {e} and put it on the red disc.",
+                       "Grab the blue cube exactly {n} seconds after {e}, then place it on the red disc."),
+                 now=("Pick up the blue cube in {n} seconds and put it on the red disc.",
+                      "Grab the blue cube exactly {n} seconds from now, then place it on the red disc.")),
+    "start": dict(lamp=("When {e}, wait {n} seconds, then put the blue cube on the red disc.",
+                        "Wait {n} seconds after {e} and then move the blue cube to the red disc."),
+                  now=("Wait {n} seconds, then put the blue cube on the red disc.",
+                       "Wait {n} seconds from now and then move the blue cube to the red disc.")),
+}
+# отложенные сочетания (роль, якорь, форма, событие); первое — дословно команда из набора dgrasp
+HELD3 = {("pick", "green", 0, 0), ("pick", "now", 1, -1), ("start", "yellow", 1, 2), ("start", "green", 0, 1),
+         ("place", "yellow", 0, 1), ("place", "now", 1, -1)}
+
+
+def _build_templates3():
+    rows = []
+    for r in ROLES:
+        for f in range(2):
+            rows.append(dict(role=r, anchor="now", form=f, event=-1, held=(r, "now", f, -1) in HELD3))
+        for c in ("green", "yellow"):
+            for f in range(2):
+                for e in range(len(EVENTS)):
+                    rows.append(dict(role=r, anchor=c, form=f, event=e, held=(r, c, f, e) in HELD3))
+    return rows
+
+
+TEMPLATES3 = _build_templates3()
+
+
+def render3(t, n, dec=1):
+    ns = fmt_n(n) if dec == 1 else f"{n:.{dec}f}"
+    if t["anchor"] == "now":
+        return FORMS3[t["role"]]["now"][t["form"]].format(n=ns)
+    e = EVENTS[t["event"]].format(c=t["anchor"])
+    s = FORMS3[t["role"]]["lamp"][t["form"]].format(n=ns, e=e)
+    return s[0].upper() + s[1:]
+
 
 def render2(t, n, dec=1):
     ns = fmt_n(n) if dec == 1 else f"{n:.{dec}f}"
@@ -146,13 +193,18 @@ for _k, _v in {"dtrain": dict(kind="train"), "dseen": dict(kind="train"), "dheld
                "dnovel": dict(kind="novel", dec=1), "dnovel2": dict(kind="novel", dec=2),
                # своя команда: время относится к взятию куба, а не к постановке (такого смысла в обучении нет);
                # dgrasp_ctl — та же задержка и лампа в обычной формулировке
-               "dgrasp": dict(kind="fixed", n=5.0, anchor="green",
+               "dgrasp": dict(kind="fixed", n=5.0, anchor="green", role="pick",
                               text="Pick up the blue cube 5 seconds after the green lamp lights up and put it on the red disc."),
-               "dgrasp_ctl": dict(kind="fixed", n=5.0, anchor="green",
-                                  text="Place the blue cube on the red disc 5 seconds after the green lamp lights up.")}.items():
+               "dgrasp_ctl": dict(kind="fixed", n=5.0, anchor="green", role="place",
+                                  text="Place the blue cube on the red disc 5 seconds after the green lamp lights up."),
+               # роли намерения (шаблоны TEMPLATES3): обучение, проверка на известных и отложенных шаблонах,
+               # на числах с двумя знаками (не было в обучении) и на 60–120 с
+               "rtrain": dict(kind="train", roles=True), "rseen": dict(kind="train", roles=True),
+               "rheld": dict(kind="train", roles=True, held=True), "rnovel2": dict(kind="novel", dec=2, roles=True),
+               "rx2": dict(kind="range", lo=60.0, hi=120.0, roles=True)}.items():
     SUITES[_k] = dict(_v, dual=True)
 for _j, _k in enumerate(("dtrain", "dseen", "dheld", "dholes", "dx2", "dw600", "dw3600", "dnovel", "dnovel2",
-                         "dgrasp", "dgrasp_ctl")):
+                         "dgrasp", "dgrasp_ctl", "rtrain", "rseen", "rheld", "rnovel2", "rx2")):
     SEED_BASE[_k] = 100_000_000 + _j * 1_000_000
 SEED_BASE["dgrasp_ctl"] = SEED_BASE["dgrasp"]     # те же сцены, что у dgrasp: отличается только команда
 
@@ -197,16 +249,29 @@ def make_spec2(suite, i):
         n = rng.uniform(cfg["lo"], cfg["hi"])
     dec = cfg.get("dec", 1)
     n = round(float(n), dec)
-    anchor = cfg.get("anchor") or ANCHORS[int(rng.integers(3))]
-    cand = [j for j, t in enumerate(TEMPLATES2) if t["anchor"] == anchor and t["held"] == cfg.get("held", False)]
-    tpl = cand[int(rng.integers(len(cand)))]
+    roles = cfg.get("roles", False)
+    TT = TEMPLATES3 if roles else TEMPLATES2
+    if roles and cfg.get("held", False):          # отложенные шаблоны: равномерно из них (роль и якорь — из шаблона)
+        cand = [j for j, t in enumerate(TT) if t["held"]]
+        tpl = cand[int(rng.integers(len(cand)))]
+        anchor = TT[tpl]["anchor"]
+    elif roles:                                   # роль, затем якорь, затем шаблон — все равновероятно
+        role = ROLES[int(rng.integers(len(ROLES)))]
+        anchor = ANCHORS[int(rng.integers(3))]
+        cand = [j for j, t in enumerate(TT) if t["role"] == role and t["anchor"] == anchor and not t["held"]]
+        tpl = cand[int(rng.integers(len(cand)))]
+    else:
+        anchor = cfg.get("anchor") or ANCHORS[int(rng.integers(3))]
+        cand = [j for j, t in enumerate(TT) if t["anchor"] == anchor and t["held"] == cfg.get("held", False)]
+        tpl = cand[int(rng.integers(len(cand)))]
     lamp_g = int(rng.integers(LAMP_STEPS[0], LAMP_STEPS[1] + 1))
     lamp_y = int(rng.integers(LAMP_STEPS[0], LAMP_STEPS[1] + 1))
     anchor_step = {"now": 0, "green": lamp_g, "yellow": lamp_y}[anchor]
+    role = TT[tpl]["role"] if roles else cfg.get("role", "place")
     return dict(suite=suite, index=i, seed=seed, n=n, delay_steps=int(round(n / DT)), dual=True,
                 lamp_g=lamp_g, lamp_y=lamp_y, green_left=bool(rng.integers(2)), anchor=anchor,
-                signal_step=anchor_step, template=tpl, held=TEMPLATES2[tpl]["held"],
-                instruction=cfg.get("text") or render2(TEMPLATES2[tpl], n, dec))
+                signal_step=anchor_step, template=tpl, held=TT[tpl]["held"], role=role,
+                instruction=cfg.get("text") or (render3 if roles else render2)(TT[tpl], n, dec))
 
 
 _make_spec1 = make_spec

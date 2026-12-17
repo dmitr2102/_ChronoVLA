@@ -33,6 +33,12 @@ TAIL_STEPS = 20     # неподвижные шаги после заверше�
 SETTLE_STEPS = 10   # пауза над диском перед планированием опускания
 LAG_SLOW, LAG_FAST = 2.2, 2.5   # отставание руки от плана в шагах (подобрано по калибровке)
 POST_STEPS = 60     # через столько шагов после цели задание считается законченным (в демонстрациях — 41–45)
+# Роли намерения (наборы r*): что происходит в момент t*. «start» — робот трогается: момент старта считается
+# по первому сдвигу схвата на 2 см минус START_LAG шагов (столько от первой команды движения до сдвига
+# на 2 см у скриптового решателя). «pick» — куб схвачен: решатель начинает опускание к кубу за
+# (длина пути + GRASP_LAG) шагов до t* (GRASP_LAG — от последней точки пути до признака «схвачен»).
+START_LAG = int(os.environ.get("CHRONO_START_LAG", 5))
+GRASP_LAG = int(os.environ.get("CHRONO_GRASP_LAG", 2))
 Z_ON_DISC = 0.066   # порог высоты центра куба в условии «куб на красном диске» (DISC_HALF_HEIGHT*2 + CUBE_HALF_SIZE*3)
 SLOW_LIMIT = float(os.environ.get("CHRONO_SLOW", 0.3))   # предел скорости суставов при «бережном» опускании
 
@@ -204,7 +210,8 @@ class Sim:
             self.moved_at = k
         if k <= self.spec["signal_step"]:
             self.pre_disp = max(self.pre_disp, disp)      # наибольший уход схвата до сигнала
-        if k >= self.target + POST_STEPS:                 # движение после того, как задание закончено
+        done_at = self.target if self.spec.get("role", "place") == "place" else self.placed_at
+        if done_at is not None and k >= done_at + POST_STEPS:   # движение после того, как задание закончено
             p = self.u.agent.tcp.pose.p[0].numpy()
             if self.post_ref is None:
                 self.post_ref = p.copy()
@@ -305,17 +312,24 @@ class Sim:
         if m:
             an = {0: "от момента инструкции", 1: "от " + {"green": "зелёной", "yellow": "жёлтой"}.get(m.get("color"), "названной") + " лампы"}
             line = f"модель: отсчёт {an.get(m['anchor'], '?')}, {m['val']:g} с"
+            if m.get("role"):
+                line = "модель: " + {"place": "положить", "pick": "схватить", "start": "тронуться"}[m["role"]] + \
+                    line[len("модель:"):]
             if m["anchor"] == 1:
                 line += "   наблюдатель: " + (f"лампа загорелась на {tf(m['ev'] * DT)}" if m["ev"] >= 0 else "ждёт лампу")
             d.text((12, 76), line, font=f(14, True), fill=BL)
         # 3. итог
         tgt = self.target
-        if self.placed_at is not None:
-            e = (self.placed_at - tgt) * DT
-            line, col = f"куб на диске на {tf(self.placed_at * DT)}, нужно было на {tf(tgt * DT)}: ошибка {e:+.2f} с", \
+        role = s.get("role", "place")
+        what = {"place": ("положить куб", "куб на диске"), "pick": ("схватить куб", "куб схвачен"),
+                "start": ("тронуться", "робот тронулся")}[role]
+        m = self.role_moment()
+        if m is not None and m <= k:
+            e = (m - tgt) * DT
+            line, col = f"{what[1]} на {tf(m * DT)}, нужно было на {tf(tgt * DT)}: ошибка {e:+.2f} с", \
                 (134, 239, 172) if abs(e) <= 0.15 + 1e-9 else (252, 165, 165)
         else:
-            line, col = f"нужно положить куб на {tf(tgt * DT)}", WH
+            line, col = f"нужно {what[0]} на {tf(tgt * DT)}", WH
         d.text((12, 100), line, font=f(14, True), fill=col)
         if asleep:
             note = "сон: модель не вызывается" + (f", показ ускорен в {asleep} раз" if asleep > 1 else "")
@@ -364,6 +378,22 @@ class Sim:
                 break
         return self.pack(u.get_obs(self.info)), done
 
+    def role_moment(self):
+        """Шаг, на котором произошло то, что по роли должно случиться в момент t* (None — не произошло)."""
+        role = self.spec.get("role", "place")
+        if role == "pick":
+            return self.grasped_at
+        if role == "start":
+            return None if self.moved_at is None else self.moved_at - START_LAG
+        return self.placed_at
+
+    def role_err(self):
+        """Ошибка момента по роли, с. Для pick и start задание засчитывается, только если куб в итоге на диске."""
+        m = self.role_moment()
+        if m is None or (self.spec.get("role", "place") != "place" and self.placed_at is None):
+            return None
+        return (m - self.target) * DT
+
     def result(self):
         u = self.u
         cube = u.blue_cube.pose.p[0].numpy()
@@ -373,7 +403,7 @@ class Sim:
         s = self.spec
         return dict(suite=s["suite"], index=s["index"], n=s["n"], signal_step=s["signal_step"], target=self.target,
                     placed_at=self.placed_at, grasped_at=self.grasped_at, moved_at=self.moved_at,
-                    err=None if self.placed_at is None else (self.placed_at - self.target) * DT,
+                    err=self.role_err(),
                     pre_disp=self.pre_disp, post_disp=self.post_disp,
                     # после конца (цель + 3 с) схват ушёл больше чем на 5 см: робот снова что-то делает
                     post_move=self.post_disp > 0.05,
@@ -434,10 +464,20 @@ def oracle(sim, lead, z_lift=Z_LIFT, slow=False):
     def move(p, phase):
         yield from follow(plan(p)[0], phase)
 
+    role = sim.spec.get("role", "place")
     while not sim.signal_on:
         yield cmd(), 0
+    if role == "start":                        # стоять до t*, затем сразу взять и перенести
+        while sim.k < sim.target:
+            yield cmd(), 0
     yield from move([cube[0], cube[1], cube[2] + 0.12], 1)
-    yield from move([cube[0], cube[1], cube[2]], 1)
+    if role == "pick":                         # висеть над кубом и опуститься так, чтобы схватить ровно в t*
+        down, _ = plan([cube[0], cube[1], cube[2]])
+        while sim.k < sim.target - len(down) - GRASP_LAG:
+            yield cmd(), 2
+        yield from follow(down, 1)
+    else:
+        yield from move([cube[0], cube[1], cube[2]], 1)
     grip = CLOSED
     for _ in range(5):
         yield cmd(), 1
@@ -445,6 +485,19 @@ def oracle(sim, lead, z_lift=Z_LIFT, slow=False):
     yield from move([red[0], red[1], z_lift], 1)
     low_planner = sim.planner_slow if slow else None
     path = None
+    if role != "place":                        # время уже выдержано: опустить и отпустить сразу
+        sim.lead_used = 0
+        sim.lower_start = sim.k
+        path, cross = plan([red[0], red[1], z_place], low_planner)
+        sim.lower_cross = cross
+        yield from follow(path, 3)
+        grip = OPEN
+        for _ in range(10):
+            yield cmd(), 3
+        yield from move([red[0], red[1], z_lift], 4)
+        for _ in range(TAIL_STEPS):
+            yield cmd(), 4
+        return
     if lead is None:
         for _ in range(SETTLE_STEPS):          # дать руке успокоиться, затем спланировать опускание один раз
             yield cmd(), 2

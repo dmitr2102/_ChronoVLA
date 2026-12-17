@@ -30,8 +30,12 @@ TL_DIM = K_REC * (1 + PHI_DIM)
 # Внешний таймер срабатывает за столько шагов до цели. 9 — длина опускания в основной задаче;
 # для задачи с переменной высотой задаётся переменной окружения (лучшее фиксированное значение — 15).
 EXT_LEAD = int(os.environ.get("CHRONO_EXT_LEAD", 9))
-VARIANTS = ("none", "ours", "chunk", "raw", "ext", "plan")
+VARIANTS = ("none", "ours", "chunk", "raw", "ext", "plan", "role")
 S_NUM = 2                   # сколько чисел из инструкции может рассматривать указатель числа
+# Роль намерения (вариант role; как START/HIT в prototype/tl.py): что должно произойти в момент t*.
+ROLES = ("place", "pick", "start")   # куб лежит на диске | куб схвачен | робот трогается
+N_ROLE = len(ROLES)
+PLAN_VARIANTS = ("plan", "role")
 IMG_KEYS = ("observation.images.base", "observation.images.hand")
 
 
@@ -70,7 +74,7 @@ def extra_state(k0, sig, target, variant):
     return np.zeros((len(k0), 0), dtype=np.float32)
 
 
-def tl_features2(k0, ev, target, tvalid, sat):
+def tl_features2(k0, ev, target, tvalid, sat, role=None):
     """Как tl_features, но наличие намерения задаётся отдельно от события (якорь «сейчас» — без события).
     k0, ev, target: (B,) в шагах, ev < 0 — события нет; tvalid: (B,) есть ли намерение. -> (B, H, TL_DIM)."""
     k0, ev, target = (np.asarray(x, dtype=np.float64) for x in (k0, ev, target))
@@ -79,16 +83,20 @@ def tl_features2(k0, ev, target, tvalid, sat):
     vi = np.broadcast_to(np.asarray(tvalid, dtype=np.float32)[:, None, None], (len(k0), H, 1))
     fe = phi(ev[:, None] * DT - t, sat) * ve
     fi = phi(target[:, None] * DT - t, sat) * vi
-    return np.concatenate([ve, fe, vi, fi], -1).astype(np.float32)
+    out = [ve, fe, vi, fi]
+    if role is not None:              # роль намерения (вариант role): one-hot, только когда намерение есть
+        r = np.eye(N_ROLE, dtype=np.float32)[np.asarray(role, dtype=np.int64)]
+        out.append(np.broadcast_to(r[:, None, :], (len(k0), H, N_ROLE)) * vi)
+    return np.concatenate(out, -1).astype(np.float32)
 
 
 class TLIn(nn.Module):
     """Обёртка над action_in_proj: вложение действия плюс проекция признаков времени."""
 
-    def __init__(self, lin, hidden):
+    def __init__(self, lin, hidden, din=TL_DIM):
         super().__init__()
         self.lin = lin
-        self.tl = nn.Sequential(nn.Linear(TL_DIM, 512), nn.SiLU(), nn.Linear(512, hidden))
+        self.tl = nn.Sequential(nn.Linear(din, 512), nn.SiLU(), nn.Linear(512, hidden))
         nn.init.zeros_(self.tl[-1].weight)   # в начале обучения добавка равна нулю
         nn.init.zeros_(self.tl[-1].bias)
         self.feats = None
@@ -110,9 +118,10 @@ class Planner(nn.Module):
     Выход: указатель якоря (0 — «сейчас», момент инструкции; 1 — событие, названное в инструкции)
     и указатель числа (одно из чисел, записанных цифрами). Значение числа читает код."""
 
-    def __init__(self, din=960, d=256, L=64):
+    def __init__(self, din=960, d=256, L=64, n_role=0):
         super().__init__()
         self.d = d
+        self.n_role = n_role
         self.inp = nn.Linear(din, d)
         self.pos = nn.Parameter(torch.randn(L, d) * 0.02)
         layer = nn.TransformerEncoderLayer(d, 4, 512, dropout=0.0, batch_first=True, norm_first=True)
@@ -121,6 +130,8 @@ class Planner(nn.Module):
         self.xattn = nn.MultiheadAttention(d, 4, batch_first=True)
         self.anc = nn.Linear(d, 2)
         self.num_q = nn.Linear(d, d)
+        if n_role:
+            self.role = nn.Linear(d, n_role)   # голова роли: что должно произойти в момент намерения
 
     def forward(self, hs, mask, npos, nmask):
         """hs (B, L, din), mask (B, L) — настоящие токены; npos (B, S) — первый токен каждого числа;
@@ -131,7 +142,10 @@ class Planner(nn.Module):
         z = z[:, 0]
         hn = h.gather(1, npos[:, :, None].expand(-1, -1, self.d))
         num = torch.einsum("bd,bsd->bs", self.num_q(z), hn) / self.d ** 0.5
-        return self.anc(z), num.masked_fill(~nmask, -1e4)
+        num = num.masked_fill(~nmask, -1e4)
+        if self.n_role:
+            return self.anc(z), num, self.role(z)
+        return self.anc(z), num
 
 
 class Watcher(nn.Module):
@@ -237,11 +251,13 @@ def build_policy(variant, device="cuda"):
     policy.model.vlm_with_expert.lm_expert.float()
     for n, p in policy.named_parameters():
         assert not p.requires_grad or p.dtype == torch.float32, (n, p.dtype)
-    if variant in ("ours", "chunk", "plan"):
+    if variant in ("ours", "chunk", "plan", "role"):
         m = policy.model
-        m.action_in_proj = TLIn(m.action_in_proj, m.vlm_with_expert.expert_hidden_size)
-    if variant == "plan":
-        policy.planner = Planner(din=policy.model.vlm_with_expert.config.text_config.hidden_size)
+        m.action_in_proj = TLIn(m.action_in_proj, m.vlm_with_expert.expert_hidden_size,
+                                TL_DIM + (N_ROLE if variant == "role" else 0))
+    if variant in PLAN_VARIANTS:
+        policy.planner = Planner(din=policy.model.vlm_with_expert.config.text_config.hidden_size,
+                                 n_role=N_ROLE if variant == "role" else 0)
     return policy.to(device)
 
 
@@ -313,31 +329,47 @@ def make_batch(policy, tok, stats, variant, sat, base, hand, qpos, k0, sig, targ
     return batch
 
 
-def plan_timeline(policy, texts_states, ev, k0, sat, device, force=None):
-    """Линия времени варианта plan. Кандидаты намерения: якорь (сейчас | событие) × число из инструкции;
-    момент кандидата t = t_якоря + число, его считает код. Генератор получает смесь кандидатов с весами
-    p(якорь) · p(число) (как в prototype/tl.py); якорь «событие» доступен, только когда событие записано.
-    force (B, 2): жёсткий выбор (якорь, число) — при проверке. Возвращает логиты указателей."""
+def plan_timeline(policy, texts_states, ev, k0, sat, device, force=None, shift=None, erase=None):
+    """Линия времени вариантов plan и role. Кандидаты намерения: якорь (сейчас | событие) × число из инструкции
+    [× роль, вариант role]; момент кандидата t = t_якоря + число, его считает код. Генератор получает смесь
+    кандидатов с весами p(якорь) · p(число) [· p(роль)] (как в prototype/tl.py); якорь «событие» доступен,
+    только когда событие записано. force (B, 2 или 3): жёсткий выбор (якорь, число[, роль]) — при проверке.
+    Вмешательства при проверке (по умолчанию выключены, обучение их не использует): shift (B,) — на сколько
+    шагов сдвинуть момент намерения на линии времени; erase (B,) bool — намерения на линии времени нет
+    (запись о событии остаётся). Текст инструкции и картинки при этом не меняются.
+    Возвращает логиты указателей: (якорь, число) или (якорь, число, роль)."""
     hs, mask, npos, nmask, nval = texts_states
-    al, nl = policy.planner(hs, mask, npos, nmask)
+    out = policy.planner(hs, mask, npos, nmask)
+    al, nl = out[0], out[1]
+    rl = out[2] if len(out) > 2 else None
     B = len(k0)
     ev = np.asarray(ev, dtype=np.float64)
     if force is None:
         pa, pn = al.float().softmax(-1), nl.float().softmax(-1)
+        pr = rl.float().softmax(-1) if rl is not None else None
     else:
         f = torch.as_tensor(np.asarray(force), device=device)
         pa = nn.functional.one_hot(f[:, 0], 2).float()
         pn = nn.functional.one_hot(f[:, 1], S_NUM).float()
+        pr = nn.functional.one_hot(f[:, 2], N_ROLE).float() if rl is not None else None
     avail = torch.as_tensor(np.stack([np.ones(B), ev >= 0], 1), device=device, dtype=torch.float32)
+    roles = range(N_ROLE) if rl is not None else [None]
     feats, w = [], []
     for a in range(2):
         for n in range(S_NUM):
             t_anchor = np.zeros(B) if a == 0 else ev
             target = t_anchor + nval[:, n] / DT
             ok = (np.ones(B, bool) if a == 0 else ev >= 0) & nmask[:, n].cpu().numpy()
-            feats.append(tl_features2(k0, ev if a == 1 else np.full(B, -1.0), target, ok, sat))
-            w.append(pa[:, a] * avail[:, a] * pn[:, n] * nmask[:, n].float())
+            if shift is not None:
+                target = target + np.asarray(shift, dtype=np.float64)
+            if erase is not None:
+                ok = ok & ~np.asarray(erase, dtype=bool)
+            for r in roles:
+                feats.append(tl_features2(k0, ev if a == 1 else np.full(B, -1.0), target, ok, sat,
+                                          None if r is None else np.full(B, r)))
+                wr = pa[:, a] * avail[:, a] * pn[:, n] * nmask[:, n].float()
+                w.append(wr if r is None else wr * pr[:, r])
     m = policy.model.action_in_proj
     m.feats = torch.as_tensor(np.stack(feats, 1), device=device)
     m.wts = torch.stack(w, 1)
-    return al, nl
+    return (al, nl) if rl is None else (al, nl, rl)

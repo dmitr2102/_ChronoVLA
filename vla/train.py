@@ -14,7 +14,7 @@ import torch
 
 import torch.nn.functional as F
 
-from model import (H, VARIANTS, Stats, TextStates, Tokenizer, build_policy, extra_state, make_batch, plan_timeline,
+from model import (H, PLAN_VARIANTS, ROLES, VARIANTS, Stats, TextStates, Tokenizer, build_policy, extra_state, make_batch, plan_timeline,
                    trainable_state)
 
 
@@ -25,7 +25,7 @@ class Demos:
         files = sorted(glob.glob(os.path.join(root, "ep_*.npz")))[:limit]
         assert files, f"нет эпизодов в {root}"
         self.eps = []
-        ep_id, frame, informative = [], [], []
+        ep_id, frame, informative, distr = [], [], [], []
         for e, f in enumerate(files):
             d = np.load(f)
             spec = json.loads(str(d["spec"]))
@@ -40,19 +40,27 @@ class Demos:
             self.eps.append(dict(base_u=d["base_u"], base_i=d["base_i"], hand_u=d["hand_u"], hand_i=d["hand_i"],
                                  qpos=d["qpos"].astype(np.float32), action=a, T=T, sig=sig,
                                  target=sig + spec["delay_steps"], text=spec["instruction"], dual=dual,
-                                 now=dual and spec["anchor"] == "now"))
+                                 now=dual and spec["anchor"] == "now", role=ROLES.index(spec.get("role", "place"))))
             # кадр «содержательный», если в ближайшие H шагов команда меняется
             ch = np.abs(a[1:] - a[:-1]).max(1) > 1e-6                     # изменение между шагами j и j+1
             cs = np.concatenate([[0], np.cumsum(ch)])
             j = np.arange(T)
             moving = cs[np.minimum(j + H - 1, T - 1)] - cs[j] > 0
             moving &= j >= sig                                           # до сигнала метка — «стоять» (см. chunk)
+            # кадр «с помехой»: названная лампа ещё не загорелась, а другая уже горит (метка там — «стоять»)
+            if dual and spec["anchor"] != "now" and "lamps" in d.files:
+                other = 1 - ("green", "yellow").index(spec["anchor"])
+                dis = d["lamps"][:T, other].astype(bool) & (j < sig)
+            else:
+                dis = np.zeros(T, dtype=bool)
             ep_id.append(np.full(T, e))
             frame.append(j)
             informative.append(moving)
+            distr.append(dis)
         self.ep_id = np.concatenate(ep_id)
         self.frame = np.concatenate(frame)
         self.inf_idx = np.where(np.concatenate(informative))[0]
+        self.distr_idx = np.where(np.concatenate(distr))[0]
         self.n = len(self.frame)
 
     def chunk(self, ep, j):
@@ -82,11 +90,15 @@ class Demos:
         a = np.concatenate([e["action"] for e in self.eps])
         return Stats(st.mean(0), np.maximum(st.std(0), 1e-3), a.mean(0), np.maximum(a.std(0), 1e-3))
 
-    def sample(self, bs, rng, frac_inf=0.5, frac_idle=0.0):
+    def sample(self, bs, rng, frac_inf=0.5, frac_idle=0.0, frac_distr=0.0):
         """Половина пакета — кадры, где скоро движение; frac_idle — кадры «после конца» (см. ниже);
-        остальное — случайные кадры."""
+        frac_distr — кадры «лампа-помеха горит, названная ещё нет» (берутся за счёт случайных; при 0
+        порядок обращений к генератору случайных чисел прежний); остальное — случайные кадры."""
         n_inf, n_idle = int(bs * frac_inf), int(round(bs * frac_idle))
-        idx = np.concatenate([rng.choice(self.inf_idx, n_inf), rng.integers(0, self.n, bs - n_inf - n_idle)])
+        n_distr = int(round(bs * frac_distr))
+        idx = np.concatenate([rng.choice(self.inf_idx, n_inf), rng.integers(0, self.n, bs - n_inf - n_idle - n_distr)])
+        if n_distr:
+            idx = np.concatenate([idx, rng.choice(self.distr_idx, n_distr)])
         items = [(self.eps[self.ep_id[i]], int(self.frame[i]), int(self.frame[i])) for i in idx]
         # Демонстрация кончается через ~2 с после цели, а робот продолжает существовать. Сцена после
         # конца неподвижна, поэтому такие кадры можно достроить: последнее наблюдение, более позднее
@@ -95,7 +107,7 @@ class Demos:
             ep = self.eps[rng.integers(len(self.eps))]
             extra = int(np.exp(rng.uniform(0, np.log(800))))
             items.append((ep, ep["T"] - 1, ep["T"] - 1 + extra))
-        out = dict(base=[], hand=[], qpos=[], k0=[], sig=[], target=[], texts=[], actions=[], y_anchor=[])
+        out = dict(base=[], hand=[], qpos=[], k0=[], sig=[], target=[], texts=[], actions=[], y_anchor=[], y_role=[])
         for ep, j, k0 in items:
             sig, tgt = self.known(ep, j)
             out["base"].append(ep["base_u"][ep["base_i"][j]])
@@ -107,6 +119,7 @@ class Demos:
             out["texts"].append(ep["text"])
             out["actions"].append(self.chunk(ep, j))
             out["y_anchor"].append(0 if ep.get("now") else 1)
+            out["y_role"].append(ep["role"])
         return {k: (v if k == "texts" else np.stack(v)) for k, v in out.items()}
 
 
@@ -122,6 +135,8 @@ def main():
     ap.add_argument("--warmup", type=int, default=500)
     ap.add_argument("--sat", type=float, default=30.0)
     ap.add_argument("--idle", type=float, default=0.1, help="доля кадров «после конца эпизода: стоять»")
+    ap.add_argument("--distr", type=float, default=0.0,
+                    help="доля кадров «лампа-помеха горит, названная ещё нет» в пакете (0 — как раньше)")
     ap.add_argument("--amp", type=int, default=1)
     ap.add_argument("--save_every", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=0)
@@ -135,10 +150,11 @@ def main():
     t0 = time.time()
     ds = Demos(args.data, args.limit)
     stats = ds.stats(args.variant)
-    print(f"эпизодов {len(ds.eps)}, кадров {ds.n}, содержательных {len(ds.inf_idx)}; загрузка {time.time() - t0:.0f} с", flush=True)
+    print(f"эпизодов {len(ds.eps)}, кадров {ds.n}, содержательных {len(ds.inf_idx)}, с помехой до события {len(ds.distr_idx)}; "
+          f"загрузка {time.time() - t0:.0f} с", flush=True)
     policy = build_policy(args.variant, dev)
     tok = Tokenizer(policy)
-    ts = TextStates(policy) if args.variant == "plan" else None
+    ts = TextStates(policy) if args.variant in PLAN_VARIANTS else None
     params = [p for p in policy.parameters() if p.requires_grad]
     print(f"обучаемых параметров {sum(p.numel() for p in params) / 1e6:.1f} млн из "
           f"{sum(p.numel() for p in policy.parameters()) / 1e6:.1f} млн", flush=True)
@@ -157,18 +173,23 @@ def main():
     policy.train()
     torch.cuda.reset_peak_memory_stats()
     t0, acc, log = time.time(), [], open(os.path.join(out, "train.log"), "a")
-    acc_ptr = []
+    acc_ptr, acc_role = [], []
     for step in range(1, total + 1):
-        b = ds.sample(args.batch, rng, frac_idle=args.idle)
+        b = ds.sample(args.batch, rng, frac_idle=args.idle, frac_distr=args.distr)
         batch = make_batch(policy, tok, stats, args.variant, args.sat, b["base"], b["hand"], b["qpos"],
                            b["k0"], b["sig"], b["target"], b["texts"], dev, actions=b["actions"])
         l_ptr = None
-        if args.variant == "plan":
-            al, nl = plan_timeline(policy, ts(b["texts"], dev), b["sig"], b["k0"], args.sat, dev)
+        if args.variant in PLAN_VARIANTS:
+            pout = plan_timeline(policy, ts(b["texts"], dev), b["sig"], b["k0"], args.sat, dev)
+            al, nl = pout[0], pout[1]
             y = torch.as_tensor(b["y_anchor"], device=dev)
             # подсказка числа: число в инструкции одно, поэтому указатель числа здесь всегда 0
             l_ptr = F.cross_entropy(al.float(), y) + F.cross_entropy(nl.float(), torch.zeros_like(y))
             acc_ptr.append(float((al.argmax(-1) == y).float().mean()))
+            if len(pout) > 2:                      # вариант role: подсказка роли
+                yr = torch.as_tensor(b["y_role"], device=dev)
+                l_ptr = l_ptr + F.cross_entropy(pout[2].float(), yr)
+                acc_role.append(float((pout[2].argmax(-1) == yr).float().mean()))
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=bool(args.amp)):
             loss, _ = policy.forward(batch)
         if l_ptr is not None and args.sup > 0:
@@ -184,8 +205,9 @@ def main():
             msg = (f"шаг {step:6d}/{total} потеря {np.mean(acc):.4f} lr {sched.get_last_lr()[0]:.2e} "
                    f"{step / el:.2f} шаг/с осталось {(total - step) / (step / el) / 60:.0f} мин "
                    f"память {torch.cuda.max_memory_allocated() / 2**30:.1f} ГБ"
-                   + (f" якорь верно {np.mean(acc_ptr):.3f}" if acc_ptr else ""))
-            acc_ptr = []
+                   + (f" якорь верно {np.mean(acc_ptr):.3f}" if acc_ptr else "")
+                   + (f" роль верно {np.mean(acc_role):.3f}" if acc_role else ""))
+            acc_ptr, acc_role = [], []
             print(msg, flush=True)
             log.write(msg + "\n")
             log.flush()
