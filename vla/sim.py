@@ -33,6 +33,7 @@ TAIL_STEPS = 20     # неподвижные шаги после заверше�
 SETTLE_STEPS = 10   # пауза над диском перед планированием опускания
 LAG_SLOW, LAG_FAST = 2.2, 2.5   # отставание руки от плана в шагах (подобрано по калибровке)
 POST_STEPS = 60     # через столько шагов после цели задание считается законченным (в демонстрациях — 41–45)
+TRACE_AFTER = 40    # диагностика (spec["trace"]): путь схвата пишется до события-якоря и ещё столько шагов
 # Роли намерения (наборы r*): что происходит в момент t*. «start» — робот трогается: момент старта считается
 # по первому сдвигу схвата на 2 см минус START_LAG шагов (столько от первой команды движения до сдвига
 # на 2 см у скриптового решателя). «pick» — куб схвачен: решатель начинает опускание к кубу за
@@ -166,6 +167,9 @@ class Sim:
         self.pre_disp = 0.0
         self.post_ref, self.post_disp = None, 0.0
         self.tcp0 = u.agent.tcp.pose.p[0].numpy().copy()
+        # диагностика: на каждом шаге [шаг, уход схвата от исходной точки, расстояние до куба], мм
+        self.trace = [] if spec.get("trace") else None
+        self.cube0 = u.blue_cube.pose.p[0].numpy().copy()
         self.info = u.get_info()
         self.rec = [] if spec.get("record") else None
         if self.rec is not None:
@@ -210,6 +214,9 @@ class Sim:
             self.moved_at = k
         if k <= self.spec["signal_step"]:
             self.pre_disp = max(self.pre_disp, disp)      # наибольший уход схвата до сигнала
+        if self.trace is not None and k <= self.spec["signal_step"] + TRACE_AFTER:
+            p = self.u.agent.tcp.pose.p[0].numpy()
+            self.trace.append([k, int(round(disp * 1000)), int(round(float(np.linalg.norm(p - self.cube0)) * 1000))])
         done_at = self.target if self.spec.get("role", "place") == "place" else self.placed_at
         if done_at is not None and k >= done_at + POST_STEPS:   # движение после того, как задание закончено
             p = self.u.agent.tcp.pose.p[0].numpy()
@@ -401,16 +408,19 @@ class Sim:
         rest = bool(np.linalg.norm(cube[:2] - red[:2]) < u.GOAL_THRESH and cube[2] < 0.04
                     and not bool(u.agent.is_grasping(u.blue_cube)[0]))
         s = self.spec
-        return dict(suite=s["suite"], index=s["index"], n=s["n"], signal_step=s["signal_step"], target=self.target,
-                    placed_at=self.placed_at, grasped_at=self.grasped_at, moved_at=self.moved_at,
-                    err=self.role_err(),
-                    pre_disp=self.pre_disp, post_disp=self.post_disp,
-                    # после конца (цель + 3 с) схват ушёл больше чем на 5 см: робот снова что-то делает
-                    post_move=self.post_disp > 0.05,
-                    # фальстарт: до сигнала схват ушёл больше чем на 5 см (подход к кубу — около 20 см)
-                    false_start=self.pre_disp > 0.05,
-                    rest_on_red=rest, mikasa_success=bool(self.info["success"][0]),
-                    too_early=bool(self.info["too_early"][0]), steps=self.k)
+        out = dict(suite=s["suite"], index=s["index"], n=s["n"], signal_step=s["signal_step"], target=self.target,
+                   placed_at=self.placed_at, grasped_at=self.grasped_at, moved_at=self.moved_at,
+                   err=self.role_err(),
+                   pre_disp=self.pre_disp, post_disp=self.post_disp,
+                   # после конца (цель + 3 с) схват ушёл больше чем на 5 см: робот снова что-то делает
+                   post_move=self.post_disp > 0.05,
+                   # фальстарт: до сигнала схват ушёл больше чем на 5 см (подход к кубу — около 20 см)
+                   false_start=self.pre_disp > 0.05,
+                   rest_on_red=rest, mikasa_success=bool(self.info["success"][0]),
+                   too_early=bool(self.info["too_early"][0]), steps=self.k)
+        if self.trace is not None:
+            out["trace"] = self.trace
+        return out
 
 
 def oracle(sim, lead, z_lift=Z_LIFT, slow=False):

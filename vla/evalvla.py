@@ -17,6 +17,11 @@ chronovla-sim; обмен идёт через сокеты (см. serve в sim.p
     --shift S — момент намерения сдвинут на S секунд; --erase 1 — намерения на линии времени нет;
     --swap 1 — событием записано загорание другой лампы (только --mode oracle);
     --force_role R — на линии времени записана роль R, а не та, что в тексте (вариант role);
+  * диагностика (по умолчанию выключена, поведение прежнее): --trace 1 — в файл результата пишутся путь схвата
+    до события (trace: [шаг, уход от исходной точки, расстояние до куба] в мм) и решения исполнителя на каждом
+    вызове модели (calls: [шаг, чанк «стоять», что сделано, на сколько шагов]); --fresh_backoff 1 — интервал
+    проверок сна без срока сбрасывается, когда событие записано (без этого он растёт, пока робот ждёт события,
+    и тот же интервал используется после пробуждения перед намерением);
   * --sleep 1: если новый чанк означает «стоять» (см. hold_pose) и на линии времени есть будущее
     намерение, исполнитель держит позу без вызовов политики до момента намерения минус --margin;
     если намерения нет — держит позу до события, проверяя всё реже (1, 2, 4, … с).
@@ -90,6 +95,8 @@ class Episode:
         self.queue = []          # команды к исполнению
         self.sleep = None        # (команда, число шагов, будить по событию)
         self.backoff = 20        # шагов до следующей проверки при сне без срока
+        self.fresh = False       # диагностика: сбрасывать backoff, когда событие записано
+        self.log = []            # диагностика: решения исполнителя на каждом вызове модели
         self.n_infer = 0
         self.slept = 0
         self.note_event()
@@ -111,6 +118,8 @@ class Episode:
         self.sig = k
         val = self.spec["n"] if self.plan is None else self.plan["val"]
         self.target, self.tvalid = k + int(round(val / DT)) + self.shift, True
+        if self.fresh:
+            self.backoff = 20
 
     def note_event(self):
         """Событие от симулятора (старые варианты и режим oracle)."""
@@ -209,6 +218,8 @@ def main():
     ap.add_argument("--erase", type=int, default=0, help="вмешательство: намерения на линии времени нет")
     ap.add_argument("--swap", type=int, default=0, help="вмешательство: событием записывается загорание другой лампы")
     ap.add_argument("--force_role", default=None, choices=ROLES, help="вмешательство: роль на линии времени (вариант role)")
+    ap.add_argument("--trace", type=int, default=0, help="диагностика: писать путь схвата до события и решения исполнителя")
+    ap.add_argument("--fresh_backoff", type=int, default=0, help="диагностика: сбрасывать интервал проверок сна при событии")
     args = ap.parse_args()
 
     ck = torch.load(args.ckpt, map_location="cpu", weights_only=False)
@@ -263,6 +274,9 @@ def main():
         for sp in specs:
             sp["record"] = os.path.abspath(os.path.join(args.record, f"{args.suite}_{sp['index']:04d}.mp4"))
             sp["title"] = args.title
+    if args.trace:
+        for sp in specs:
+            sp["trace"] = True
     todo = list(specs)
     tmp = tempfile.mkdtemp(prefix="chrono_eval_")
     workers = [Worker(i, tmp) for i in range(min(args.workers, args.n))]
@@ -277,6 +291,7 @@ def main():
             workers[i].conn.send(("reset", spec))
             eps[i] = Episode(spec, unpack(workers[i].conn.recv()), make_plan(spec) if plan_v else None,
                              shift=shift_steps, swap=bool(args.swap))
+            eps[i].fresh = bool(args.fresh_backoff)
         else:
             eps[i] = None
 
@@ -314,11 +329,14 @@ def main():
                     if plan_v:
                         pending = e.tvalid and e.target - margin > e.k
                     if pending:                       # сон до своего намерения
+                        e.log.append([e.k, 1, "sleep_intent", e.target - margin - e.k])
                         e.sleep = (hold, e.target - margin - e.k, False)
                     elif e.watched and e.waiting:     # сон без срока, будит обученный наблюдатель: смотреть кадры
+                        e.log.append([e.k, 1, "watch", e.backoff])
                         e.watch_left, e.hold = e.backoff, hold
                         e.backoff = min(e.backoff * 2, 1200)
                     else:                             # сон без срока: проверки всё реже
+                        e.log.append([e.k, 1, "sleep_open", e.backoff])
                         e.sleep = (hold, e.backoff, use_event and e.sig < 0)
                         e.backoff = min(e.backoff * 2, 1200)
                 else:
@@ -328,6 +346,7 @@ def main():
                         fire = e.target - EXT_LEAD
                         if e.k < fire < e.k + n:
                             n = fire - e.k
+                    e.log.append([e.k, int(still), "run", n])
                     e.queue = list(a[:n])
         # 2. шаги симуляторов (все процессы работают одновременно)
         active = [i for i, e in enumerate(eps) if e is not None]
@@ -398,6 +417,10 @@ def main():
                         r.update(role=e.spec.get("role", "place"), role_hat=ROLES[e.plan["role"]])
                     if interv:
                         r.update(shift_steps=e.shift, erased=bool(args.erase), swap_step=e.swap_step)
+                if args.trace:                         # одной строкой, чтобы файл результата не разрастался
+                    r["calls"] = json.dumps(e.log, separators=(",", ":"))
+                    if "trace" in r:
+                        r["trace"] = json.dumps(r["trace"], separators=(",", ":"))
                 results.append(r)
                 if len(results) % 8 == 0:
                     print(f"  готово {len(results)}/{args.n}, {time.time() - t0:.0f} с", flush=True)
@@ -410,6 +433,8 @@ def main():
              seconds=round(time.time() - t0))
     if interv:
         s.update(shift=args.shift, erase=args.erase, swap=args.swap, force_role=args.force_role)
+    if args.trace or args.fresh_backoff:
+        s.update(trace=args.trace, fresh_backoff=args.fresh_backoff)
     name = os.path.basename(os.path.dirname(args.ckpt)) + "_" + os.path.basename(args.ckpt).replace(".pt", "")
     os.makedirs("results", exist_ok=True)
     if plan_v:
