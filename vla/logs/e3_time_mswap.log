@@ -1,0 +1,14 @@
+  готово 8/96, 91 с
+  готово 16/96, 152 с
+  готово 24/96, 223 с
+  готово 32/96, 289 с
+  готово 40/96, 362 с
+  готово 48/96, 421 с
+  готово 56/96, 471 с
+  готово 64/96, 540 с
+  готово 72/96, 602 с
+  готово 80/96, 664 с
+  готово 88/96, 740 с
+  готово 96/96, 779 с
+{"n": 96, "ok": 0.8125, "final_ok": 0.8541666666666666, "false_start": 0.020833333333333332, "post_move": 0.07291666666666667, "infer": 113.41666666666667, "slept": 0.0, "intents": 192, "timed": 192, "int_in_015": 0.8958333333333334, "int_done": 0.921875, "int_false_start": 0.010416666666666666, "med_abs": 0.05, "p90_abs": 0.1, "by_intent": {"place_ACC_timed": {"n": 96, "ok": 0.8645833333333334, "done": 0.875, "false_start": 0.0}, "tap_ACC_timed": {"n": 96, "ok": 0.9270833333333334, "done": 0.96875, "false_start": 0.020833333333333332}}, "by_type": {"double": {"n": 96, "ok": 0.8125}}, "parse_ok": 1.0, "ok_given_parse": 0.8125, "events": 120, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/time_a/step_010000.pt", "suite": "mswap", "sleep": 0, "replan": 10, "variant": "tl2", "mode": "self", "fix_pose": 2, "seconds": 783, "shift": null, "swap": 1, "erase": null, "grasped": 0.9166666666666666, "moved": 1.0}
+записано results/time_a_step_010000__mswap__awake_self_swap.json

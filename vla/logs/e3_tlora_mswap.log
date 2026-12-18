@@ -1,0 +1,14 @@
+  готово 8/96, 85 с
+  готово 16/96, 145 с
+  готово 24/96, 211 с
+  готово 32/96, 273 с
+  готово 40/96, 341 с
+  готово 48/96, 395 с
+  готово 56/96, 446 с
+  готово 64/96, 510 с
+  готово 72/96, 567 с
+  готово 80/96, 623 с
+  готово 88/96, 693 с
+  готово 96/96, 731 с
+{"n": 96, "ok": 0.9479166666666666, "final_ok": 1.0, "false_start": 0.010416666666666666, "post_move": 0.0, "infer": 113.41666666666667, "slept": 0.0, "intents": 192, "timed": 192, "int_in_015": 0.9739583333333334, "int_done": 0.9947916666666666, "int_false_start": 0.005208333333333333, "med_abs": 0.0, "p90_abs": 0.05, "by_intent": {"place_ACC_timed": {"n": 96, "ok": 0.9791666666666666, "done": 1.0, "false_start": 0.0}, "tap_ACC_timed": {"n": 96, "ok": 0.96875, "done": 0.9895833333333334, "false_start": 0.010416666666666666}}, "by_type": {"double": {"n": 96, "ok": 0.9479166666666666}}, "parse_ok": 1.0, "ok_given_parse": 0.9479166666666666, "events": 120, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/tlora_a/step_010000.pt", "suite": "mswap", "sleep": 0, "replan": 10, "variant": "tl2", "mode": "self", "fix_pose": 2, "acc_lead": null, "seconds": 734, "shift": null, "swap": 1, "erase": null, "grasped": 1.0, "moved": 1.0}
+записано results/tlora_a_step_010000__mswap__awake_self_swap.json

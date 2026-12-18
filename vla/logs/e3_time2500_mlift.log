@@ -1,0 +1,5 @@
+  готово 8/24, 60 с
+  готово 16/24, 92 с
+  готово 24/24, 115 с
+{"n": 24, "ok": 0.3333333333333333, "final_ok": 1.0, "false_start": 0.0, "post_move": 0.0, "infer": 74.95833333333333, "slept": 0.0, "intents": 24, "timed": 24, "int_in_015": 0.3333333333333333, "int_done": 0.5, "int_false_start": 0.0, "med_abs": 0.1, "p90_abs": 1.4500000000000004, "by_intent": {"lift_ACC_timed": {"n": 14, "ok": 0.0, "done": 0.21428571428571427, "false_start": 0.0}, "lift_BEG_timed": {"n": 10, "ok": 0.8, "done": 0.9, "false_start": 0.0}}, "by_type": {"single": {"n": 24, "ok": 0.3333333333333333}}, "parse_ok": 1.0, "ok_given_parse": 0.3333333333333333, "events": 15, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/time_a/step_002500.pt", "suite": "mlift", "sleep": 0, "replan": 10, "variant": "tl2", "mode": "self", "fix_pose": 2, "seconds": 118}
+записано results/time_a_step_002500__mlift__awake_self_smoke.json

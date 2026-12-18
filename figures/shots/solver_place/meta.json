@@ -1,0 +1,45 @@
+{
+ "name": "solver_place",
+ "source": "скриптовый решатель, набор muntimed, эпизод 1",
+ "suite": "muntimed",
+ "index": 1,
+ "instruction": "Can you put the blue cube down on the red disc?",
+ "clean": [
+  "put the blue cube down on the red disc"
+ ],
+ "lamp_g": 130,
+ "lamp_y": 176,
+ "steps": [
+  2,
+  14,
+  23,
+  36,
+  53,
+  96
+ ],
+ "at": "2,grasp-6,grasp+3,(grasp+place)//2,place,end",
+ "sched": [
+  {
+   "name": "place",
+   "asp": 1,
+   "timed": false,
+   "anchor": "now",
+   "sec": 0.0,
+   "s": 0,
+   "t": 0
+  }
+ ],
+ "events": {
+  "grasp": 20,
+  "touch": null,
+  "lift": 29,
+  "place": 53
+ },
+ "events_replayed": {
+  "grasp": 20,
+  "touch": null,
+  "lift": 29,
+  "place": 53
+ },
+ "total_steps": 96
+}

@@ -1,0 +1,44 @@
+{
+ "name": "time_a_lift_by_moment",
+ "source": "модель runs/time_a/step_010000.pt, файл vla/results/time_a_step_010000__mlift__awake_self_smoke_trace.json, эпизод 4",
+ "suite": "mlift",
+ "index": 4,
+ "instruction": "6.8 seconds after the yellow lamp lights up raise the blue cube.",
+ "clean": [
+  "raise the blue cube"
+ ],
+ "lamp_g": 136,
+ "lamp_y": 85,
+ "steps": [
+  181,
+  213,
+  224,
+  235,
+  271
+ ],
+ "at": "t0-40,t0-8,t0+3,t0+14,t0+50",
+ "sched": [
+  {
+   "name": "lift",
+   "asp": 0,
+   "timed": true,
+   "anchor": "yellow",
+   "sec": 6.8,
+   "s": 161,
+   "t": 221
+  }
+ ],
+ "events": {
+  "grasp": null,
+  "touch": 224,
+  "lift": null,
+  "place": null
+ },
+ "events_replayed": {
+  "grasp": null,
+  "touch": 224,
+  "lift": null,
+  "place": null
+ },
+ "total_steps": 430
+}

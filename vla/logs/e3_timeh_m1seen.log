@@ -1,0 +1,14 @@
+  готово 8/96, 65 с
+  готово 16/96, 92 с
+  готово 24/96, 130 с
+  готово 32/96, 162 с
+  готово 40/96, 203 с
+  готово 48/96, 234 с
+  готово 56/96, 269 с
+  готово 64/96, 298 с
+  готово 72/96, 337 с
+  готово 80/96, 380 с
+  готово 88/96, 427 с
+  готово 96/96, 452 с
+{"n": 96, "ok": 0.9375, "final_ok": 0.9375, "false_start": 0.0, "post_move": 0.020833333333333332, "infer": 72.83333333333333, "slept": 0.0, "intents": 96, "timed": 96, "int_in_015": 0.9375, "int_done": 0.9375, "int_false_start": 0.0, "med_abs": 0.05, "p90_abs": 0.1, "by_intent": {"place_ACC_timed": {"n": 50, "ok": 0.88, "done": 0.88, "false_start": 0.0}, "place_BEG_timed": {"n": 46, "ok": 1.0, "done": 1.0, "false_start": 0.0}}, "by_type": {"single": {"n": 96, "ok": 0.9375}}, "parse_ok": 1.0, "ok_given_parse": 0.9375, "events": 70, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/time_h/step_010000.pt", "suite": "m1seen", "sleep": 0, "replan": 10, "variant": "tl2", "mode": "self", "fix_pose": 2, "acc_lead": null, "seconds": 454}
+записано results/time_h_step_010000__m1seen__awake_self.json

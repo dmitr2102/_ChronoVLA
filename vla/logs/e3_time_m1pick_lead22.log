@@ -1,0 +1,8 @@
+  готово 8/48, 73 с
+  готово 16/48, 106 с
+  готово 24/48, 126 с
+  готово 32/48, 173 с
+  готово 40/48, 213 с
+  готово 48/48, 243 с
+{"n": 48, "ok": 0.9791666666666666, "final_ok": 0.9791666666666666, "false_start": 0.0, "post_move": 0.22916666666666666, "infer": 75.9375, "slept": 0.0, "intents": 48, "timed": 48, "int_in_015": 0.9791666666666666, "int_done": 0.9791666666666666, "int_false_start": 0.0, "med_abs": 0.05, "p90_abs": 0.1, "by_intent": {"pick+put_ACC_timed": {"n": 31, "ok": 0.967741935483871, "done": 0.967741935483871, "false_start": 0.0}, "pick+put_BEG_timed": {"n": 17, "ok": 1.0, "done": 1.0, "false_start": 0.0}}, "by_type": {"single": {"n": 48, "ok": 0.9791666666666666}}, "parse_ok": 1.0, "ok_given_parse": 0.9791666666666666, "events": 31, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/time_a/step_010000.pt", "suite": "m1pick", "sleep": 0, "replan": 10, "variant": "tl2", "mode": "self", "fix_pose": 2, "acc_lead": 22, "seconds": 246}
+записано results/time_a_step_010000__m1pick__awake_self_lead22.json

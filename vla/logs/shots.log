@@ -1,0 +1,22 @@
+solver_place: шаги [2, 14, 23, 36, 53, 96]; команда: Can you put the blue cube down on the red disc?
+   события: {'grasp': 20, 'touch': None, 'lift': 29, 'place': 53} | при повторе те же 
+solver_tap: шаги [2, 11, 19, 52]; команда: Please touch the top of the blue cube.
+   события: {'grasp': None, 'touch': 19, 'lift': None, 'place': None} | при повторе те же 
+solver_lift: шаги [2, 18, 25, 45]; команда: Raise the blue cube above the table right now.
+   события: {'grasp': 24, 'touch': None, 'lift': 33, 'place': None} | при повторе те же 
+03:03 results/tl2_a_step_010000__m1seen__awake_self_smoke_trace.json
+tl2_a_place_by_moment: шаги [145, 168, 230, 280, 295, 330]; команда: Place the blue cube on the red disc 6.5 seconds after the lamp turns green.
+   события: {'grasp': 217, 'touch': None, 'lift': 226, 'place': 295} | при повторе те же 
+03:15 results/tl2_a_step_010000__m2held__awake_self_smoke_trace.json
+tl2_a_two_intents: шаги [33, 80, 150, 201, 276, 306]; команда: Move the blue cube from the green disc to the red disc and press the blue cube from above. The latter should happen 12.3 seconds after the lamp turns green, the former 6 seconds after the green light comes on.
+   события: {'grasp': 71, 'touch': 276, 'lift': 80, 'place': 149} | при повторе те же 
+03:28 results/time_a_step_010000__mlift__awake_self_smoke_trace.json
+time_a_lift_by_moment: шаги [181, 213, 224, 235, 271]; команда: 6.8 seconds after the yellow lamp lights up raise the blue cube.
+   события: {'grasp': None, 'touch': 224, 'lift': None, 'place': None} | при повторе те же 
+03:37 results/tlora_a_step_010000__mlift__awake_self_smoke_trace.json
+tlora_a_lift_by_moment: шаги [181, 213, 224, 235, 271]; команда: 6.8 seconds after the yellow lamp lights up raise the blue cube.
+   события: {'grasp': 224, 'touch': None, 'lift': 233, 'place': None} | при повторе те же 
+03:38 results/tl2_a_step_010000__mlift__awake_self_smoke_trace.json
+tl2_a_lift_by_moment: шаги [181, 213, 224, 235, 271]; команда: 6.8 seconds after the yellow lamp lights up raise the blue cube.
+   события: {'grasp': 221, 'touch': None, 'lift': 230, 'place': None} | при повторе те же 
+03:38 снимки готовы

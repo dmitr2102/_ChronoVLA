@@ -1,0 +1,8 @@
+  готово 8/48, 64 с
+  готово 16/48, 101 с
+  готово 24/48, 140 с
+  готово 32/48, 179 с
+  готово 40/48, 218 с
+  готово 48/48, 254 с
+{"n": 48, "ok": 0.4166666666666667, "final_ok": 1.0, "false_start": 0.0, "post_move": 0.0, "infer": 78.25, "slept": 0.0, "intents": 48, "timed": 48, "int_in_015": 0.4166666666666667, "int_done": 1.0, "int_false_start": 0.0, "med_abs": 0.55, "p90_abs": 0.7000000000000001, "by_intent": {"lift_ACC_timed": {"n": 28, "ok": 0.0, "done": 1.0, "false_start": 0.0}, "lift_BEG_timed": {"n": 20, "ok": 1.0, "done": 1.0, "false_start": 0.0}}, "by_type": {"single": {"n": 48, "ok": 0.4166666666666667}}, "parse_ok": 1.0, "ok_given_parse": 0.4166666666666667, "events": 32, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/tlora_a/step_010000.pt", "suite": "mlift", "sleep": 0, "replan": 10, "variant": "tl2", "mode": "self", "fix_pose": 2, "acc_lead": null, "seconds": 257}
+записано results/tlora_a_step_010000__mlift__awake_self.json

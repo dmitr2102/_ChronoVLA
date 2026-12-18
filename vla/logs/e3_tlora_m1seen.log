@@ -1,0 +1,14 @@
+  готово 8/96, 71 с
+  готово 16/96, 100 с
+  готово 24/96, 142 с
+  готово 32/96, 177 с
+  готово 40/96, 223 с
+  готово 48/96, 257 с
+  готово 56/96, 297 с
+  готово 64/96, 328 с
+  готово 72/96, 371 с
+  готово 80/96, 418 с
+  готово 88/96, 471 с
+  готово 96/96, 500 с
+{"n": 96, "ok": 0.9895833333333334, "final_ok": 1.0, "false_start": 0.0, "post_move": 0.0, "infer": 72.83333333333333, "slept": 0.0, "intents": 96, "timed": 96, "int_in_015": 0.9895833333333334, "int_done": 1.0, "int_false_start": 0.0, "med_abs": 0.05, "p90_abs": 0.1, "by_intent": {"place_ACC_timed": {"n": 50, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "place_BEG_timed": {"n": 46, "ok": 0.9782608695652174, "done": 1.0, "false_start": 0.0}}, "by_type": {"single": {"n": 96, "ok": 0.9895833333333334}}, "parse_ok": 1.0, "ok_given_parse": 0.9895833333333334, "events": 70, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/tlora_a/step_010000.pt", "suite": "m1seen", "sleep": 0, "replan": 10, "variant": "tl2", "mode": "self", "fix_pose": 2, "acc_lead": null, "seconds": 503}
+записано results/tlora_a_step_010000__m1seen__awake_self.json

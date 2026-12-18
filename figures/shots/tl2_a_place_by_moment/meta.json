@@ -1,0 +1,45 @@
+{
+ "name": "tl2_a_place_by_moment",
+ "source": "модель runs/tl2_a/step_010000.pt, файл vla/results/tl2_a_step_010000__m1seen__awake_self_smoke_trace.json, эпизод 4",
+ "suite": "m1seen",
+ "index": 4,
+ "instruction": "Place the blue cube on the red disc 6.5 seconds after the lamp turns green.",
+ "clean": [
+  "place the blue cube on the red disc"
+ ],
+ "lamp_g": 165,
+ "lamp_y": 87,
+ "steps": [
+  145,
+  168,
+  230,
+  280,
+  295,
+  330
+ ],
+ "at": "lg-20,lg+3,s0+35,t0-15,t0,t0+35",
+ "sched": [
+  {
+   "name": "place",
+   "asp": 0,
+   "timed": true,
+   "anchor": "green",
+   "sec": 6.5,
+   "s": 195,
+   "t": 295
+  }
+ ],
+ "events": {
+  "grasp": 217,
+  "touch": null,
+  "lift": 226,
+  "place": 295
+ },
+ "events_replayed": {
+  "grasp": 217,
+  "touch": null,
+  "lift": 226,
+  "place": 295
+ },
+ "total_steps": 500
+}

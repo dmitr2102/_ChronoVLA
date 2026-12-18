@@ -1,0 +1,43 @@
+{
+ "name": "solver_tap",
+ "source": "скриптовый решатель, набор muntimed, эпизод 2",
+ "suite": "muntimed",
+ "index": 2,
+ "instruction": "Please touch the top of the blue cube.",
+ "clean": [
+  "touch the top of the blue cube"
+ ],
+ "lamp_g": 83,
+ "lamp_y": 79,
+ "steps": [
+  2,
+  11,
+  19,
+  52
+ ],
+ "at": "2,touch-8,touch,end",
+ "sched": [
+  {
+   "name": "tap",
+   "asp": 1,
+   "timed": false,
+   "anchor": "now",
+   "sec": 0.0,
+   "s": 0,
+   "t": 0
+  }
+ ],
+ "events": {
+  "grasp": null,
+  "touch": 19,
+  "lift": null,
+  "place": null
+ },
+ "events_replayed": {
+  "grasp": null,
+  "touch": 19,
+  "lift": null,
+  "place": null
+ },
+ "total_steps": 52
+}

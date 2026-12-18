@@ -1,0 +1,54 @@
+{
+ "name": "tl2_a_two_intents",
+ "source": "модель runs/tl2_a/step_010000.pt, файл vla/results/tl2_a_step_010000__m2held__awake_self_smoke_trace.json, эпизод 27",
+ "suite": "m2held",
+ "index": 27,
+ "instruction": "Move the blue cube from the green disc to the red disc and press the blue cube from above. The latter should happen 12.3 seconds after the lamp turns green, the former 6 seconds after the green light comes on.",
+ "clean": [
+  "move the blue cube from the green disc to the red disc and press the blue cube from above"
+ ],
+ "lamp_g": 30,
+ "lamp_y": 24,
+ "steps": [
+  33,
+  80,
+  150,
+  201,
+  276,
+  306
+ ],
+ "at": "lg+3,s0+30,t0,s1-15,t1,t1+30",
+ "sched": [
+  {
+   "name": "place",
+   "asp": 0,
+   "timed": true,
+   "anchor": "green",
+   "sec": 6.0,
+   "s": 50,
+   "t": 150
+  },
+  {
+   "name": "tap",
+   "asp": 0,
+   "timed": true,
+   "anchor": "green",
+   "sec": 12.3,
+   "s": 216,
+   "t": 276
+  }
+ ],
+ "events": {
+  "grasp": 71,
+  "touch": 276,
+  "lift": 80,
+  "place": 149
+ },
+ "events_replayed": {
+  "grasp": 71,
+  "touch": 276,
+  "lift": 80,
+  "place": 149
+ },
+ "total_steps": 470
+}

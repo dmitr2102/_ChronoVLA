@@ -1,0 +1,43 @@
+{
+ "name": "solver_lift",
+ "source": "скриптовый решатель, набор muntimed, эпизод 10",
+ "suite": "muntimed",
+ "index": 10,
+ "instruction": "Raise the blue cube above the table right now.",
+ "clean": [
+  "raise the blue cube above the table"
+ ],
+ "lamp_g": 166,
+ "lamp_y": 106,
+ "steps": [
+  2,
+  18,
+  25,
+  45
+ ],
+ "at": "2,grasp-6,grasp+1,lift+12",
+ "sched": [
+  {
+   "name": "lift",
+   "asp": 1,
+   "timed": false,
+   "anchor": "now",
+   "sec": 0.0,
+   "s": 0,
+   "t": 0
+  }
+ ],
+ "events": {
+  "grasp": 24,
+  "touch": null,
+  "lift": 33,
+  "place": null
+ },
+ "events_replayed": {
+  "grasp": 24,
+  "touch": null,
+  "lift": 33,
+  "place": null
+ },
+ "total_steps": 57
+}

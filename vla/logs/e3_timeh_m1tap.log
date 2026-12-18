@@ -1,0 +1,8 @@
+  готово 8/48, 58 с
+  готово 16/48, 89 с
+  готово 24/48, 121 с
+  готово 32/48, 156 с
+  готово 40/48, 187 с
+  готово 48/48, 217 с
+{"n": 48, "ok": 0.0, "final_ok": 1.0, "false_start": 0.7916666666666666, "post_move": 0.020833333333333332, "infer": 66.29166666666667, "slept": 0.0, "intents": 48, "timed": 48, "int_in_015": 0.0, "int_done": 0.0, "int_false_start": 0.7916666666666666, "med_abs": null, "p90_abs": null, "by_intent": {"tap_ACC_timed": {"n": 23, "ok": 0.0, "done": 0.0, "false_start": 0.6956521739130435}, "tap_BEG_timed": {"n": 25, "ok": 0.0, "done": 0.0, "false_start": 0.88}}, "by_type": {"single": {"n": 48, "ok": 0.0}}, "parse_ok": 1.0, "ok_given_parse": 0.0, "events": 35, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/time_h/step_010000.pt", "suite": "m1tap", "sleep": 0, "replan": 10, "variant": "tl2", "mode": "self", "fix_pose": 2, "acc_lead": null, "seconds": 220}
+записано results/time_h_step_010000__m1tap__awake_self.json

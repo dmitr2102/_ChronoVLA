@@ -15,3 +15,11 @@ vla/runs/
 vla/__pycache__/
 vla/videos/
 vla/logs/.eval.lock
+
+# Проверки с записью команд рукам по шагам (CHRONO_TRACE=1): по 1–4 МБ, нужны только чтобы снять кадры
+# (figures/shots.sh пересоздаёт их сам); события этих эпизодов сохранены в figures/shots/*/meta.json.
+vla/results/*_smoke_trace.json
+vla/results/*_smoke_trace_s4.json
+vla/results/*_smoke_fix2.json
+vla/results/*_smoke_fix2z.json
+figures/__pycache__/
