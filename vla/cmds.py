@@ -17,6 +17,12 @@ ACC, «начать в момент» — BEG), якорь («сейчас» и�
 длительность, связка, слова ожидания, место события. Шаблон, дословно совпавший с шаблоном любой отложенной
 группы, в обучение не попадает.
 
+Этап 2, шаг 2а (удержание и повтор). У действия может быть до четырёх выражений времени: начало (как выше),
+конец удержания — {D} («…and hold it [for {D}]», третий вид намерения END, якорь — своё действие), период {P}
+(«[every {P}, …]») и предел повтора — счётчик {N} («five times») или общая длительность {M}. Слова «и держи» —
+продолжение {H}: оно остаётся в очищенном тексте, вырезается только длительность. Виды команд hold и repeat;
+формулировки и хвосты — в HOLD_* и REPEAT_*; итоговая группа test4 — файл cmds_test4.py (пишет отдельный агент).
+
     make_cmd(rng, split, held, kind, lift) -> dict(text, clean, kind, cross, ints=[…], cut=[…])
 """
 import re
@@ -24,9 +30,10 @@ import re
 import numpy as np
 
 from common import HOLES, fmt_n, in_hole
-from quant import quantities, words
+from quant import counts, quantities, words
 
 ACC, BEG = 0, 1
+END = 2                                # этап 2: «закончить к моменту» — состояние, созданное действием, кончается в t
 COLORS = ("green", "yellow")
 
 ACTIONS = {
@@ -58,6 +65,9 @@ AUG_VERBS = ("shift", "slide", "nudge", "rotate", "flip", "drag", "carry", "drop
 AUG_PART = ("up", "down", "over", "out", "away", "off", "back")
 AUG_LIGHT = ("take a look at", "have a go at", "make a grab for", "keep an eye on", "take care of",
              "put pressure on", "get rid of", "make contact with", "give a push to", "take a swing at")
+# с этапа 2 (aug3): обороты со словами «hold» и «keep» внутри обычного действия — чтобы они не принимались за удержание
+AUG_LIGHT3 = AUG_LIGHT + ("get hold of", "grab hold of", "catch hold of", "lay hold of", "get a hold on", "keep track of",
+                          "keep clear of", "take control of")
 AUG_PREP = ("on", "at", "against", "onto")
 AUG_DEST = ("", "", "", " to the red disc", " onto the red disc", " on the green disc", " near the green disc",
             " away from the red disc", " off the green disc", " up", " down", " aside")
@@ -139,6 +149,97 @@ DOUBLE = dict(
         ("[once {E1},] {A1} [after {Q1}] and {A2} [after {Q2}].", ACC, ACC, "E1", "E1"),
     ),
 )
+# --- Этап 2, шаг 2а: удержание и повтор ---
+# Продолжение «…и держи» после действия (остаётся в очищенном тексте) и одно действие-удержание.
+HOLD_CONT = {
+    "lift": dict(train=("hold it", "keep it up", "hold it there", "keep it in the air"), dev=("hold it up",)),
+    "tap": dict(train=("keep it pressed", "hold it down", "keep pressing", "hold it pressed"), dev=("keep it held down",)),
+}
+HOLD_ACT = {
+    "lift": dict(train=("hold the blue cube in the air", "keep the blue cube lifted", "hold the blue cube up",
+                        "keep the blue cube above the table"), dev=("keep the blue cube up in the air",)),
+    "tap": dict(train=("press and hold the blue cube", "hold the blue cube down", "keep the blue cube pressed",
+                       "keep pressing the blue cube"), dev=("hold down the blue cube",)),
+}
+HOLD_CONN = dict(train=(" and ", " and ", ", then ", " and then ", ", and "), dev=(", and then ",))
+HOLD_FOR = dict(train=("for {D}", "for {D}", "for exactly {D}", "for a full {D}", "for {D} straight", "for just {D}"),
+                dev=("for precisely {D}", "for a period of {D}"))
+# время начала стоит после удержания: (шаблон, вид начала, от лампы ли); {T} — хвост удержания
+HOLD_CROSS = dict(train=(("{A}{T}[, starting {Q} after {E}].", BEG, True), ("{A}{T}[, starting in {Q}].", BEG, False),
+                         ("{A}{T}[, beginning {Q} from now].", BEG, False),
+                         ("{A}{T}[, starting {Q} after the moment {E}].", BEG, True)),
+                  dev=(("{A}{T}[, starting exactly {Q} after {E}].", BEG, True), ("{A}{T}[, beginning in {Q}].", BEG, False)))
+# хвост повтора после действия: (хвост, вид предела); {N} — счётчик («five times»), {M} — общая длительность
+REPEAT_TAIL = dict(
+    train=((" [every {P}, {N}]", "count"), (" [{N}, once every {P}]", "count"), (" [{N}, every {P}]", "count"),
+           (" [every {P}, {N} in total]", "count"), (" [once every {P}, {N}]", "count"),
+           (" [every {P} for {M}]", "total"), (" [once every {P} for {M}]", "total"), (" [every {P}, for {M} in total]", "total"),
+           (" [every {P} for the next {M}]", "total"), (" [every {P} until {M} have passed]", "total")),
+    dev=((" [{N} at intervals of {P}]", "count"), (" [at intervals of {P} for {M}]", "total")))
+# повтор, период впереди действия (только без времени начала)
+REPEAT_PRE = dict(train=(("[every {P},] {A}[, {N}].", "count"), ("[{N}, every {P},] {A}.", "count"),
+                         ("[every {P} for {M},] {A}.", "total"), ("[for {M}, every {P},] {A}.", "total")),
+                  dev=(("[once every {P},] {A}[, {N}].", "count"), ("[for {M}, once every {P},] {A}.", "total")))
+OWN = dict(lift="lifted", tap="touch")          # встроенное событие, от которого отсчитывается конец удержания и период
+
+# --- Составные хвосты и разнообразие формулировок удержания и повтора (18.12, после прогона на группе test4) ---
+# Только в потоке обучения планировщика (compose, aug в make_cmd). Части, дословно совпавшие с частями отложенных
+# групп (dev, test4, test5), в обучение не попадают (_HELD3).
+AUG3_OBJ = ("the blue cube", "the blue cube", "the cube", "the blue block")
+AUG3_VERB = dict(
+    lift=("lift", "raise", "hoist", "elevate", "heave", "pick up", "pull up", "bring up", "take up", "haul up", "draw up",
+          "move up", "carry up", "boost"),
+    tap=("press", "push", "press down on", "push down on", "tap", "touch", "poke", "pat", "bump", "squeeze", "press on",
+         "push on", "lean on", "bear down on", "touch the top of", "press the top of", "push the top of", "poke the top of",
+         "pat the top of"))
+AUG3_TAIL = dict(
+    lift=("", "", "", " up", " high", " into the air", " off the table", " off the disc", " above the table", " a little",
+          " straight up", " from the disc", " with the gripper", " carefully"),
+    tap=("", "", "", " from above", " with the gripper", " with the closed gripper", " gently", " firmly", " downwards",
+         " with the fingertips", " lightly", " with the gripper closed"))
+AUG3_STATE = dict(
+    lift=("up", "raised", "lifted", "in the air", "aloft", "above the table", "off the table", "elevated", "high", "in mid-air",
+          "off the disc", "suspended", "up there", "off the surface", "airborne"),
+    tap=("pressed", "down", "pressed down", "pushed down", "pinned", "pinned down", "held down", "under pressure",
+         "squeezed down", "pressed in", "depressed", "pushed in"))
+AUG3_KEEP = ("hold", "keep", "hold", "keep", "maintain", "leave")
+AUG3_ING = dict(lift=("holding up", "lifting", "raising", "holding", "supporting", "carrying"),
+                tap=("pressing", "pushing down on", "pressing on", "pushing on", "pressing down on", "squeezing", "holding down",
+                     "leaning on", "pushing"))
+AUG3_PAIR = dict(lift=("lift and hold", "raise and hold", "pick up and hold", "lift and keep hold of"),
+                 tap=("press and hold", "push and hold", "press and keep holding", "touch and hold", "push down and hold"))
+AUG3_CONT = dict(lift=("hold it", "hold it there", "keep it there", "keep holding it", "don't put it down", "keep hold of it"),
+                 tap=("keep pressing", "keep pushing", "keep the pressure on", "don't let go", "stay on it", "keep it there"))
+C3_CONN = (" and ", " and ", " and ", ", then ", " and then ", ", and ", ", and then ", " and afterwards ", ", after that ",
+           " and after that ", ", and afterwards ", " and just ", ", and after that ", "; then ", " and next ", " and continue to ",
+           ", and continue to ", " and go on to ")
+C3_FOR_PRE = ("", "", "", "", "exactly ", "precisely ", "just ", "a full ", "a whole ", "a solid ", "a total of ", "a period of ",
+              "a duration of ", "a stretch of ", "a span of ", "an interval of ", "the next ", "the following ")
+C3_FOR_POST = ("", "", "", "", "", "", " straight", " in total", " in a row", " exactly", " without a break", " altogether")
+C3_FOR = ("for {pre}{D}{post}", "for {pre}{D}{post}", "for {pre}{D}{post}", "over {pre}{D}", "{D} long", "during {pre}{D}",
+          "throughout {pre}{D}", "and count {D}", "until {D} have passed", "until {D} are up")
+# время начала после удержания: (кусок, от лампы ли); вид начала — BEG
+C3_CROSS = (("starting {Q} after {E}", True), ("beginning {Q} after {E}", True), ("but only start {Q} after {E}", True),
+            ("and get going {Q} after {E}", True), ("but start only {Q} after {E}", True), ("commencing {Q} after {E}", True),
+            ("starting {Q} from the moment {E}", True), ("but wait {Q} after {E} before starting", True),
+            ("once {Q} have passed after {E}", True), ("and begin this {Q} after {E}", True),
+            ("starting in {Q}", False), ("beginning {Q} from now", False), ("but don't start for another {Q}", False),
+            ("but don't begin for {Q}", False), ("but first wait {Q}", False), ("but first let {Q} go by", False),
+            ("starting {Q} from now", False), ("after waiting {Q}", False), ("but only after {Q}", False),
+            ("and begin this in {Q}", False), ("but hold off for {Q} first", False))
+C3_PERIOD = ("every {P}", "every {P}", "every {P}", "once every {P}", "once every {P}", "at intervals of {P}", "at {P} intervals",
+             "{P} apart", "spaced {P} apart", "each {P}", "one press every {P}", "repeating every {P}", "with a period of {P}",
+             "on a {P} cycle", "with {P} from one press to the next", "once per {P}", "with a repeat every {P}",
+             "separated by {P}", "at a rate of one press every {P}")
+C3_COUNT = ("{N}", "{N}", "{N}", "{N} in total", "{N} altogether", "{N} in a row", "a total of {N}", "for a total of {N}",
+            "{N} overall", "{N} in all", "do it {N}", "exactly {N}")
+C3_TOTAL = ("for {M}", "for {M}", "for {M}", "for the next {M}", "over the next {M}", "over {M}", "for {M} in total",
+            "until {M} have passed", "and keep that up for {M}", "and continue for {M}", "and keep going for {M}",
+            "for a total of {M}", "during the next {M}", "and go on like that for {M}", "throughout the next {M}",
+            "and repeat this for {M}", "for a period of {M}", "and stop after {M}")
+C3_JOIN = (", ", ", ", " ", ", and ", " and ", "; ")
+C3_AGAIN = ("", "", "", "", "again and again ", "repeatedly ", "over and over ")
+
 PAIRS = (("pick", "place_it"), ("tap", "place"), ("place", "tap"))
 HELD_DIMS = ("tpl", "act", "evt", "fmt")
 # условия проверки: какие части команды берутся из отложенной группы
@@ -159,9 +260,48 @@ try:                                   # итоговая группа test3: ф
     SPLITS.append("test3")
 except ImportError:
     pass
+try:                                   # итоговая группа test4 (этап 2): файл написан отдельным агентом
+    import cmds_test4 as _t4
+    for _k, _v in _t4.ACTIONS4.items():
+        ACTIONS[_k]["test4"] = tuple(_v)
+    EVENTS["test4"] = tuple(_t4.EVENTS4)
+    for (_a, _l), _v in _t4.SINGLE4.items():
+        SINGLE[({"ACC": ACC, "BEG": BEG}[_a], _l)]["test4"] = tuple(_v)
+    UNTIMED["test4"] = tuple(_t4.UNTIMED4)
+    for _k in ("lift", "tap"):
+        HOLD_CONT[_k]["test4"] = tuple(_t4.HOLD_CONT4[_k])
+        HOLD_ACT[_k]["test4"] = tuple(_t4.HOLD_ACT4[_k])
+    HOLD_CONN["test4"] = tuple(_t4.HOLD_CONN4)
+    HOLD_FOR["test4"] = tuple(_t4.HOLD_FOR4)
+    HOLD_CROSS["test4"] = tuple((_t, {"ACC": ACC, "BEG": BEG}[_a], bool(_l)) for _t, _a, _l in _t4.HOLD_CROSS4)
+    REPEAT_TAIL["test4"] = tuple(tuple(_x) for _x in _t4.REPEAT_TAIL4)
+    REPEAT_PRE["test4"] = tuple(tuple(_x) for _x in _t4.REPEAT_PRE4)
+    SPLITS.append("test4")
+except ImportError:
+    pass
+try:                                   # вторая итоговая группа этапа 2 (test5): её пишет другой агент после того, как test4
+    import cmds_test5 as _t5           # просмотрена и стала группой подбора
+    for _k, _v in _t5.ACTIONS5.items():
+        ACTIONS[_k]["test5"] = tuple(_v)
+    EVENTS["test5"] = tuple(_t5.EVENTS5)
+    for (_a, _l), _v in _t5.SINGLE5.items():
+        SINGLE[({"ACC": ACC, "BEG": BEG}[_a], _l)]["test5"] = tuple(_v)
+    UNTIMED["test5"] = tuple(_t5.UNTIMED5)
+    for _k in ("lift", "tap"):
+        HOLD_CONT[_k]["test5"] = tuple(_t5.HOLD_CONT5[_k])
+        HOLD_ACT[_k]["test5"] = tuple(_t5.HOLD_ACT5[_k])
+    HOLD_CONN["test5"] = tuple(_t5.HOLD_CONN5)
+    HOLD_FOR["test5"] = tuple(_t5.HOLD_FOR5)
+    HOLD_CROSS["test5"] = tuple((_t, {"ACC": ACC, "BEG": BEG}[_a], bool(_l)) for _t, _a, _l in _t5.HOLD_CROSS5)
+    REPEAT_TAIL["test5"] = tuple(tuple(_x) for _x in _t5.REPEAT_TAIL5)
+    REPEAT_PRE["test5"] = tuple(tuple(_x) for _x in _t5.REPEAT_PRE5)
+    SPLITS.append("test5")
+except ImportError:
+    pass
+SPLITS3 = [_s for _s in ("train", "dev", "test4", "test5") if _s == "train" or _s in HOLD_FOR]   # группы с удержанием и повтором
 # шаблоны отложенных групп: составные шаблоны обучения, дословно совпавшие с ними, отбрасываются
 HELD_TPL = {_t for _s in SPLITS[1:] for _t in
-            [_x for _g in SINGLE.values() for _x in _g[_s]] + list(UNTIMED[_s]) + [_r[0] for _r in DOUBLE[_s]]}
+            [_x for _g in SINGLE.values() for _x in _g[_s]] + list(UNTIMED[_s]) + [_r[0] for _r in DOUBLE.get(_s, ())]}
 
 
 def tpl_status(tpl, _cache={}):
@@ -305,9 +445,21 @@ def _p(rng, xs):
     return xs[int(rng.integers(len(xs)))]
 
 
-def _clause(rng, asp, lamp, k):
-    """Одно намерение: кусок шаблона с {A#}, {Q#}, {E#}; <R> — место продолжения (только в одиночных командах)."""
+UNTIL_IDLE = ("wait", "do nothing", "sit tight", "stay put", "hold still", "stay idle", "hang on", "stand by", "hold on")
+UNTIL_MORE = (" and for {Q} after that", ", then wait {Q}", "; wait {Q} more", " and then for another {Q}",
+              ", stay still for {Q} longer", " plus {Q}", ", then let {Q} pass", " and {Q} beyond that", ", then count {Q}",
+              " and wait another {Q}")
+
+
+def _clause(rng, asp, lamp, k, extra=False):
+    """Одно намерение: кусок шаблона с {A#}, {Q#}, {E#}; <R> — место продолжения (только в одиночных командах).
+    extra — ещё построение «ждать до события и после него ещё Q» (поток обучения этапа 2)."""
     A, Q, E, adv = "{A%s}" % k, "{Q%s}" % k, "{E%s}" % k, _p(rng, ADV)
+    if extra and asp == BEG and lamp and rng.random() < 0.15:
+        more = _p(rng, UNTIL_MORE).replace("{Q}", Q)
+        return f"[{_p(rng, UNTIL_IDLE)} until {E}{more}{_p(rng, LINKS)}] {A}<R>"
+    if extra and asp == BEG and lamp and rng.random() < 0.08:
+        return f"[{_p(rng, CONJ)} {E}, wait another {Q}{_p(rng, LINKS)}] {A}<R>"
     if asp == BEG:
         w = _p(rng, WAITS).replace("{Q}", Q).replace("{adv}", adv)
         link = _p(rng, LINKS)
@@ -359,9 +511,9 @@ def _refs(rng):
     return "{A1} and {A2}[" + pre + body + "].", ACC, ACC, anc[0], anc[1]
 
 
-def compose_tpl(rng, kind):
+def compose_tpl(rng, kind, extra=False):
     """Составной шаблон обучения. -> одиночная: (шаблон, вид, от лампы ли); двойная: как строка DOUBLE;
-    без времени: шаблон. Шаблоны отложенных групп отбрасываются."""
+    без времени: шаблон. Шаблоны отложенных групп отбрасываются. extra — см. _clause."""
     while True:
         if kind == "untimed":
             tpl = (f"{_p(rng, ASK)} {{A}}{{R}}?" if rng.random() < 0.25
@@ -369,7 +521,7 @@ def compose_tpl(rng, kind):
             out = tpl
         elif kind == "single":
             asp, lamp = int(rng.integers(2)), rng.random() < 2 / 3
-            tpl = _clause(rng, asp, lamp, "").replace("<R>", "{R}") + "."
+            tpl = _clause(rng, asp, lamp, "", extra).replace("<R>", "{R}") + "."
             out = (tpl, asp, lamp)
         else:
             r = rng.random()
@@ -384,7 +536,7 @@ def compose_tpl(rng, kind):
             else:
                 a1, a2 = int(rng.integers(2)), int(rng.integers(2))
                 l1, l2 = rng.random() < 0.7, rng.random() < 0.7
-                c1, c2 = (_clause(rng, a, lm, k).replace("<R>", "") for a, lm, k in ((a1, l1, "1"), (a2, l2, "2")))
+                c1, c2 = (_clause(rng, a, lm, k, extra).replace("<R>", "") for a, lm, k in ((a1, l1, "1"), (a2, l2, "2")))
                 lead = "first " if c1.startswith("{A1}") and rng.random() < 0.15 else ""
                 out = (lead + c1 + _p(rng, JOINS) + c2 + ".", a1, a2, "E1" if l1 else "now", "E2" if l2 else "now")
             tpl = out[0]
@@ -405,20 +557,31 @@ def _one(rng, group, split, held):
     return pool[int(rng.integers(len(pool)))]
 
 
+def count_text(rng, k):
+    """Счётчик повторов словами или цифрами: «five times», «5 times», «twice»."""
+    if k == 2 and rng.random() < 0.4:
+        return "twice"
+    return f"{words(k) if k < 100 and rng.random() < 0.5 else k} times"
+
+
 def make_cmd(rng, split="train", held=(), kind=None, lift=False, qmode="wide", aug=0.0, refmix=0.0, compose=0.0,
-             fname=None, acts=None, qfun=None):
+             fname=None, acts=None, qfun=None, rfun=None, start=None, nodur=False, aug3=False):
     """Одна команда с разметкой. held — какие части брать из отложенной группы split (см. HELD_DIMS);
     lift — действие «подними куб» со временем (в обучении такого нет). Для эпизодов робота (tasks.py):
     fname — действие одиночной команды или команды без времени; acts — свой набор формулировок действий вместо
-    группы train; qfun(rng) -> (текст, секунд) — своя длительность."""
+    группы train; qfun(rng) -> (текст, секунд) — своя длительность.
+    Виды hold и repeat (этап 2): rfun(rng, роль) -> (текст, значение) для ролей hold (длительность удержания),
+    period, count (число повторов); start — начало: None (случайно), "untimed", "now", "lamp", "cross";
+    nodur — удержание без длительности («держи», конца нет); aug3 — в потоке обучения планировщика: случайные
+    формулировки удержания (доля aug) и составные хвосты удержания и повтора (доля compose)."""
     if kind is None:
         kind = ("single", "double", "untimed")[int(rng.choice(3, p=(0.45, 0.40, 0.15)))]
     h = {d: d in held for d in HELD_DIMS}
     used = set()                       # какие отложенные части реально вошли в команду
 
-    def act(name):
+    def act(name, noaug=False):
         used.add("act")
-        if aug and rng.random() < aug:          # только в потоке обучения
+        if aug and not noaug and rng.random() < aug:          # только в потоке обучения
             pick = lambda xs: xs[int(rng.integers(len(xs)))]  # noqa: E731
             it = name == "place_it"
             obj = "it" if it else pick(("the blue cube", "the blue cube", "the cube", "the blue block"))
@@ -426,7 +589,7 @@ def make_cmd(rng, split="train", held=(), kind=None, lift=False, qmode="wide", a
             if aug < 0.4:                       # прежний, простой вид (прогоны plan2_c – plan2_e)
                 return f"{verb} {obj}{pick(AUG_DEST)}{pick(AUG_TAIL[1:9])}"
             if r < 0.15:
-                return f"{pick(AUG_LIGHT)} {obj}{tail}"
+                return f"{pick(AUG_LIGHT3 if aug3 else AUG_LIGHT)} {obj}{tail}"
             if r < 0.35:
                 return f"{verb} it {pick(AUG_PART)}{tail}" if it else f"{verb} {pick(AUG_PART)} {obj}{pick(AUG_DEST[:9])}{tail}"
             if r < 0.45:
@@ -448,10 +611,13 @@ def make_cmd(rng, split="train", held=(), kind=None, lift=False, qmode="wide", a
 
     used.add("tpl")
     comp = bool(compose) and not h["tpl"] and rng.random() < compose      # составной шаблон: только в потоке обучения
+    if kind in ("hold", "repeat"):
+        return _make_cmd3(rng, split, h, used, held, kind, comp, act, event, quant, fname, rfun, start, nodur, qmode,
+                          aug if aug3 else 0.0, compose if aug3 else 0.0)
     if kind == "untimed":
         name = ("place", "pick", "tap", "lift")[int(rng.integers(4))]
         name = fname or name
-        tpl = compose_tpl(rng, kind) if comp else _one(rng, UNTIMED, split, h["tpl"])
+        tpl = compose_tpl(rng, kind, aug3) if comp else _one(rng, UNTIMED, split, h["tpl"])
         parts = dict(A=act(name), R=rng.choice(CONT).format(P=act("place_it")) if name == "pick" else "")
         text, sp, cuts = render(tpl, parts)
         ints = [dict(act=sp["A"], name=name, asp=BEG, now=True, ev=None, color=None, q=None, sec=0.0)]
@@ -462,7 +628,7 @@ def make_cmd(rng, split="train", held=(), kind=None, lift=False, qmode="wide", a
         asp = int(rng.integers(2))
         anchor = ("now", "green", "yellow")[int(rng.integers(3))]
         if comp:
-            tpl, asp, lamp = compose_tpl(rng, kind)
+            tpl, asp, lamp = compose_tpl(rng, kind, aug3)
             anchor = COLORS[int(rng.integers(2))] if lamp else "now"
         else:
             tpl = _one(rng, SINGLE[(asp, "now" if anchor == "now" else "lamp")], split, h["tpl"])
@@ -477,7 +643,7 @@ def make_cmd(rng, split="train", held=(), kind=None, lift=False, qmode="wide", a
         pool = DOUBLE[split] if h["tpl"] else DOUBLE["train"]
         tpl, a1, a2, e1, e2 = pool[int(rng.integers(len(pool)))]
         if comp:
-            tpl, a1, a2, e1, e2 = compose_tpl(rng, kind)
+            tpl, a1, a2, e1, e2 = compose_tpl(rng, kind, aug3)
         elif refmix and not h["tpl"] and rng.random() < refmix:    # только в потоке обучения
             tpl, a1, a2, e1, e2 = ref_template(rng)
         n1, n2 = PAIRS[int(rng.integers(len(PAIRS)))]
@@ -507,6 +673,233 @@ def make_cmd(rng, split="train", held=(), kind=None, lift=False, qmode="wide", a
     clean = norm(" and ".join(text[a:b] for a, b in sorted([tuple(i["act"]) for i in ints] + rest)))
     return dict(text=text, clean=clean, kind=kind, cross=cross, ints=ints, cut=cuts, rest=rest,
                 held=sorted(d for d in held if d in used), tpl=tpl if isinstance(tpl, str) else tpl[0])
+
+
+def _held3():
+    """Части хвостов отложенных групп (всё, кроме train): составные части обучения, совпавшие с ними, отбрасываются."""
+    out = set()
+    for d in (HOLD_CONN, HOLD_FOR):
+        out |= {x for k, v in d.items() if k != "train" for x in v}
+    for d in (HOLD_CROSS, REPEAT_TAIL, REPEAT_PRE):
+        out |= {x[0] for k, v in d.items() if k != "train" for x in v}
+    for d in (HOLD_CONT, HOLD_ACT):
+        out |= {x for g in d.values() for k, v in g.items() if k != "train" for x in v}
+    out |= {x for k in ("lift", "tap") for sp, v in ACTIONS[k].items() if sp != "train" for x in v}
+    return out
+
+
+def aug_act3(rng, name, single):
+    """Случайная формулировка действия для удержания: смысл (подъём или нажатие) сохраняется, слова меняются.
+    single — одно действие-удержание («keep the cube raised»), иначе обычное действие («hoist the cube high»)."""
+    held = _held3()
+    while True:
+        obj, tail = _p(rng, AUG3_OBJ), _p(rng, AUG3_TAIL[name])
+        if not single:
+            out = f"{_p(rng, AUG3_VERB[name])} {obj}{tail}"
+        else:
+            r = rng.random()
+            if r < 0.45:
+                out = f"{_p(rng, AUG3_KEEP)} {obj} {_p(rng, AUG3_STATE[name])}{tail if rng.random() < 0.3 else ''}"
+            elif r < 0.7:
+                out = f"keep {_p(rng, AUG3_ING[name])} {obj}{tail}"
+            elif r < 0.85:
+                out = f"{_p(rng, AUG3_PAIR[name])} {obj}{tail}"
+            else:
+                out = f"hold {'up' if name == 'lift' else 'down'} {obj}{tail}"
+        if out not in held:
+            return out
+
+
+def aug_cont3(rng, name):
+    """Случайное продолжение «…и держи»."""
+    held = _held3()
+    while True:
+        out = (f"{_p(rng, AUG3_KEEP)} it {_p(rng, AUG3_STATE[name])}" if rng.random() < 0.6 else _p(rng, AUG3_CONT[name]))
+        if out not in held:
+            return out
+
+
+def compose_for3(rng):
+    """Составное выражение длительности удержания с {D}."""
+    held = _held3()
+    while True:
+        out = _p(rng, C3_FOR).replace("{pre}", _p(rng, C3_FOR_PRE)).replace("{post}", _p(rng, C3_FOR_POST))
+        if out not in held:
+            return out
+
+
+def compose_repeat3(rng, pre):
+    """Составной хвост повтора: -> (хвост или шаблон с {A}, вид предела). pre — повтор стоит перед действием."""
+    held = _held3()
+    while True:
+        lim_kind = ("count", "total")[int(rng.integers(2))]
+        pe = _p(rng, C3_PERIOD)
+        lim = _p(rng, C3_COUNT if lim_kind == "count" else C3_TOTAL)
+        again = _p(rng, C3_AGAIN)
+        if lim.startswith("and "):                       # «…, and keep that up for M» — только после периода
+            body, order = f"{again}{pe}, {lim}", 0
+        else:
+            order = int(rng.integers(2))
+            body = again + (pe + _p(rng, C3_JOIN) + lim if order == 0 else lim + _p(rng, C3_JOIN) + pe)
+        if pre:
+            r = rng.random()
+            if lim.startswith("and ") or r < 0.4:
+                out = f"[{body}{_p(rng, (',', ':', ','))}] {{A}}."
+            elif r < 0.7:                                # период впереди, предел после действия
+                out = f"[{pe}{_p(rng, (',', ','))}] {{A}}[{_p(rng, (', ', ' '))}{lim}]."
+            else:
+                out = f"[{_p(rng, ('do this ', 'do the following ', 'repeat this '))}{body}:] {{A}}."
+        else:
+            out = f" [{body}]"
+        if out not in held:
+            return out, lim_kind
+
+
+def compose_cross3(rng):
+    """Составной шаблон «время начала после удержания»: -> (шаблон с {A}{T}, вид начала, от лампы ли)."""
+    held = _held3()
+    while True:
+        piece, lamp = _p(rng, C3_CROSS)
+        out = f"{{A}}{{T}}[{_p(rng, (', ', ', ', ' ', ' - '))}{piece}]."
+        if rng.random() < 0.2:
+            out = f"{_p(rng, ASK)} {out[:-1]}?"
+        if out not in held:
+            return out, BEG, lamp
+
+
+def _base_tpl(rng, split, h, comp, start, extra=False):
+    """Шаблон начала с местом {R} для хвоста: -> (шаблон, вид начала, якорь "now" | "lamp" | None — без времени)."""
+    if start == "untimed":
+        return (compose_tpl(rng, "untimed", extra) if comp else _one(rng, UNTIMED, split, h["tpl"])), BEG, None
+    lamp = start == "lamp"
+    if comp:
+        while True:
+            tpl, asp, lm = compose_tpl(rng, "single", extra)
+            if lm == lamp:
+                return tpl, asp, "lamp" if lamp else "now"
+    asp = int(rng.integers(2))
+    return _one(rng, SINGLE[(asp, "lamp" if lamp else "now")], split, h["tpl"]), asp, "lamp" if lamp else "now"
+
+
+def _make_cmd3(rng, split, h, used, held, kind, comp, act, event, quant, fname, rfun, start, nodur, qmode, aug=0.0, comp3=0.0):
+    """Команды этапа 2: удержание (hold) и повтор (repeat). Одно действие; у него до трёх выражений времени.
+    aug, comp3 — доли случайных формулировок удержания и составных хвостов (только поток обучения планировщика)."""
+    assert split in SPLITS3, f"в группе {split} нет удержания и повтора"
+
+    def role(r):
+        if rfun:
+            return rfun(rng, r)
+        if r == "count":
+            k = int(rng.integers(2, 21))
+            return count_text(rng, k), k
+        return sample_q(rng, h["fmt"], qmode)
+
+    parts, color = {}, None
+    if kind == "hold":
+        name = fname or ("lift", "tap")[int(rng.integers(2))]
+        two = rng.random() < 0.6                      # действие и продолжение «…и держи» либо одно действие-удержание
+        with_d = not nodur and (start is not None or rng.random() < 0.85)
+        if start is None:
+            start = ("untimed", "now", "lamp", "cross")[int(rng.choice(4, p=(0.45, 0.2, 0.2, 0.15)))]
+        ag = bool(aug) and not h["act"] and rng.random() < aug          # случайная формулировка того же смысла
+        c3 = bool(comp3) and not h["tpl"] and rng.random() < comp3      # составной хвост
+        if two:
+            if ag:
+                used.add("act")
+                parts["A"] = aug_act3(rng, name, False)
+            else:
+                parts["A"] = act(name, noaug=bool(aug))     # случайный глагол без смысла подъёма или нажатия здесь не годится
+            parts["H"] = aug_cont3(rng, name) if ag and rng.random() < 0.7 else _one(rng, HOLD_CONT[name], split, h["act"])
+            tail = (_p(rng, C3_CONN) if c3 else _one(rng, HOLD_CONN, split, h["tpl"])) + "{H}"
+        else:
+            used.add("act")
+            parts["A"] = aug_act3(rng, name, True) if ag else _one(rng, HOLD_ACT[name], split, h["act"])
+            tail = ""
+        if with_d:
+            tail += " [" + (compose_for3(rng) if c3 else _one(rng, HOLD_FOR, split, h["tpl"])) + "]"
+            parts["D"], dsec = role("hold")
+        if start == "cross":
+            pool = HOLD_CROSS[split] if h["tpl"] else HOLD_CROSS["train"]
+            tpl, asp, lamp = compose_cross3(rng) if c3 else pool[int(rng.integers(len(pool)))]
+            tpl, anchor = tpl.replace("{T}", tail), "lamp" if lamp else "now"
+        else:
+            tpl, asp, anchor = _base_tpl(rng, split, h, comp, start, bool(comp3))
+            tpl = tpl.replace("{R}", tail)
+    else:
+        name = "tap"
+        if start is None:
+            start = ("untimed", "now")[int(rng.choice(2, p=(0.6, 0.4)))]
+        if bool(aug) and not h["act"] and rng.random() < aug:
+            # формулировка нажатия с хвостом («…with the gripper closed»): без неё всякое «with …» после действия
+            # в командах с повтором было периодом («with a period of P»), и планировщик plan3_b0 резал хвост действия
+            used.add("act")
+            parts["A"] = aug_act3(rng, name, False)
+        else:
+            parts["A"] = act(name)
+        pre = start == "untimed" and rng.random() < 0.2
+        pool = (REPEAT_PRE if pre else REPEAT_TAIL)[split if h["tpl"] else "train"]
+        tail, lim_kind = pool[int(rng.integers(len(pool)))]
+        if comp3 and not h["tpl"] and rng.random() < comp3:
+            tail, lim_kind = compose_repeat3(rng, pre)
+        parts["P"], psec = role("period")
+        if lim_kind == "count":
+            parts["N"], reps = role("count")
+        elif rfun:                                    # эпизоды робота: общая длительность под заданное число повторов
+            _, reps = role("count")
+            while True:
+                msec = round((reps - 1) * psec + float(rng.uniform(0.0, 0.8)) * psec, 1)
+                if int(msec / psec + 1e-9) + 1 == reps:
+                    break
+            parts["M"] = f"{fmt_n(msec)} seconds"
+        else:
+            parts["M"], msec = role("total")
+            reps = int(msec / psec + 1e-9) + 1
+        if pre:
+            tpl, asp, anchor = tail, BEG, None
+        else:
+            tpl, asp, anchor = _base_tpl(rng, split, h, comp, start, bool(comp3))
+            tpl = tpl.replace("{R}", tail)
+    sec = 0.0
+    if anchor is not None:
+        parts["Q"], sec = quant()
+        if anchor == "lamp":
+            color = COLORS[int(rng.integers(2))]
+            parts["E"] = event(color)
+    parts.setdefault("R", "")
+    text, sp, cuts = render(tpl, parts)
+    it = dict(act=sp["A"], name=name, asp=asp, now=anchor != "lamp", ev=sp.get("E"), color=color,
+              q=sp.get("Q"), sec=sec, own=OWN[name])
+    want = [(sp["Q"][0], sp["Q"][1], round(sec, 6))] if "Q" in sp else []
+    rest, cwant = [], []
+    if kind == "hold":
+        it.update(hold=True, end_q=sp.get("D"), end_sec=dsec if "D" in sp else None)
+        if "D" in sp:
+            want.append((sp["D"][0], sp["D"][1], round(dsec, 6)))
+        if "H" in sp:
+            rest.append(sp["H"])
+        cross = "Q" in sp and "D" in sp and sp["Q"][0] > sp["D"][0]
+    else:
+        it.update(every_q=sp["P"], every_sec=psec, lim_kind=lim_kind, lim_q=sp["N" if lim_kind == "count" else "M"],
+                  lim_val=reps if lim_kind == "count" else msec, reps=reps)
+        want.append((sp["P"][0], sp["P"][1], round(psec, 6)))
+        if lim_kind == "count":
+            cwant.append((sp["N"][0], sp["N"][1], reps))
+        else:
+            want.append((sp["M"][0], sp["M"][1], round(msec, 6)))
+        cross = "Q" in sp and sp["Q"][0] > sp["P"][0]
+    found = quantities(text)           # точный разбор обязан найти ровно те длительности и счётчики, что вписаны в команду
+    assert [(a, b, round(v, 6)) for a, b, v in found] == sorted(want), (text, found, sorted(want))
+    assert counts(text) == cwant, (text, counts(text), cwant)
+    clean = norm(" and ".join(text[a:b] for a, b in sorted([tuple(it["act"])] + rest)))
+    return dict(text=text, clean=clean, kind=kind, cross=cross, ints=[it], cut=cuts, rest=rest,
+                held=sorted(d for d in held if d in used), tpl=tpl, start=start)
+
+
+def make_eval3(split, kind, held, n, seed=0, start=None):
+    """Проверочный набор команд этапа 2: n команд вида kind (hold | repeat) из группы split; held — отложенные части."""
+    rng = np.random.default_rng([77, SPLITS3.index(split), ("hold", "repeat").index(kind), len(held), seed,
+                                 0 if start is None else 1 + ("untimed", "now", "lamp", "cross").index(start)])
+    return [make_cmd(rng, split, held, kind, start=start) for _ in range(n)]
 
 
 def make_eval(split, cond, n, seed=0):
@@ -545,12 +938,35 @@ if __name__ == "__main__":
                       None if not i["q"] else (c["text"][i["q"][0]:i["q"][1]], i["sec"]))
     n = 0
     for split in SPLITS:
+        if split not in DOUBLE:                    # в группах test4 и test5 прежних видов команд нет
+            continue
         for _ in range(20000):
             make_cmd(rng, split, HELD_DIMS if split != "train" else ())
             n += 1
     for _ in range(40000):
         make_cmd(rng, "train", aug=0.5, refmix=0.4, compose=0.75)
         n += 1
+    for split, held in (("train", ()), ("dev", HELD_DIMS)):
+        for kind in ("hold", "repeat"):
+            for _ in range(6):
+                c = make_cmd(rng, split, held, kind, compose=0.0 if held else 0.5)
+                i = c["ints"][0]
+                g = lambda k: None if not i.get(k) else c["text"][i[k][0]:i[k][1]]  # noqa: E731
+                print(f"[{split} {kind} {c['start']}{' cross' if c['cross'] else ''}] {c['text']}\n      -> {c['clean']} | начало "
+                      f"{('ACC', 'BEG')[i['asp']]} {'now' if i['now'] else g('ev')} {g('q')} | конец {g('end_q')} | период {g('every_q')} "
+                      f"| предел {g('lim_q')} ({i.get('reps')})")
+    for split in SPLITS3:
+        for _ in range(20000):
+            k = ("hold", "repeat")[int(rng.integers(2))]
+            make_cmd(rng, split, HELD_DIMS if split != "train" else (), k)
+            make_cmd(rng, "train", (), k, aug=0.5, compose=0.75)
+            make_cmd(rng, "train", (), k, aug=0.5, compose=0.75, aug3=True)
+            make_cmd(rng, "train", (), ("single", "double", "untimed")[int(rng.integers(3))], aug=0.5, refmix=0.4, compose=0.75, aug3=True)
+            n += 4
+    for k in ("hold", "repeat"):
+        for _ in range(12):
+            c = make_cmd(rng, "train", (), k, aug=0.5, compose=0.75, aug3=True)
+            print(f"[составной {k} {c['start']}] {c['text']}\n      -> {c['clean']}")
     seen = {k: set() for k in ("single", "double", "untimed")}
     hit = 0
     for _ in range(60000):

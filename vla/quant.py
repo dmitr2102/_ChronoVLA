@@ -5,6 +5,7 @@
 Число без единицы длительностью не считается.
 
     quantities(text) -> [(начало, конец, секунд), ...] в порядке текста
+    counts(text)     -> [(начало, конец, сколько раз), ...] — счётчик повторов: «five times», «5 times», «twice»
 """
 import re
 
@@ -59,6 +60,22 @@ def quantities(text):
     return out
 
 
+_CNT = re.compile(rf"(?<![\w.])(?:(?P<n>\d+|{_W}) times|(?P<w>twice|thrice))\b", re.I)
+
+
+def counts(text):
+    """Счётчики повторов в тексте: [(начало, конец, сколько раз)]. Число читает код (этап 2, повтор).
+    «once» счётчиком не считается: «once every 3 seconds» — это период."""
+    out = []
+    for m in _CNT.finditer(text):
+        if m.group("w"):
+            v = {"twice": 2, "thrice": 3}[m.group("w").lower()]
+        else:
+            v = int(_num(m.group("n")))
+        out.append((m.start(), m.end(), v))
+    return out
+
+
 def words(n):
     """Целое 0–99 словами: 25 -> «twenty-five»."""
     n = int(n)
@@ -87,4 +104,11 @@ if __name__ == "__main__":
         got = [v for _, _, v in quantities(t)]
         assert got == want, (t, got, want)
     assert [words(n) for n in (0, 7, 13, 20, 25, 99)] == ["zero", "seven", "thirteen", "twenty", "twenty-five", "ninety-nine"]
+    ctests = {"Tap the blue cube every 3 seconds, five times.": [5], "Press it twice, once every 2.5 seconds.": [2],
+              "Every 4 seconds tap the cube, 12 times in total.": [12], "Tap the cube twenty-one times, every two seconds.": [21],
+              "Wait 5 seconds, then tap the cube.": [], "Tap it 3 times.": [3]}
+    for t, want in ctests.items():
+        got = [v for _, _, v in counts(t)]
+        assert got == want, (t, got, want)
+    assert [v for _, _, v in quantities("Tap the blue cube every 3 seconds, five times.")] == [3.0]
     print(f"quant: {len(tests)} примеров разобраны верно")

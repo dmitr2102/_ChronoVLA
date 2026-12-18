@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/dmitr2102/_ChronoVLA/vla/eval3.py", line 564, in <module>
+    main()
+  File "/home/dmitr2102/_ChronoVLA/vla/eval3.py", line 388, in main
+    exp = {id(sp): expected(sp, shift, bool(args.swap)) for sp in specs}
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/_ChronoVLA/vla/eval3.py", line 151, in expected
+    sched[shift[0]]["t"] += shift[1]
+    ~~~~~^^^^^^^^^^
+IndexError: list index out of range

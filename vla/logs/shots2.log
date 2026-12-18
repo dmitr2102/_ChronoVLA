@@ -1,0 +1,10 @@
+13:50 results/tl3_a_step_012500__mholdt5__awake_self_smoke_trace_s22.json
+tl3_a_hold_lift: шаги [2, 21, 30, 70, 107, 135, 330]; команда: Your job is to hold the blue cube up, making sure you hold it there for a total of 4 seconds.
+   события: {'grasp': 21, 'touch': None, 'lift': 30, 'place': None, 'release': None, 'lower': 110} | при повторе те же 
+13:56 results/tl3_a_step_012500__mholdt5__awake_self_smoke_trace_s16.json
+tl3_a_hold_press: шаги [2, 14, 21, 63, 106, 115, 300]; команда: Robot, touch the top of the blue cube, making sure you keep it pressed for a period of 4.2 seconds.
+   события: {'grasp': None, 'touch': 20, 'lift': None, 'place': None, 'release': 107, 'lower': None, 'touch1': 20, 'touch2': 114, 'touch3': 124} | при повторе те же 
+14:00 results/tl3_a_step_012500__mrept5__awake_self_smoke_trace_s62.json
+tl3_a_repeat: шаги [2, 82, 90, 104, 144, 158, 197, 390]; команда: Would you press the top of the blue cube exactly 4.5 seconds from now every 2.7 seconds, but only 3 times?
+   события: {'grasp': None, 'touch': 90, 'lift': None, 'place': None, 'release': 97, 'lower': None, 'touch1': 90, 'touch2': 144, 'touch3': 197} | при повторе те же 
+14:00 снимки готовы

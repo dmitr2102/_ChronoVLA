@@ -1,0 +1,5 @@
+  готово 8/24, 31 с
+  готово 16/24, 55 с
+  готово 24/24, 70 с
+{"n": 24, "ok": 1.0, "final_ok": 1.0, "false_start": 0.0, "post_move": 0.0, "infer": 31.208333333333332, "slept": 3534.25, "intents": 58, "timed": 34, "int_in_015": 1.0, "int_in_005": 1.0, "int_done": 1.0, "int_false_start": 0.0, "med_abs": 0.0, "p90_abs": 0.05, "by_intent": {"tap_BEG_untimed": {"n": 24, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_chain_timed": {"n": 34, "ok": 1.0, "done": 1.0, "false_start": 0.0}}, "by_type": {"repeat": {"n": 24, "ok": 1.0}}, "count_ok": 1.0, "parse_ok": 0.875, "ok_given_parse": 1.0, "events_missed": 0, "ckpt": "runs/tl3_a/step_012500.pt", "suite": "mrepw5", "sleep": 1, "replan": 10, "variant": "tl3", "mode": "self", "fix_pose": 2, "planner": "plan3_c0,plan3_c1,plan3_c2", "seconds": 74}
+записано results/tl3_a_step_012500__mrepw5__sleep_self.json

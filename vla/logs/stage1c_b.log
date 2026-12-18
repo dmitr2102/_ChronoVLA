@@ -1,0 +1,11 @@
+00:55 time_m1tap: записано results/time_a_step_010000__m1tap__awake_self.json
+01:12 time_m1pick: записано results/time_a_step_010000__m1pick__awake_self.json
+01:29 tl2a_m1tap: записано results/tl2_a_step_010000__m1tap__awake_self.json
+01:41 tl2a_m1pick: записано results/tl2_a_step_010000__m1pick__awake_self.json
+04:05 готов runs/time_h/step_010000.pt
+04:09 timeh_m1tap: записано results/time_h_step_010000__m1tap__awake_self.json
+04:13 timeh_mlift: записано results/time_h_step_010000__mlift__awake_self.json
+04:18 timeh_m1pick: записано results/time_h_step_010000__m1pick__awake_self.json
+04:25 timeh_m1seen: записано results/time_h_step_010000__m1seen__awake_self.json
+04:27 timeh_muntimed: записано results/time_h_step_010000__muntimed__awake_self.json
+05:27 stage1c_b: готово

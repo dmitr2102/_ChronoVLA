@@ -1,0 +1,28 @@
+13:08 обучение tl3_a закончилось
+13:13 mholdt5: записано results/tl3_a_step_012500__mholdt5__awake_self.json
+13:17 mrept5: записано results/tl3_a_step_012500__mrept5__awake_self.json
+13:23 mholdh5: записано results/tl3_a_step_012500__mholdh5__awake_self.json
+13:29 mreph5: записано results/tl3_a_step_012500__mreph5__awake_self.json
+13:36 mhold: записано results/tl3_a_step_012500__mhold__awake_self.json
+13:41 mrep: записано results/tl3_a_step_012500__mrep__awake_self.json
+13:46 m3seen: записано results/tl3_a_step_012500__m3seen__awake_self.json
+13:50 mlift: записано results/tl3_a_step_012500__mlift__awake_self.json
+13:56 mholdh: записано results/tl3_a_step_012500__mholdh__awake_self.json
+14:00 mreph: записано results/tl3_a_step_012500__mreph__awake_self.json
+14:08 m1seen: записано results/tl3_a_step_012500__m1seen__awake_self.json
+14:19 m2held: записано results/tl3_a_step_012500__m2held__awake_self.json
+14:29 mc2held: записано results/tl3_a_step_012500__mc2held__awake_self.json
+14:38 mreplamp: записано results/tl3_a_step_012500__mreplamp__awake_self.json
+14:42 mholdt5_or: записано results/tl3_a_step_012500__mholdt5__awake_oracle.json
+14:46 mrept5_or: записано results/tl3_a_step_012500__mrept5__awake_oracle.json
+14:51 mholdh5_or: записано results/tl3_a_step_012500__mholdh5__awake_oracle.json
+14:55 mreph5_or: записано results/tl3_a_step_012500__mreph5__awake_oracle.json
+15:01 mreplamp_or: записано results/tl3_a_step_012500__mreplamp__awake_oracle.json
+15:01 mhold_shp: IndexError: list index out of range
+15:01 mhold_shm: IndexError: list index out of range
+15:06 mhold_er: записано results/tl3_a_step_012500__mhold__awake_self_erase1.json
+15:09 mholdt5_sl: записано results/tl3_a_step_012500__mholdt5__sleep_self.json
+15:17 mrept5_sl: записано results/tl3_a_step_012500__mrept5__sleep_self.json
+15:25 mholdw5: записано results/tl3_a_step_012500__mholdw5__sleep_self.json
+15:26 mrepw5: записано results/tl3_a_step_012500__mrepw5__sleep_self.json
+15:26 stage2a: готово

@@ -1,0 +1,4176 @@
+{
+ "name": "plan3_c0",
+ "split": "test4",
+ "n": 1000,
+ "train_args": {
+  "cmd": "test",
+  "name": "plan3_c0",
+  "steps": 4000,
+  "batch": 64,
+  "lr": 0.0005,
+  "n": 1000,
+  "qmode": "wide",
+  "seed": 0,
+  "split": "test4",
+  "tag": "plan3_c0",
+  "refmix": 0.0,
+  "aug": 0.0,
+  "robot_acts": 0,
+  "compose": 0.0,
+  "aug3": 0
+ },
+ "metrics": {
+  "hold": {
+   "all": {
+    "count": 1000,
+    "full": 0.807,
+    "bind": 0.975,
+    "n": 1.0,
+    "act": 0.969,
+    "asp": 0.976,
+    "num": 0.976,
+    "anchor": 0.858,
+    "color": 0.999,
+    "end": 0.998,
+    "every": 0.976,
+    "clean": 0.969,
+    "order": 0.864
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 1000,
+    "full": 0.807,
+    "bind": 0.975,
+    "n": 1.0,
+    "act": 0.969,
+    "asp": 0.976,
+    "num": 0.976,
+    "anchor": 0.858,
+    "color": 0.999,
+    "end": 0.998,
+    "every": 0.976,
+    "clean": 0.969,
+    "order": 0.864
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 136,
+    "full": 0.7353,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 0.7353,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "start_untimed": {
+    "count": 423,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "start_now": {
+    "count": 199,
+    "full": 0.7538,
+    "bind": 0.8794,
+    "n": 1.0,
+    "act": 0.8744,
+    "asp": 0.8794,
+    "num": 0.8794,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 0.9899,
+    "every": 0.8794,
+    "clean": 0.8744,
+    "order": 1.0
+   },
+   "start_lamp": {
+    "count": 218,
+    "full": 0.5275,
+    "bind": 0.9954,
+    "n": 1.0,
+    "act": 0.9725,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 0.5367,
+    "color": 0.9954,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.9725,
+    "order": 1.0
+   },
+   "start_cross": {
+    "count": 160,
+    "full": 0.7438,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 0.7438,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.15
+   },
+   "by_tpl": {
+    "[after {E}, wait another {Q} before you] {A} [for a duration of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[after {E}, wait another {Q} before you] {A} [for a solid {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[after {E}, wait another {Q} before you] {A} [for a whole {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[after {E}, wait another {Q} before you] {A} and afterwards {H} [for a solid {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[after {E}, wait another {Q} before you] {A} and afterwards {H} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[after {E}, wait another {Q} before you] {A} and afterwards {H} [for a whole {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[after {E}, wait another {Q} before you] {A} and just {H} [for a duration of {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[after {E}, wait another {Q} before you] {A} and just {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[after {E}, wait another {Q} before you] {A}, and after that {H} [for a duration of {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[after {E}, wait another {Q} before you] {A}, and after that {H} [for a solid {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[after {E}, wait another {Q} before you] {A}, and after that {H} [for a whole {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[after {E}, wait another {Q} before you] {A}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A} [for a solid {D}].": {
+     "count": 4,
+     "full": 0.5
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A} [for a stretch of {D}].": {
+     "count": 4,
+     "full": 0.75
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A} and afterwards {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A} and afterwards {H} [for a solid {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A} and afterwards {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A} and afterwards {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A} and just {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A} and just {H} [for a whole {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A} and just {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A}, and after that {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A}, and after that {H} [for a solid {D}].": {
+     "count": 3,
+     "full": 0.3333
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A}, and after that {H} [for a stretch of {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A}, and after that {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[do nothing until {E}; stay still for {Q} longer, and then] {A}, and after that {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] {A} [for a duration of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[exactly {Q} after {E},] {A} [for a solid {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[exactly {Q} after {E},] {A} [for a stretch of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] {A} [for a whole {D}].": {
+     "count": 4,
+     "full": 0.75
+    },
+    "[exactly {Q} after {E},] {A} and afterwards {H} [for a duration of {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "[exactly {Q} after {E},] {A} and afterwards {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] {A} and afterwards {H} [for a stretch of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[exactly {Q} after {E},] {A} and afterwards {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] {A} and just {H} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[exactly {Q} after {E},] {A} and just {H} [for a whole {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "[exactly {Q} after {E},] {A} and just {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[exactly {Q} after {E},] {A}, and after that {H} [for a duration of {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[exactly {Q} after {E},] {A}, and after that {H} [for a solid {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[exactly {Q} after {E},] {A}, and after that {H} [for a whole {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[exactly {Q} after {E},] {A}, and after that {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[exactly {Q} after {E},] {A}.": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[give it {Q}, and then] {A} [for a duration of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A} [for a solid {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A} [for a stretch of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A} [for a whole {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A} and afterwards {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A} and just {H} [for a solid {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A} and just {H} [for a stretch of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A} and just {H}.": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A}, and after that {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A}, and after that {H} [for a solid {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A}, and after that {H} [for a whole {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A}, and after that {H}.": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A} [for a duration of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A} [for a whole {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A} and afterwards {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A} and just {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A} and just {H} [for a stretch of {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A} and just {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A} and just {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A}, and after that {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A}, and after that {H} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A}, and after that {H} [for a whole {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A}, and after that {H}.": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[keep an eye on the lamps and, {Q} after {E},] {A} [for a duration of {D}].": {
+     "count": 5,
+     "full": 0.4
+    },
+    "[keep an eye on the lamps and, {Q} after {E},] {A} [for a solid {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[keep an eye on the lamps and, {Q} after {E},] {A} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[keep an eye on the lamps and, {Q} after {E},] {A} [for a whole {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "[keep an eye on the lamps and, {Q} after {E},] {A} and afterwards {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[keep an eye on the lamps and, {Q} after {E},] {A} and afterwards {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[keep an eye on the lamps and, {Q} after {E},] {A} and just {H} [for a duration of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[keep an eye on the lamps and, {Q} after {E},] {A} and just {H} [for a solid {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[keep an eye on the lamps and, {Q} after {E},] {A}, and after that {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[keep an eye on the lamps and, {Q} after {E},] {A}, and after that {H} [for a stretch of {D}].": {
+     "count": 4,
+     "full": 0.5
+    },
+    "[keep an eye on the lamps and, {Q} after {E},] {A}, and after that {H} [for a whole {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[once {E}, hold off for {Q} and only then] {A} [for a duration of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[once {E}, hold off for {Q} and only then] {A} [for a solid {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E}, hold off for {Q} and only then] {A} [for a stretch of {D}].": {
+     "count": 3,
+     "full": 0.3333
+    },
+    "[once {E}, hold off for {Q} and only then] {A} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E}, hold off for {Q} and only then] {A} and afterwards {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E}, hold off for {Q} and only then] {A} and afterwards {H} [for a solid {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[once {E}, hold off for {Q} and only then] {A} and afterwards {H} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[once {E}, hold off for {Q} and only then] {A} and afterwards {H} [for a whole {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "[once {E}, hold off for {Q} and only then] {A} and afterwards {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E}, hold off for {Q} and only then] {A} and just {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E}, hold off for {Q} and only then] {A} and just {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[once {E}, hold off for {Q} and only then] {A} and just {H} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[once {E}, hold off for {Q} and only then] {A} and just {H}.": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[once {E}, hold off for {Q} and only then] {A}, and after that {H} [for a duration of {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[once {E}, hold off for {Q} and only then] {A}, and after that {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E}, hold off for {Q} and only then] {A}, and after that {H} [for a stretch of {D}].": {
+     "count": 4,
+     "full": 0.25
+    },
+    "[once {E}, hold off for {Q} and only then] {A}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E},] {A} [{Q} later] [for a duration of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E},] {A} [{Q} later] [for a solid {D}].": {
+     "count": 3,
+     "full": 0.3333
+    },
+    "[once {E},] {A} [{Q} later] [for a stretch of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[once {E},] {A} [{Q} later] [for a whole {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[once {E},] {A} [{Q} later] and afterwards {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[once {E},] {A} [{Q} later] and afterwards {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E},] {A} [{Q} later] and afterwards {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E},] {A} [{Q} later] and just {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[once {E},] {A} [{Q} later] and just {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E},] {A} [{Q} later] and just {H} [for a stretch of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[once {E},] {A} [{Q} later] and just {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[once {E},] {A} [{Q} later], and after that {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[once {E},] {A} [{Q} later], and after that {H} [for a stretch of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[once {E},] {A} [{Q} later], and after that {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E},] {A} [{Q} later], and after that {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A} [for a duration of {D}].": {
+     "count": 3,
+     "full": 0.3333
+    },
+    "[pause for {Q}; after that, go ahead and] {A} [for a stretch of {D}].": {
+     "count": 3,
+     "full": 0.3333
+    },
+    "[pause for {Q}; after that, go ahead and] {A} [for a whole {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A} and afterwards {H} [for a duration of {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A} and afterwards {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A} and afterwards {H}.": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A} and just {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A} and just {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A} and just {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A} and just {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A}, and after that {H} [for a duration of {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A}, and after that {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A}, and after that {H} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A}, and after that {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A}, and after that {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A}.": {
+     "count": 3,
+     "full": 0.0
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A} [for a duration of {D}].": {
+     "count": 5,
+     "full": 0.6
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A} [for a solid {D}].": {
+     "count": 4,
+     "full": 0.5
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A} [for a whole {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A} and afterwards {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A} and afterwards {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A} and afterwards {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A} and just {H} [for a duration of {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A} and just {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A} and just {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A} and just {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A}, and after that {H} [for a duration of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A}, and after that {H} [for a solid {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A}, and after that {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[sit tight until {E} and for {Q} after that, then] {A}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} [for a duration of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} [for a solid {D}].": {
+     "count": 4,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} [for a stretch of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} [for a whole {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} and afterwards {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} and afterwards {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} and afterwards {H} [for a stretch of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} and afterwards {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} and afterwards {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} and just {H} [for a duration of {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} and just {H} [for a solid {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} and just {H} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A}, and after that {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A}, and after that {H} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[{Q} from this moment is when you should] {A} [for a duration of {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} [for a solid {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} [for a stretch of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} and afterwards {H} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} and afterwards {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} and just {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} and just {H} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} and just {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} and just {H}.": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A}, and after that {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A}, and after that {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A}, and after that {H} [for a stretch of {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A}, and after that {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A}, and after that {H}.": {
+     "count": 3,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} [for a duration of {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} [for a solid {D}]?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} [for a stretch of {D}]?": {
+     "count": 4,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} [for a whole {D}]?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} and afterwards {H} [for a duration of {D}]?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} and afterwards {H} [for a solid {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} and afterwards {H} [for a stretch of {D}]?": {
+     "count": 6,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} and afterwards {H} [for a whole {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} and just {H} [for a duration of {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} and just {H} [for a solid {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} and just {H}?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A}, and after that {H} [for a duration of {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A}, and after that {H} [for a whole {D}]?": {
+     "count": 4,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A}, and after that {H}?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A}?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "could you {A} [for a duration of {D}]?": {
+     "count": 12,
+     "full": 1.0
+    },
+    "could you {A} [for a duration of {D}][, but first let {Q} pass]?": {
+     "count": 3,
+     "full": 1.0
+    },
+    "could you {A} [for a solid {D}]?": {
+     "count": 12,
+     "full": 1.0
+    },
+    "could you {A} [for a solid {D}][, but first let {Q} pass]?": {
+     "count": 3,
+     "full": 1.0
+    },
+    "could you {A} [for a stretch of {D}]?": {
+     "count": 10,
+     "full": 1.0
+    },
+    "could you {A} [for a stretch of {D}][, but first let {Q} pass]?": {
+     "count": 6,
+     "full": 1.0
+    },
+    "could you {A} [for a whole {D}]?": {
+     "count": 6,
+     "full": 1.0
+    },
+    "could you {A} [for a whole {D}][, but first let {Q} pass]?": {
+     "count": 5,
+     "full": 1.0
+    },
+    "could you {A} and afterwards {H} [for a duration of {D}]?": {
+     "count": 3,
+     "full": 1.0
+    },
+    "could you {A} and afterwards {H} [for a duration of {D}][, but first let {Q} pass]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you {A} and afterwards {H} [for a solid {D}]?": {
+     "count": 3,
+     "full": 1.0
+    },
+    "could you {A} and afterwards {H} [for a solid {D}][, but first let {Q} pass]?": {
+     "count": 3,
+     "full": 1.0
+    },
+    "could you {A} and afterwards {H} [for a stretch of {D}]?": {
+     "count": 3,
+     "full": 1.0
+    },
+    "could you {A} and afterwards {H} [for a stretch of {D}][, but first let {Q} pass]?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "could you {A} and afterwards {H} [for a whole {D}]?": {
+     "count": 4,
+     "full": 1.0
+    },
+    "could you {A} and afterwards {H} [for a whole {D}][, but first let {Q} pass]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you {A} and afterwards {H}?": {
+     "count": 3,
+     "full": 1.0
+    },
+    "could you {A} and afterwards {H}[, but first let {Q} pass]?": {
+     "count": 3,
+     "full": 1.0
+    },
+    "could you {A} and just {H} [for a duration of {D}]?": {
+     "count": 5,
+     "full": 1.0
+    },
+    "could you {A} and just {H} [for a duration of {D}][, but first let {Q} pass]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you {A} and just {H} [for a solid {D}]?": {
+     "count": 4,
+     "full": 1.0
+    },
+    "could you {A} and just {H} [for a solid {D}][, but first let {Q} pass]?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "could you {A} and just {H} [for a stretch of {D}]?": {
+     "count": 5,
+     "full": 1.0
+    },
+    "could you {A} and just {H} [for a stretch of {D}][, but first let {Q} pass]?": {
+     "count": 3,
+     "full": 1.0
+    },
+    "could you {A} and just {H} [for a whole {D}]?": {
+     "count": 4,
+     "full": 1.0
+    },
+    "could you {A} and just {H} [for a whole {D}][, but first let {Q} pass]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you {A} and just {H}?": {
+     "count": 4,
+     "full": 1.0
+    },
+    "could you {A}, and after that {H} [for a duration of {D}]?": {
+     "count": 4,
+     "full": 1.0
+    },
+    "could you {A}, and after that {H} [for a duration of {D}][, but first let {Q} pass]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you {A}, and after that {H} [for a solid {D}]?": {
+     "count": 4,
+     "full": 1.0
+    },
+    "could you {A}, and after that {H} [for a solid {D}][, but first let {Q} pass]?": {
+     "count": 4,
+     "full": 1.0
+    },
+    "could you {A}, and after that {H} [for a stretch of {D}]?": {
+     "count": 3,
+     "full": 1.0
+    },
+    "could you {A}, and after that {H} [for a stretch of {D}][, but first let {Q} pass]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you {A}, and after that {H} [for a whole {D}]?": {
+     "count": 3,
+     "full": 1.0
+    },
+    "could you {A}, and after that {H} [for a whole {D}][, but first let {Q} pass]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you {A}, and after that {H}?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "could you {A}, and after that {H}[, but first let {Q} pass]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you {A}?": {
+     "count": 9,
+     "full": 1.0
+    },
+    "could you {A}[, but first let {Q} pass]?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} [for a duration of {D}]?": {
+     "count": 4,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} [for a solid {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} [for a stretch of {D}]?": {
+     "count": 4,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} [for a whole {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} and afterwards {H} [for a duration of {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} and afterwards {H} [for a solid {D}]?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} and afterwards {H} [for a whole {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} and afterwards {H}?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} and just {H} [for a duration of {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} and just {H} [for a stretch of {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} and just {H} [for a whole {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A}, and after that {H} [for a duration of {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A}, and after that {H} [for a solid {D}]?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A}, and after that {H} [for a stretch of {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A}, and after that {H} [for a whole {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A}, and after that {H}?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A}?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "go ahead and {A} [for a duration of {D}].": {
+     "count": 14,
+     "full": 1.0
+    },
+    "go ahead and {A} [for a solid {D}].": {
+     "count": 9,
+     "full": 1.0
+    },
+    "go ahead and {A} [for a stretch of {D}].": {
+     "count": 9,
+     "full": 1.0
+    },
+    "go ahead and {A} [for a whole {D}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "go ahead and {A} and afterwards {H} [for a duration of {D}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "go ahead and {A} and afterwards {H} [for a solid {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "go ahead and {A} and afterwards {H} [for a stretch of {D}].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "go ahead and {A} and afterwards {H} [for a whole {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "go ahead and {A} and afterwards {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "go ahead and {A} and just {H} [for a duration of {D}].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "go ahead and {A} and just {H} [for a solid {D}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "go ahead and {A} and just {H} [for a stretch of {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "go ahead and {A} and just {H} [for a whole {D}].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "go ahead and {A} and just {H}.": {
+     "count": 3,
+     "full": 1.0
+    },
+    "go ahead and {A}, and after that {H} [for a duration of {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "go ahead and {A}, and after that {H} [for a solid {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "go ahead and {A}, and after that {H} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "go ahead and {A}, and after that {H} [for a whole {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "go ahead and {A}, and after that {H}.": {
+     "count": 4,
+     "full": 1.0
+    },
+    "go ahead and {A}.": {
+     "count": 11,
+     "full": 1.0
+    },
+    "robot, {A} [for a duration of {D}].": {
+     "count": 9,
+     "full": 1.0
+    },
+    "robot, {A} [for a solid {D}].": {
+     "count": 9,
+     "full": 1.0
+    },
+    "robot, {A} [for a stretch of {D}].": {
+     "count": 12,
+     "full": 1.0
+    },
+    "robot, {A} [for a whole {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "robot, {A} and afterwards {H} [for a duration of {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "robot, {A} and afterwards {H} [for a solid {D}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "robot, {A} and afterwards {H} [for a stretch of {D}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "robot, {A} and afterwards {H} [for a whole {D}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "robot, {A} and afterwards {H}.": {
+     "count": 6,
+     "full": 1.0
+    },
+    "robot, {A} and just {H} [for a duration of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "robot, {A} and just {H} [for a solid {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "robot, {A} and just {H} [for a stretch of {D}].": {
+     "count": 7,
+     "full": 1.0
+    },
+    "robot, {A} and just {H} [for a whole {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "robot, {A} and just {H}.": {
+     "count": 3,
+     "full": 1.0
+    },
+    "robot, {A}, and after that {H} [for a duration of {D}].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "robot, {A}, and after that {H} [for a solid {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "robot, {A}, and after that {H} [for a stretch of {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "robot, {A}, and after that {H} [for a whole {D}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "robot, {A}, and after that {H}.": {
+     "count": 2,
+     "full": 1.0
+    },
+    "robot, {A}.": {
+     "count": 9,
+     "full": 1.0
+    },
+    "your task is to {A} [for a duration of {D}].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "your task is to {A} [for a solid {D}].": {
+     "count": 7,
+     "full": 1.0
+    },
+    "your task is to {A} [for a stretch of {D}].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "your task is to {A} [for a whole {D}].": {
+     "count": 10,
+     "full": 1.0
+    },
+    "your task is to {A} and afterwards {H} [for a duration of {D}].": {
+     "count": 7,
+     "full": 1.0
+    },
+    "your task is to {A} and afterwards {H} [for a solid {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "your task is to {A} and afterwards {H} [for a stretch of {D}].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "your task is to {A} and afterwards {H} [for a whole {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "your task is to {A} and afterwards {H}.": {
+     "count": 4,
+     "full": 1.0
+    },
+    "your task is to {A} and just {H} [for a duration of {D}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "your task is to {A} and just {H} [for a solid {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "your task is to {A} and just {H} [for a stretch of {D}].": {
+     "count": 8,
+     "full": 1.0
+    },
+    "your task is to {A} and just {H} [for a whole {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "your task is to {A} and just {H}.": {
+     "count": 5,
+     "full": 1.0
+    },
+    "your task is to {A}, and after that {H} [for a duration of {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "your task is to {A}, and after that {H} [for a solid {D}].": {
+     "count": 8,
+     "full": 1.0
+    },
+    "your task is to {A}, and after that {H} [for a stretch of {D}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "your task is to {A}, and after that {H} [for a whole {D}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "your task is to {A}, and after that {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "your task is to {A}.": {
+     "count": 8,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] [for a solid {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] [for a stretch of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] [for a whole {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] and afterwards {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] and afterwards {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] and just {H} [for a duration of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] and just {H} [for a solid {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] and just {H} [for a stretch of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] and just {H} [for a whole {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] and just {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}], and after that {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}], and after that {H} [for a stretch of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}], and after that {H} [for a whole {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}], and after that {H}.": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [for a duration of {D}][, and get going on this {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [for a duration of {D}][, but only start {Q} after {E}].": {
+     "count": 4,
+     "full": 0.0
+    },
+    "{A} [for a solid {D}][, and get going on this {Q} after {E}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [for a solid {D}][, but don't begin for another {Q}].": {
+     "count": 7,
+     "full": 1.0
+    },
+    "{A} [for a solid {D}][, but only start {Q} after {E}].": {
+     "count": 4,
+     "full": 0.5
+    },
+    "{A} [for a stretch of {D}][, and get going on this {Q} after {E}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "{A} [for a stretch of {D}][, but don't begin for another {Q}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [for a stretch of {D}][, but only start {Q} after {E}].": {
+     "count": 3,
+     "full": 0.3333
+    },
+    "{A} [for a whole {D}][, and get going on this {Q} after {E}].": {
+     "count": 3,
+     "full": 0.3333
+    },
+    "{A} [for a whole {D}][, but don't begin for another {Q}].": {
+     "count": 7,
+     "full": 1.0
+    },
+    "{A} [for a whole {D}][, but only start {Q} after {E}].": {
+     "count": 5,
+     "full": 0.8
+    },
+    "{A} [{Q} from the moment {E}] [for a duration of {D}].": {
+     "count": 4,
+     "full": 0.75
+    },
+    "{A} [{Q} from the moment {E}] [for a solid {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} [{Q} from the moment {E}] [for a stretch of {D}].": {
+     "count": 4,
+     "full": 0.0
+    },
+    "{A} [{Q} from the moment {E}] and afterwards {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [{Q} from the moment {E}] and afterwards {H} [for a solid {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} from the moment {E}] and afterwards {H} [for a stretch of {D}].": {
+     "count": 3,
+     "full": 0.3333
+    },
+    "{A} [{Q} from the moment {E}] and afterwards {H} [for a whole {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} from the moment {E}] and just {H} [for a solid {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [{Q} from the moment {E}] and just {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [{Q} from the moment {E}], and after that {H} [for a duration of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} from the moment {E}], and after that {H} [for a solid {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [{Q} from the moment {E}], and after that {H} [for a stretch of {D}].": {
+     "count": 4,
+     "full": 0.75
+    },
+    "{A} [{Q} from the moment {E}], and after that {H} [for a whole {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [{Q} from the moment {E}], and after that {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} from the moment {E}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} and afterwards {H} [for a duration of {D}][, and get going on this {Q} after {E}].": {
+     "count": 3,
+     "full": 0.3333
+    },
+    "{A} and afterwards {H} [for a duration of {D}][, but don't begin for another {Q}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} and afterwards {H} [for a duration of {D}][, but only start {Q} after {E}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} and afterwards {H} [for a solid {D}][, and get going on this {Q} after {E}].": {
+     "count": 5,
+     "full": 0.6
+    },
+    "{A} and afterwards {H} [for a solid {D}][, but don't begin for another {Q}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} and afterwards {H} [for a solid {D}][, but only start {Q} after {E}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} and afterwards {H} [for a stretch of {D}][, and get going on this {Q} after {E}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A} and afterwards {H} [for a stretch of {D}][, but don't begin for another {Q}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} and afterwards {H} [for a stretch of {D}][, but only start {Q} after {E}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} and afterwards {H} [for a whole {D}][, but don't begin for another {Q}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} and afterwards {H} [for a whole {D}][, but only start {Q} after {E}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "{A} and afterwards {H}[, and get going on this {Q} after {E}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} and afterwards {H}[, but don't begin for another {Q}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} and afterwards {H}[, but only start {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} and just {H} [for a duration of {D}][, but don't begin for another {Q}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} and just {H} [for a duration of {D}][, but only start {Q} after {E}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "{A} and just {H} [for a solid {D}][, and get going on this {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} and just {H} [for a solid {D}][, but don't begin for another {Q}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} and just {H} [for a solid {D}][, but only start {Q} after {E}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} and just {H} [for a stretch of {D}][, and get going on this {Q} after {E}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} and just {H} [for a stretch of {D}][, but don't begin for another {Q}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} and just {H} [for a stretch of {D}][, but only start {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} and just {H} [for a whole {D}][, and get going on this {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} and just {H} [for a whole {D}][, but don't begin for another {Q}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A} and just {H} [for a whole {D}][, but only start {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} and just {H}[, and get going on this {Q} after {E}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "{A} and just {H}[, but don't begin for another {Q}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} and just {H}[, but only start {Q} after {E}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A}, and after that {H} [for a duration of {D}][, and get going on this {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}, and after that {H} [for a duration of {D}][, but don't begin for another {Q}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}, and after that {H} [for a solid {D}][, and get going on this {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}, and after that {H} [for a solid {D}][, but don't begin for another {Q}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "{A}, and after that {H} [for a solid {D}][, but only start {Q} after {E}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "{A}, and after that {H} [for a stretch of {D}][, and get going on this {Q} after {E}].": {
+     "count": 4,
+     "full": 0.0
+    },
+    "{A}, and after that {H} [for a whole {D}][, and get going on this {Q} after {E}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "{A}, and after that {H} [for a whole {D}][, but don't begin for another {Q}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "{A}, and after that {H}[, and get going on this {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}, and after that {H}[, but only start {Q} after {E}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A}[, and get going on this {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}[, but don't begin for another {Q}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}[, but only start {Q} after {E}].": {
+     "count": 3,
+     "full": 0.3333
+    }
+   }
+  },
+  "hold_tpl": {
+   "all": {
+    "count": 1000,
+    "full": 0.934,
+    "bind": 0.976,
+    "n": 1.0,
+    "act": 0.958,
+    "asp": 0.976,
+    "num": 0.976,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 0.997,
+    "every": 0.976,
+    "clean": 0.958,
+    "order": 0.888
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 1000,
+    "full": 0.934,
+    "bind": 0.976,
+    "n": 1.0,
+    "act": 0.958,
+    "asp": 0.976,
+    "num": 0.976,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 0.997,
+    "every": 0.976,
+    "clean": 0.958,
+    "order": 0.888
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 112,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "start_untimed": {
+    "count": 444,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "start_now": {
+    "count": 201,
+    "full": 0.7264,
+    "bind": 0.8806,
+    "n": 1.0,
+    "act": 0.8458,
+    "asp": 0.8806,
+    "num": 0.8806,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 0.9851,
+    "every": 0.8806,
+    "clean": 0.8458,
+    "order": 1.0
+   },
+   "start_lamp": {
+    "count": 224,
+    "full": 0.9509,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.9509,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.9509,
+    "order": 1.0
+   },
+   "start_cross": {
+    "count": 131,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.145
+   }
+  },
+  "hold_act": {
+   "all": {
+    "count": 1000,
+    "full": 0.995,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.995,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.995,
+    "order": 0.872
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 1000,
+    "full": 0.995,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.995,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.995,
+    "order": 0.872
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 128,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "start_untimed": {
+    "count": 434,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "start_now": {
+    "count": 190,
+    "full": 0.9737,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.9737,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.9737,
+    "order": 1.0
+   },
+   "start_lamp": {
+    "count": 223,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "start_cross": {
+    "count": 153,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.1634
+   }
+  },
+  "repeat": {
+   "all": {
+    "count": 1000,
+    "full": 0.86,
+    "bind": 0.957,
+    "n": 1.0,
+    "act": 0.903,
+    "asp": 0.957,
+    "num": 0.957,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.957,
+    "clean": 0.903,
+    "order": 0.492
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 1000,
+    "full": 0.86,
+    "bind": 0.957,
+    "n": 1.0,
+    "act": 0.903,
+    "asp": 0.957,
+    "num": 0.957,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.957,
+    "clean": 0.903,
+    "order": 0.492
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 593,
+    "full": 0.9292,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.9292,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.9292,
+    "order": 0.4553
+   },
+   "start_now": {
+    "count": 407,
+    "full": 0.7592,
+    "bind": 0.8943,
+    "n": 1.0,
+    "act": 0.8649,
+    "asp": 0.8943,
+    "num": 0.8943,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.8943,
+    "clean": 0.8649,
+    "order": 0.5455
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   },
+   "by_tpl": {
+    "[do this {N}, every {P}:] {A}.": {
+     "count": 34,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A} [again and again for {M}, {P} apart].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A} [at intervals of {P}, {N} altogether].": {
+     "count": 9,
+     "full": 0.8889
+    },
+    "[give it {Q}, and then] {A} [every {P} over the next {M}].": {
+     "count": 9,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A} [every {P}, and keep that up for {M}].": {
+     "count": 14,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A} [{N} in a row, repeating every {P}].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "[give it {Q}, and then] {A} [{N}, spaced {P} apart].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A} [again and again for {M}, {P} apart].": {
+     "count": 9,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A} [at intervals of {P}, {N} altogether].": {
+     "count": 9,
+     "full": 0.4444
+    },
+    "[hang on for {Q} before you] {A} [every {P} over the next {M}].": {
+     "count": 12,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A} [every {P}, and keep that up for {M}].": {
+     "count": 9,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A} [{N} in a row, repeating every {P}].": {
+     "count": 7,
+     "full": 1.0
+    },
+    "[hang on for {Q} before you] {A} [{N}, spaced {P} apart].": {
+     "count": 9,
+     "full": 1.0
+    },
+    "[keep this going for {M}, with a repeat every {P}:] {A}.": {
+     "count": 32,
+     "full": 1.0
+    },
+    "[over the next {M}, every {P},] {A}.": {
+     "count": 21,
+     "full": 1.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A} [again and again for {M}, {P} apart].": {
+     "count": 6,
+     "full": 0.5
+    },
+    "[pause for {Q}; after that, go ahead and] {A} [at intervals of {P}, {N} altogether].": {
+     "count": 14,
+     "full": 0.0714
+    },
+    "[pause for {Q}; after that, go ahead and] {A} [every {P} over the next {M}].": {
+     "count": 11,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A} [every {P}, and keep that up for {M}].": {
+     "count": 8,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A} [{N} in a row, repeating every {P}].": {
+     "count": 7,
+     "full": 0.0
+    },
+    "[pause for {Q}; after that, go ahead and] {A} [{N}, spaced {P} apart].": {
+     "count": 4,
+     "full": 0.0
+    },
+    "[spacing your moves {P} apart,] {A} [{N}].": {
+     "count": 33,
+     "full": 1.0
+    },
+    "[start the clock: at {Q},] {A} [again and again for {M}, {P} apart].": {
+     "count": 7,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} [at intervals of {P}, {N} altogether].": {
+     "count": 9,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} [every {P} over the next {M}].": {
+     "count": 5,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} [every {P}, and keep that up for {M}].": {
+     "count": 5,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} [{N} in a row, repeating every {P}].": {
+     "count": 11,
+     "full": 0.0
+    },
+    "[start the clock: at {Q},] {A} [{N}, spaced {P} apart].": {
+     "count": 6,
+     "full": 0.0
+    },
+    "[{Q} from this moment is when you should] {A} [again and again for {M}, {P} apart].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} [at intervals of {P}, {N} altogether].": {
+     "count": 14,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} [every {P} over the next {M}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} [every {P}, and keep that up for {M}].": {
+     "count": 7,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} [{N} in a row, repeating every {P}].": {
+     "count": 8,
+     "full": 1.0
+    },
+    "[{Q} from this moment is when you should] {A} [{N}, spaced {P} apart].": {
+     "count": 7,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} [again and again for {M}, {P} apart]?": {
+     "count": 9,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} [at intervals of {P}, {N} altogether]?": {
+     "count": 9,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} [every {P} over the next {M}]?": {
+     "count": 9,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} [every {P}, and keep that up for {M}]?": {
+     "count": 10,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} [{N} in a row, repeating every {P}]?": {
+     "count": 11,
+     "full": 1.0
+    },
+    "can you[, {Q} from now,] {A} [{N}, spaced {P} apart]?": {
+     "count": 6,
+     "full": 1.0
+    },
+    "could you {A} [again and again for {M}, {P} apart]?": {
+     "count": 23,
+     "full": 1.0
+    },
+    "could you {A} [at intervals of {P}, {N} altogether]?": {
+     "count": 16,
+     "full": 0.6875
+    },
+    "could you {A} [every {P} over the next {M}]?": {
+     "count": 15,
+     "full": 1.0
+    },
+    "could you {A} [every {P}, and keep that up for {M}]?": {
+     "count": 17,
+     "full": 1.0
+    },
+    "could you {A} [{N} in a row, repeating every {P}]?": {
+     "count": 19,
+     "full": 1.0
+    },
+    "could you {A} [{N}, spaced {P} apart]?": {
+     "count": 23,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} [again and again for {M}, {P} apart]?": {
+     "count": 10,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} [at intervals of {P}, {N} altogether]?": {
+     "count": 8,
+     "full": 0.625
+    },
+    "could you[ first let {Q} pass and then] {A} [every {P} over the next {M}]?": {
+     "count": 6,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} [every {P}, and keep that up for {M}]?": {
+     "count": 12,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} [{N} in a row, repeating every {P}]?": {
+     "count": 9,
+     "full": 1.0
+    },
+    "could you[ first let {Q} pass and then] {A} [{N}, spaced {P} apart]?": {
+     "count": 7,
+     "full": 1.0
+    },
+    "go ahead and {A} [again and again for {M}, {P} apart].": {
+     "count": 17,
+     "full": 1.0
+    },
+    "go ahead and {A} [at intervals of {P}, {N} altogether].": {
+     "count": 15,
+     "full": 0.0
+    },
+    "go ahead and {A} [every {P} over the next {M}].": {
+     "count": 21,
+     "full": 1.0
+    },
+    "go ahead and {A} [every {P}, and keep that up for {M}].": {
+     "count": 24,
+     "full": 1.0
+    },
+    "go ahead and {A} [{N} in a row, repeating every {P}].": {
+     "count": 21,
+     "full": 1.0
+    },
+    "go ahead and {A} [{N}, spaced {P} apart].": {
+     "count": 15,
+     "full": 1.0
+    },
+    "robot, {A} [again and again for {M}, {P} apart].": {
+     "count": 23,
+     "full": 1.0
+    },
+    "robot, {A} [at intervals of {P}, {N} altogether].": {
+     "count": 23,
+     "full": 0.4783
+    },
+    "robot, {A} [every {P} over the next {M}].": {
+     "count": 26,
+     "full": 1.0
+    },
+    "robot, {A} [every {P}, and keep that up for {M}].": {
+     "count": 20,
+     "full": 1.0
+    },
+    "robot, {A} [{N} in a row, repeating every {P}].": {
+     "count": 24,
+     "full": 1.0
+    },
+    "robot, {A} [{N}, spaced {P} apart].": {
+     "count": 17,
+     "full": 1.0
+    },
+    "your task is to {A} [again and again for {M}, {P} apart].": {
+     "count": 18,
+     "full": 1.0
+    },
+    "your task is to {A} [at intervals of {P}, {N} altogether].": {
+     "count": 21,
+     "full": 0.5714
+    },
+    "your task is to {A} [every {P} over the next {M}].": {
+     "count": 20,
+     "full": 1.0
+    },
+    "your task is to {A} [every {P}, and keep that up for {M}].": {
+     "count": 19,
+     "full": 1.0
+    },
+    "your task is to {A} [{N} in a row, repeating every {P}].": {
+     "count": 25,
+     "full": 0.96
+    },
+    "your task is to {A} [{N}, spaced {P} apart].": {
+     "count": 11,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] [again and again for {M}, {P} apart].": {
+     "count": 11,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] [at intervals of {P}, {N} altogether].": {
+     "count": 11,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] [every {P} over the next {M}].": {
+     "count": 13,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] [every {P}, and keep that up for {M}].": {
+     "count": 7,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] [{N} in a row, repeating every {P}].": {
+     "count": 10,
+     "full": 1.0
+    },
+    "{A} [after exactly {Q}] [{N}, spaced {P} apart].": {
+     "count": 9,
+     "full": 1.0
+    }
+   }
+  },
+  "repeat_tpl": {
+   "all": {
+    "count": 1000,
+    "full": 0.899,
+    "bind": 0.93,
+    "n": 1.0,
+    "act": 0.969,
+    "asp": 0.93,
+    "num": 0.93,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.93,
+    "clean": 0.969,
+    "order": 0.458
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 1000,
+    "full": 0.899,
+    "bind": 0.93,
+    "n": 1.0,
+    "act": 0.969,
+    "asp": 0.93,
+    "num": 0.93,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.93,
+    "clean": 0.969,
+    "order": 0.458
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 590,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.4475
+   },
+   "start_now": {
+    "count": 410,
+    "full": 0.7537,
+    "bind": 0.8293,
+    "n": 1.0,
+    "act": 0.9244,
+    "asp": 0.8293,
+    "num": 0.8293,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.8293,
+    "clean": 0.9244,
+    "order": 0.4732
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "repeat_act": {
+   "all": {
+    "count": 1000,
+    "full": 0.999,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.999,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.999,
+    "order": 0.771
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 1000,
+    "full": 0.999,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.999,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.999,
+    "order": 0.771
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 590,
+    "full": 0.9983,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.9983,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.9983,
+    "order": 0.7458
+   },
+   "start_now": {
+    "count": 410,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.8073
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "repeat_lamp": {
+   "all": {
+    "count": 1000,
+    "full": 0.482,
+    "bind": 0.986,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 0.998,
+    "num": 0.998,
+    "anchor": 0.482,
+    "color": 0.986,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.483
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 1000,
+    "full": 0.482,
+    "bind": 0.986,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 0.998,
+    "num": 0.998,
+    "anchor": 0.482,
+    "color": 0.986,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.483
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 1000,
+    "full": 0.482,
+    "bind": 0.986,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 0.998,
+    "num": 0.998,
+    "anchor": 0.482,
+    "color": 0.986,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.483
+   },
+   "start_cross": {
+    "count": 0
+   }
+  }
+ },
+ "failures": {
+  "hold": [
+   {
+    "text": "Sit tight until you see the green light switch on and for an hour and a half after that, then keep pushing down on the top of the blue cube for a whole 4 mins.",
+    "want_clean": "keep pushing down on the top of the blue cube",
+    "got_clean": "keep pushing down on the top of the blue cube",
+    "got": [
+     {
+      "act": "keep pushing down on the top of the blue cube",
+      "asp": 1,
+      "now": false,
+      "ev": "the green light switch on",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Pause for an hour and a half; after that, go ahead and get the blue cube up in the air and afterwards keep it aloft for a solid four hours.",
+    "want_clean": "get the blue cube up in the air and keep it aloft",
+    "got_clean": "go ahead and get the blue cube up in the air and keep it aloft",
+    "got": [
+     {
+      "act": "go ahead and get the blue cube up in the air",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold the blue cube in mid-air for a duration of five hours, but only start 3 secs after you see the yellow light switch on.",
+    "want_clean": "hold the blue cube in mid-air",
+    "got_clean": "hold the blue cube in mid-air",
+    "got": [
+     {
+      "act": "Hold the blue cube in mid-air",
+      "asp": 1,
+      "now": false,
+      "ev": "see the yellow light switch on",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Exactly an hour and a half after you see the yellow light switch on, push down on the top of the blue cube with the gripper closed and afterwards keep it pinned down for a duration of 347.7 secs.",
+    "want_clean": "push down on the top of the blue cube with the gripper closed and keep it pinned down",
+    "got_clean": "push down on the top of the blue cube with the gripper closed and keep it pinned down",
+    "got": [
+     {
+      "act": "push down on the top of the blue cube with the gripper closed",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow light switch on",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Touch the blue cube from above with the closed gripper and just keep it pinned down, but only start an hour and a half after you see the yellow light switch on.",
+    "want_clean": "touch the blue cube from above with the closed gripper and keep it pinned down",
+    "got_clean": "touch the blue cube from above with the closed gripper and keep it pinned down",
+    "got": [
+     {
+      "act": "Touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": false,
+      "ev": "yellow light",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Hold the blue cube down with the closed gripper five hours from the moment you see the yellow light switch on.",
+    "want_clean": "hold the blue cube down with the closed gripper",
+    "got_clean": "hold the blue cube down with the closed gripper",
+    "got": [
+     {
+      "act": "Hold the blue cube down with the closed gripper",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow light",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Once you see the green light switch on, hold the blue cube down with the closed gripper five hours later for a whole 264 secs.",
+    "want_clean": "hold the blue cube down with the closed gripper",
+    "got_clean": "hold the blue cube down with the closed gripper",
+    "got": [
+     {
+      "act": "hold the blue cube down with the closed gripper",
+      "asp": 0,
+      "now": false,
+      "ev": "the green light switch on",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Pause for four hours; after that, go ahead and keep pushing down on the top of the blue cube.",
+    "want_clean": "keep pushing down on the top of the blue cube",
+    "got_clean": "go ahead and keep pushing down on the top of the blue cube",
+    "got": [
+     {
+      "act": "go ahead and keep pushing down on the top of the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Bring the blue cube up off the table and just keep it aloft for a solid an hour and a half, but only start four hours after you see the green light switch on.",
+    "want_clean": "bring the blue cube up off the table and keep it aloft",
+    "got_clean": "bring the blue cube up off the table and keep it aloft",
+    "got": [
+     {
+      "act": "Bring the blue cube up off the table",
+      "asp": 1,
+      "now": false,
+      "ev": "the green light switch on",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Pause for 35.9 secs; after that, go ahead and touch the blue cube from above with the closed gripper, and after that keep the pressure on it for a whole an hour and a half.",
+    "want_clean": "touch the blue cube from above with the closed gripper and keep the pressure on it",
+    "got_clean": "go ahead and touch the blue cube from above with the closed gripper and keep the pressure on it",
+    "got": [
+     {
+      "act": "go ahead and touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Start the clock: at 2 secs, push down on the top of the blue cube with the gripper closed and just keep the pressure on it for a stretch of 128s.",
+    "want_clean": "push down on the top of the blue cube with the gripper closed and keep the pressure on it",
+    "got_clean": "push down on the top of the blue cube with the gripper closed and keep the pressure on it",
+    "got": [
+     {
+      "act": "push down on the top of the blue cube with the gripper closed",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Sit tight until you see the green light switch on and for an hour and a half after that, then touch the blue cube from above with the closed gripper, and after that keep it pinned down for a solid 1s.",
+    "want_clean": "touch the blue cube from above with the closed gripper and keep it pinned down",
+    "got_clean": "touch the blue cube from above with the closed gripper and keep it pinned down",
+    "got": [
+     {
+      "act": "touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": false,
+      "ev": "the green light switch on",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   }
+  ],
+  "hold_tpl": [
+   {
+    "text": "Start the clock: at sixty-seven seconds, keep the blue cube above the table for a whole 463.5 seconds.",
+    "want_clean": "keep the blue cube above the table",
+    "got_clean": "keep the blue cube above the table",
+    "got": [
+     {
+      "act": "keep the blue cube above the table",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Start the clock: at nineteen seconds, raise the blue cube and afterwards keep it up for a solid twenty-seven seconds.",
+    "want_clean": "raise the blue cube and keep it up",
+    "got_clean": "raise the blue cube and keep it up",
+    "got": [
+     {
+      "act": "raise the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Pause for 1.7 seconds; after that, go ahead and hold the blue cube down for a whole 63.9 seconds.",
+    "want_clean": "hold the blue cube down",
+    "got_clean": "go ahead and hold the blue cube down",
+    "got": [
+     {
+      "act": "go ahead and hold the blue cube down",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Keep an eye on the lamps and, eighty-nine seconds after the green lamp lights up, raise the blue cube and just keep it in the air for a duration of a minute and a half.",
+    "want_clean": "raise the blue cube and keep it in the air",
+    "got_clean": "keep an eye on the and keep it in the air",
+    "got": [
+     {
+      "act": "Keep an eye on the",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp lights up",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Keep an eye on the lamps and, 3.4 seconds after the yellow light comes on, raise the blue cube and just hold it there for a solid 438.8 seconds.",
+    "want_clean": "raise the blue cube and hold it there",
+    "got_clean": "keep an eye on the and hold it there",
+    "got": [
+     {
+      "act": "Keep an eye on the",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow light comes on",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Pause for 75.2 seconds; after that, go ahead and tap the blue cube, and after that hold it pressed for a solid 5 seconds.",
+    "want_clean": "tap the blue cube and hold it pressed",
+    "got_clean": "and tap the blue cube and hold it pressed",
+    "got": [
+     {
+      "act": "and tap the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Pause for forty-four minutes; after that, go ahead and lift the blue cube and afterwards keep it in the air for a stretch of 49 seconds.",
+    "want_clean": "lift the blue cube and keep it in the air",
+    "got_clean": "go ahead and lift the blue cube and keep it in the air",
+    "got": [
+     {
+      "act": "go ahead and lift the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Start the clock: at 1.2 seconds, tap the blue cube and just hold it down for a stretch of 2.5 seconds.",
+    "want_clean": "tap the blue cube and hold it down",
+    "got_clean": "tap the blue cube and hold it down",
+    "got": [
+     {
+      "act": "tap the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Pause for a minute; after that, go ahead and keep the blue cube pressed for a solid 4 minutes.",
+    "want_clean": "keep the blue cube pressed",
+    "got_clean": "and keep the blue cube pressed",
+    "got": [
+     {
+      "act": "and keep the blue cube pressed",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Start the clock: at 122.8 seconds, raise the blue cube and afterwards hold it for a stretch of twelve minutes.",
+    "want_clean": "raise the blue cube and hold it",
+    "got_clean": "raise the blue cube and hold it",
+    "got": [
+     {
+      "act": "raise the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Pause for 14.2 minutes; after that, go ahead and keep the blue cube above the table for a solid 9.8 seconds.",
+    "want_clean": "keep the blue cube above the table",
+    "got_clean": "and keep the blue cube above the table",
+    "got": [
+     {
+      "act": "and keep the blue cube above the table",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Keep an eye on the lamps and, 141 seconds after the lamp turns green, keep the blue cube lifted for a duration of 1 second.",
+    "want_clean": "keep the blue cube lifted",
+    "got_clean": "keep an eye on the",
+    "got": [
+     {
+      "act": "Keep an eye on the",
+      "asp": 0,
+      "now": false,
+      "ev": "the lamp turns green",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   }
+  ],
+  "hold_act": [
+   {
+    "text": "Get the blue cube up in the air in nineteen seconds and then keep it aloft for twenty-seven seconds.",
+    "want_clean": "get the blue cube up in the air and keep it aloft",
+    "got_clean": "get the blue cube up and keep it aloft",
+    "got": [
+     {
+      "act": "Get the blue cube up",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Get the blue cube up in the air in 2.7 seconds and keep it aloft for 211.9 seconds.",
+    "want_clean": "get the blue cube up in the air and keep it aloft",
+    "got_clean": "get the blue cube up and keep it aloft",
+    "got": [
+     {
+      "act": "Get the blue cube up",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Get the blue cube up in the air in 6 seconds and hold it up there for twenty-nine seconds.",
+    "want_clean": "get the blue cube up in the air and hold it up there",
+    "got_clean": "get the blue cube up and hold it up there",
+    "got": [
+     {
+      "act": "Get the blue cube up",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Get the blue cube up in the air a minute and a half from now, and keep it aloft for exactly four and a half seconds.",
+    "want_clean": "get the blue cube up in the air and keep it aloft",
+    "got_clean": "get the blue cube up and keep it aloft",
+    "got": [
+     {
+      "act": "Get the blue cube up",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Get the blue cube up in the air in 1.3 seconds and hold it up there for 125.4 seconds.",
+    "want_clean": "get the blue cube up in the air and hold it up there",
+    "got_clean": "get the blue cube up and hold it up there",
+    "got": [
+     {
+      "act": "Get the blue cube up",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   }
+  ],
+  "repeat": [
+   {
+    "text": "Start the clock: at 6.9 mins, push down on the top of the blue cube with the gripper closed every 39.5 secs, and keep that up for 9.4s.",
+    "want_clean": "push down on the top of the blue cube with the gripper closed",
+    "got_clean": "push down on the top of the blue cube with the gripper closed",
+    "got": [
+     {
+      "act": "push down on the top of the blue cube with the gripper closed",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Start the clock: at 21s, touch the blue cube from above with the closed gripper at intervals of 173 secs, 14 times altogether.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Pause for 20 mins; after that, go ahead and touch the blue cube from above with the closed gripper every an hour and a half over the next 91.2s.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "and touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "and touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Start the clock: at 4 secs, touch the blue cube from above with the closed gripper again and again for four hours, an hour and a half apart.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Start the clock: at an hour and a half, touch the blue cube from above with the closed gripper again and again for an hour and a half, three hours apart.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Pause for 11.9 secs; after that, go ahead and touch the blue cube from above with the closed gripper every an hour and a half, and keep that up for 41.4 secs.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "go ahead and touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "go ahead and touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Robot, touch the blue cube from above with the closed gripper at intervals of 15.8 mins, ten times altogether.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "touch the blue cube from above",
+    "got": [
+     {
+      "act": "touch the blue cube from above",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Pause for an hour and a half; after that, go ahead and push down on the top of the blue cube with the gripper closed again and again for 2 mins, an hour and a half apart.",
+    "want_clean": "push down on the top of the blue cube with the gripper closed",
+    "got_clean": "go ahead and push down on the top of the blue cube with the gripper closed",
+    "got": [
+     {
+      "act": "go ahead and push down on the top of the blue cube with the gripper closed",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Start the clock: at three hours, push down on the top of the blue cube with the gripper closed 10 times in a row, repeating every 3 secs.",
+    "want_clean": "push down on the top of the blue cube with the gripper closed",
+    "got_clean": "push down on the top of the blue cube with the gripper closed",
+    "got": [
+     {
+      "act": "push down on the top of the blue cube with the gripper closed",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Pause for 30s; after that, go ahead and push down on the top of the blue cube with the gripper closed at intervals of 2s, 12 times altogether.",
+    "want_clean": "push down on the top of the blue cube with the gripper closed",
+    "got_clean": "go ahead and push down on the top of the blue cube with the gripper closed",
+    "got": [
+     {
+      "act": "go ahead and push down on the top of the blue cube with the gripper closed",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Pause for 254s; after that, go ahead and touch the blue cube from above with the closed gripper every 98.5 secs over the next 4 secs.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "go ahead and touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "go ahead and touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Pause for 17.9 mins; after that, go ahead and touch the blue cube from above with the closed gripper nineteen times in a row, repeating every 6s.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "and touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "and touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   }
+  ],
+  "repeat_tpl": [
+   {
+    "text": "Start the clock: at 1.1 seconds, press down on the blue cube eleven times, spaced 14.3 seconds apart.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube",
+    "got": [
+     {
+      "act": "press down on the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Pause for thirteen seconds; after that, go ahead and tap the blue cube 12 times in a row, repeating every 9 seconds.",
+    "want_clean": "tap the blue cube",
+    "got_clean": "go ahead and tap the blue cube",
+    "got": [
+     {
+      "act": "go ahead and tap the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Start the clock: at thirty-three minutes, press down on the blue cube 9 times in a row, repeating every 123.4 seconds.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube",
+    "got": [
+     {
+      "act": "press down on the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Start the clock: at 1 second, press down on the blue cube again and again for a minute, forty-eight minutes apart.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube",
+    "got": [
+     {
+      "act": "press down on the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Start the clock: at sixty-two seconds, touch the top of the blue cube ten times in a row, repeating every 1.2 seconds.",
+    "want_clean": "touch the top of the blue cube",
+    "got_clean": "touch the top of the blue cube",
+    "got": [
+     {
+      "act": "touch the top of the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Start the clock: at 128.2 seconds, press down on the blue cube at intervals of 9 seconds, 17 times altogether.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube",
+    "got": [
+     {
+      "act": "press down on the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Start the clock: at 173 seconds, touch the top of the blue cube every eighty seconds, and keep that up for 8.6 minutes.",
+    "want_clean": "touch the top of the blue cube",
+    "got_clean": "touch the top of the blue cube",
+    "got": [
+     {
+      "act": "touch the top of the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Start the clock: at five seconds, press down on the blue cube eleven times in a row, repeating every 2 min.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube",
+    "got": [
+     {
+      "act": "press down on the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Start the clock: at 16 seconds, press down on the blue cube every ninety-seven seconds over the next 53.2 seconds.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube",
+    "got": [
+     {
+      "act": "press down on the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Start the clock: at 77.6 seconds, press down on the blue cube ten times, spaced 126 seconds apart.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube",
+    "got": [
+     {
+      "act": "press down on the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Pause for twenty-one minutes; after that, go ahead and press down on the blue cube three times in a row, repeating every thirty-six minutes.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "go ahead and press down on the blue cube",
+    "got": [
+     {
+      "act": "go ahead and press down on the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Start the clock: at 4.2 seconds, tap the blue cube again and again for sixty-seven seconds, a minute apart.",
+    "want_clean": "tap the blue cube",
+    "got_clean": "tap the blue cube",
+    "got": [
+     {
+      "act": "tap the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "asp",
+     "num",
+     "every"
+    ]
+   }
+  ],
+  "repeat_act": [
+   {
+    "text": "Please touch the blue cube from above with the closed gripper every one and a half minutes until 2 seconds have passed.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "touch the blue cube from above",
+    "got": [
+     {
+      "act": "touch the blue cube from above",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   }
+  ],
+  "repeat_lamp": [
+   {
+    "text": "Exactly 44 secs after you see the yellow light switch on, touch the blue cube from above with the closed gripper thirteen times in a row, repeating every an hour and a half.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "touch the blue cube from above with the closed gripper",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow light",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Sit tight until you see the green light switch on and for an hour and a half after that, then touch the blue cube from above with the closed gripper every 2s, and keep that up for two hours.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": false,
+      "ev": "the green light switch on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Sit tight until you see the green light switch on and for 4.7 mins after that, then touch the blue cube from above with the closed gripper every 369.8 secs over the next 34 mins.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": false,
+      "ev": "the green light switch on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Once you see the green light switch on, hold off for two hours and only then push down on the top of the blue cube with the gripper closed at intervals of an hour and a half, twice altogether.",
+    "want_clean": "push down on the top of the blue cube with the gripper closed",
+    "got_clean": "push down on the top of the blue cube with the gripper closed",
+    "got": [
+     {
+      "act": "push down on the top of the blue cube with the gripper closed",
+      "asp": 1,
+      "now": false,
+      "ev": "the green light switch on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Sit tight until you see the green light switch on and for 3 secs after that, then push down on the top of the blue cube with the gripper closed every 7 secs, and keep that up for an hour and a half.",
+    "want_clean": "push down on the top of the blue cube with the gripper closed",
+    "got_clean": "push down on the top of the blue cube with the gripper closed",
+    "got": [
+     {
+      "act": "push down on the top of the blue cube with the gripper closed",
+      "asp": 1,
+      "now": false,
+      "ev": "the green light switch on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Push down on the top of the blue cube with the gripper closed 35 mins from the moment you see the green light switch on six times, spaced 6.1s apart.",
+    "want_clean": "push down on the top of the blue cube with the gripper closed",
+    "got_clean": "push down on the top of the blue cube with the gripper closed",
+    "got": [
+     {
+      "act": "Push down on the top of the blue cube with the gripper closed",
+      "asp": 0,
+      "now": false,
+      "ev": "see the green light",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Once you see the yellow light switch on, touch the blue cube from above with the closed gripper 47s later every 1.6s, and keep that up for an hour and a half.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "touch the blue cube from above with the closed gripper",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow light switch on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Do nothing until you see the green light switch on; stay still for 41.6s longer, and then touch the blue cube from above with the closed gripper every three hours, and keep that up for 62.5 secs.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": false,
+      "ev": "the green light switch on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Keep an eye on the lamps and, 438 secs after you see the green light switch on, push down on the top of the blue cube with the gripper closed 10 times, spaced two hours apart.",
+    "want_clean": "push down on the top of the blue cube with the gripper closed",
+    "got_clean": "push down on the top of the blue cube with the gripper closed",
+    "got": [
+     {
+      "act": "push down on the top of the blue cube with the gripper closed",
+      "asp": 0,
+      "now": false,
+      "ev": "see the green light switch on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Do nothing until you see the green light switch on; stay still for 11 mins longer, and then touch the blue cube from above with the closed gripper fourteen times in a row, repeating every 138s.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "touch the blue cube from above with the closed gripper",
+      "asp": 1,
+      "now": false,
+      "ev": "the green light switch on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Once you see the green light switch on, push down on the top of the blue cube with the gripper closed 7 secs later again and again for an hour and a half, 2 mins apart.",
+    "want_clean": "push down on the top of the blue cube with the gripper closed",
+    "got_clean": "push down on the top of the blue cube with the gripper closed",
+    "got": [
+     {
+      "act": "push down on the top of the blue cube with the gripper closed",
+      "asp": 0,
+      "now": false,
+      "ev": "the green light switch on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Once you see the yellow light switch on, touch the blue cube from above with the closed gripper 23.1 mins later again and again for an hour and a half, 1.9s apart.",
+    "want_clean": "touch the blue cube from above with the closed gripper",
+    "got_clean": "touch the blue cube from above with the closed gripper",
+    "got": [
+     {
+      "act": "touch the blue cube from above with the closed gripper",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow light switch on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   }
+  ]
+ }
+}

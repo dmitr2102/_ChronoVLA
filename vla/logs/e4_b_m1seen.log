@@ -1,0 +1,14 @@
+  готово 8/96, 66 с
+  готово 16/96, 93 с
+  готово 24/96, 131 с
+  готово 32/96, 163 с
+  готово 40/96, 205 с
+  готово 48/96, 236 с
+  готово 56/96, 272 с
+  готово 64/96, 301 с
+  готово 72/96, 340 с
+  готово 80/96, 383 с
+  готово 88/96, 431 с
+  готово 96/96, 456 с
+{"n": 96, "ok": 0.9895833333333334, "final_ok": 1.0, "false_start": 0.0, "post_move": 0.0, "infer": 72.83333333333333, "slept": 0.0, "intents": 96, "timed": 96, "int_in_015": 0.9895833333333334, "int_in_005": 0.9270833333333334, "int_done": 1.0, "int_false_start": 0.0, "med_abs": 0.05, "p90_abs": 0.05, "by_intent": {"place_ACC_timed": {"n": 50, "ok": 0.98, "done": 1.0, "false_start": 0.0}, "place_BEG_timed": {"n": 46, "ok": 1.0, "done": 1.0, "false_start": 0.0}}, "by_type": {"single": {"n": 96, "ok": 0.9895833333333334}}, "parse_ok": 1.0, "ok_given_parse": 0.9895833333333334, "events": 70, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/tl3_b/step_012500.pt", "suite": "m1seen", "sleep": 0, "replan": 10, "variant": "tl3p", "mode": "self", "fix_pose": 2, "planner": "plan3_d0,plan3_d1,plan3_d2", "seconds": 459}
+записано results/tl3_b_step_012500__m1seen__awake_self.json

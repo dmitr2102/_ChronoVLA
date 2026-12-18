@@ -1,0 +1,702 @@
+{
+ "name": "plan3_cens",
+ "split": "test2",
+ "n": 1000,
+ "train_args": {
+  "cmd": "test",
+  "name": "plan3_cens",
+  "steps": 4000,
+  "batch": 64,
+  "lr": 0.0005,
+  "n": 1000,
+  "qmode": "wide",
+  "seed": 0,
+  "split": "test2",
+  "tag": "plan3_cens",
+  "refmix": 0.0,
+  "aug": 0.0,
+  "robot_acts": 0,
+  "compose": 0.0,
+  "aug3": 0
+ },
+ "metrics": {
+  "seen": {
+   "all": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.903
+   },
+   "single": {
+    "count": 384,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "double": {
+    "count": 515,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.8117
+   },
+   "untimed": {
+    "count": 101,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 73,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "tpl": {
+   "all": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.825
+   },
+   "single": {
+    "count": 404,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "double": {
+    "count": 493,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.645
+   },
+   "untimed": {
+    "count": 103,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 118,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "act": {
+   "all": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.9
+   },
+   "single": {
+    "count": 402,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "double": {
+    "count": 488,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.7951
+   },
+   "untimed": {
+    "count": 110,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 81,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "evt": {
+   "all": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.833
+   },
+   "single": {
+    "count": 355,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "double": {
+    "count": 645,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.7411
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 117,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "fmt": {
+   "all": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.892
+   },
+   "single": {
+    "count": 442,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "double": {
+    "count": 558,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.8065
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 77,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "all": {
+   "all": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.853
+   },
+   "single": {
+    "count": 419,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "double": {
+    "count": 477,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.6918
+   },
+   "untimed": {
+    "count": 104,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 92,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "lift": {
+   "all": {
+    "count": 1000,
+    "full": 0.998,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.998,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.998,
+    "order": 1.0
+   },
+   "single": {
+    "count": 1000,
+    "full": 0.998,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.998,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.998,
+    "order": 1.0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  }
+ },
+ "failures": {
+  "seen": [],
+  "tpl": [],
+  "act": [],
+  "evt": [],
+  "fmt": [],
+  "all": [],
+  "lift": [
+   {
+    "text": "Lift the blue cube a minute and a half after the green lamp lights up.",
+    "want_clean": "lift the blue cube",
+    "got_clean": "lift the blue cube a",
+    "got": [
+     {
+      "act": "Lift the blue cube a",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp lights up",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Lift the blue cube a minute and a half after the lamp turns green.",
+    "want_clean": "lift the blue cube",
+    "got_clean": "lift the blue cube a",
+    "got": [
+     {
+      "act": "Lift the blue cube a",
+      "asp": 0,
+      "now": false,
+      "ev": "the lamp turns green",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   }
+  ]
+ }
+}

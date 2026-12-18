@@ -1,0 +1,23 @@
+  готово 8/96, 42 с
+  готово 16/96, 63 с
+  готово 24/96, 85 с
+  готово 32/96, 104 с
+  готово 40/96, 122 с
+  готово 48/96, 149 с
+  готово 56/96, 166 с
+  готово 64/96, 189 с
+  готово 72/96, 208 с
+  готово 80/96, 229 с
+  готово 88/96, 247 с
+Traceback (most recent call last):
+  File "/home/dmitr2102/_ChronoVLA/vla/eval3.py", line 566, in <module>
+    main()
+  File "/home/dmitr2102/_ChronoVLA/vla/eval3.py", line 426, in main
+    set_timeline(policy, [e.k for e in need], tls, sat, dev)
+  File "/home/dmitr2102/_ChronoVLA/vla/model.py", line 218, in set_timeline
+    feats, cont, mask = tl2_features(k0, recs, sat, m.content.in_features, m.types, m.n_asp)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/_ChronoVLA/vla/model.py", line 162, in tl2_features
+    feats[b, j, :, types.index(r["type"])] = 1.0
+                   ^^^^^^^^^^^^^^^^^^^^^^
+ValueError: tuple.index(x): x not in tuple

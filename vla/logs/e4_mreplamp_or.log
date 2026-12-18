@@ -1,0 +1,14 @@
+  готово 8/96, 51 с
+  готово 16/96, 82 с
+  готово 24/96, 104 с
+  готово 32/96, 127 с
+  готово 40/96, 158 с
+  готово 48/96, 180 с
+  готово 56/96, 210 с
+  готово 64/96, 234 с
+  готово 72/96, 257 с
+  готово 80/96, 285 с
+  готово 88/96, 310 с
+  готово 96/96, 331 с
+{"n": 96, "ok": 0.9895833333333334, "final_ok": 1.0, "false_start": 0.0, "post_move": 0.0, "infer": 80.89583333333333, "slept": 0.0, "intents": 330, "timed": 330, "int_in_015": 0.996969696969697, "int_in_005": 0.9818181818181818, "int_done": 0.996969696969697, "int_false_start": 0.0, "med_abs": 0.0, "p90_abs": 0.05, "by_intent": {"tap_ACC_timed": {"n": 51, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_BEG_timed": {"n": 45, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_chain_timed": {"n": 234, "ok": 0.9957264957264957, "done": 0.9957264957264957, "false_start": 0.0}}, "by_type": {"repeat": {"n": 96, "ok": 0.9895833333333334}}, "count_ok": 0.9895833333333334, "ckpt": "runs/tl3_a/step_012500.pt", "suite": "mreplamp", "sleep": 0, "replan": 10, "variant": "tl3", "mode": "oracle", "fix_pose": 2, "planner": null, "seconds": 335}
+записано results/tl3_a_step_012500__mreplamp__awake_oracle.json

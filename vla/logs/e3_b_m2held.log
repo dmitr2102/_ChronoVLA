@@ -1,0 +1,14 @@
+  готово 8/96, 53 с
+  готово 16/96, 113 с
+  готово 24/96, 168 с
+  готово 32/96, 210 с
+  готово 40/96, 260 с
+  готово 48/96, 316 с
+  готово 56/96, 363 с
+  готово 64/96, 429 с
+  готово 72/96, 475 с
+  готово 80/96, 525 с
+  готово 88/96, 577 с
+  готово 96/96, 613 с
+{"n": 96, "ok": 1.0, "final_ok": 1.0, "false_start": 0.0, "post_move": 0.0, "infer": 101.63541666666667, "slept": 0.0, "intents": 192, "timed": 192, "int_in_015": 1.0, "int_done": 1.0, "int_false_start": 0.0, "med_abs": 0.0, "p90_abs": 0.05, "by_intent": {"pick_ACC_timed": {"n": 22, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "pick_BEG_timed": {"n": 2, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "place_ACC_timed": {"n": 82, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "place_BEG_timed": {"n": 14, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_ACC_timed": {"n": 61, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_BEG_timed": {"n": 11, "ok": 1.0, "done": 1.0, "false_start": 0.0}}, "by_type": {"double": {"n": 96, "ok": 1.0}}, "parse_ok": 1.0, "ok_given_parse": 1.0, "events": 156, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/tl2_b/step_010000.pt", "suite": "m2held", "sleep": 0, "replan": 10, "variant": "tl2", "mode": "self", "fix_pose": 2, "acc_lead": null, "seconds": 617}
+записано results/tl2_b_step_010000__m2held__awake_self.json

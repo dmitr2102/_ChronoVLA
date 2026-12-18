@@ -10,6 +10,11 @@
           схват, своё касание); у намерения есть вид (выполнить к моменту / начать в момент) и содержание —
           состояния языковой части для куска фразы с действием, закодированного отдельно. Каждое действие чанка
           читает список вниманием по записям (класс TL2In). Текст на входе — очищенная команда без слов о времени;
+  tl3   — этап 2, шаг 2а: как tl2, но типов записей шесть (добавлено своё событие «куб поднят») и видов намерения
+          три (добавлен «закончить к моменту» — конец удержания);
+  tl3p  — как tl3, плюс четвёртый вид записи-намерения «держать» (PEND): у действия есть удержание, а конец ещё
+          не назначен. Запись стоит на линии времени вместе с намерением начала, момента у неё нет; когда случилось
+          своё событие, её сменяет запись «закончить к моменту» (у удержания без срока она остаётся);
   plan  — как ours, но намерение строит сама модель: планировщик намерений (головы-указатели поверх
           замороженных состояний языковой части SmolVLA) выбирает якорь («сейчас» или событие,
           названное в инструкции) и число из инструкции; момент считает код. Событие на линию
@@ -39,7 +44,7 @@ TL_DIM = K_REC * (1 + PHI_DIM)
 # Внешний таймер срабатывает за столько шагов до цели. 9 — длина опускания в основной задаче;
 # для задачи с переменной высотой задаётся переменной окружения (лучшее фиксированное значение — 15).
 EXT_LEAD = int(os.environ.get("CHRONO_EXT_LEAD", 9))
-VARIANTS = ("none", "ours", "chunk", "raw", "ext", "plan", "role", "tl2")
+VARIANTS = ("none", "ours", "chunk", "raw", "ext", "plan", "role", "tl2", "tl3", "tl3p")
 S_NUM = 2                   # сколько чисел из инструкции может рассматривать указатель числа
 # Роль намерения (вариант role; как START/HIT в prototype/tl.py): что должно произойти в момент t*.
 ROLES = ("place", "pick", "start")   # куб лежит на диске | куб схвачен | робот трогается
@@ -126,30 +131,40 @@ R_MAX = 8
 REC_TYPES = ("event", "intent", "command", "grasp", "touch")
 N_TYPE = len(REC_TYPES)
 REC_DIM = N_TYPE + 2 + PHI_DIM          # тип записи, вид намерения (ACC, BEG), φ(Δt)
-_REC_PRIO = dict(intent=0, grasp=1, touch=1, event=2, command=3)
+_REC_PRIO = dict(intent=0, grasp=1, touch=1, lifted=1, event=2, command=3)
+# вариант tl3 (этап 2): ещё один тип записи и третий вид намерения (END — «закончить к моменту»)
+REC_TYPES3 = REC_TYPES + ("lifted",)
+N_ASP3 = 3
+REC_DIM3 = len(REC_TYPES3) + N_ASP3 + PHI_DIM
+# вариант tl3p: четвёртый вид записи-намерения — «держать»: у действия есть удержание, а конец ещё не назначен
+# (до своего события либо удержание без срока). Момента у такой записи нет (t=None): признаки времени нулевые.
+N_ASP3P, PEND = 4, 3
 
 
-def tl2_features(k0, recs, sat, din_c=960):
+def tl2_features(k0, recs, sat, din_c=960, types=REC_TYPES, n_asp=2):
     """Признаки линии времени для чанков, начатых на шагах k0 (B,).
     recs — на каждый пример список записей dict(type, t — шаг, asp — вид (для намерения), c — содержание (din_c,)).
     Записей больше R_MAX — остаются намерения, затем свои схват и касание, события, команды (поздние раньше).
+    types, n_asp — набор типов записей и число видов намерения (вариант tl3 — REC_TYPES3 и 3).
     -> признаки (B, R_MAX, H, REC_DIM), содержание (B, R_MAX, din_c), есть ли запись (B, R_MAX)."""
     B = len(k0)
-    feats = np.zeros((B, R_MAX, H, REC_DIM), dtype=np.float32)
+    n_type = len(types)
+    feats = np.zeros((B, R_MAX, H, n_type + n_asp + PHI_DIM), dtype=np.float32)
     cont = np.zeros((B, R_MAX, din_c), dtype=np.float32)
     mask = np.zeros((B, R_MAX), dtype=bool)
     i = np.arange(H, dtype=np.float64)
     for b, rs in enumerate(recs):
         if len(rs) > R_MAX:
-            rs = sorted(rs, key=lambda r: (_REC_PRIO[r["type"]], -r["t"]))[:R_MAX]
+            rs = sorted(rs, key=lambda r: (_REC_PRIO[r["type"]], -(r["t"] if r["t"] is not None else 10**9)))[:R_MAX]
         t = (float(k0[b]) + i) * DT
         for j, r in enumerate(rs):
             mask[b, j] = True
-            feats[b, j, :, REC_TYPES.index(r["type"])] = 1.0
+            feats[b, j, :, types.index(r["type"])] = 1.0
             if r["type"] == "intent":
-                feats[b, j, :, N_TYPE + int(r["asp"])] = 1.0
+                feats[b, j, :, n_type + int(r["asp"])] = 1.0
                 cont[b, j] = r["c"]
-            feats[b, j, :, N_TYPE + 2:] = phi(r["t"] * DT - t, sat)
+            if r["t"] is not None:
+                feats[b, j, :, n_type + n_asp:] = phi(r["t"] * DT - t, sat)
     return feats, cont, mask
 
 
@@ -158,10 +173,11 @@ class TL2In(nn.Module):
     Запись -> вектор (тип, вид, φ(Δt) до этого действия, содержание); слой внимания между записями; чтение
     вниманием, запрос — вложение действия. В начале обучения добавка равна нулю."""
 
-    def __init__(self, lin, hidden, din_c=960, d=256, heads=4):
+    def __init__(self, lin, hidden, din_c=960, d=256, heads=4, types=REC_TYPES, n_asp=2):
         super().__init__()
         self.lin = lin
-        self.key = nn.Sequential(nn.Linear(REC_DIM, d), nn.SiLU(), nn.Linear(d, d))
+        self.types, self.n_asp = tuple(types), n_asp
+        self.key = nn.Sequential(nn.Linear(len(types) + n_asp + PHI_DIM, d), nn.SiLU(), nn.Linear(d, d))
         self.cnorm = nn.LayerNorm(din_c)
         self.content = nn.Linear(din_c, d)
         self.null = nn.Parameter(torch.randn(1, 1, d) * 0.02)       # «записи нет»: на неё можно смотреть всегда
@@ -199,7 +215,7 @@ class TL2In(nn.Module):
 def set_timeline(policy, k0, recs, sat, device):
     """Вариант tl2: выставить линию времени для следующего вызова генератора действий."""
     m = policy.model.action_in_proj
-    feats, cont, mask = tl2_features(k0, recs, sat, m.content.in_features)
+    feats, cont, mask = tl2_features(k0, recs, sat, m.content.in_features, m.types, m.n_asp)
     m.rec = (torch.as_tensor(feats, device=device), torch.as_tensor(cont, device=device), torch.as_tensor(mask, device=device))
 
 
@@ -380,10 +396,11 @@ def build_policy(variant, device="cuda"):
         m = policy.model
         m.action_in_proj = TLIn(m.action_in_proj, m.vlm_with_expert.expert_hidden_size,
                                 TL_DIM + (N_ROLE if variant == "role" else 0))
-    if variant == "tl2":
+    if variant in ("tl2", "tl3", "tl3p"):
         m = policy.model
+        kw = dict(types=REC_TYPES3, n_asp=N_ASP3P if variant == "tl3p" else N_ASP3) if variant != "tl2" else {}
         m.action_in_proj = TL2In(m.action_in_proj, m.vlm_with_expert.expert_hidden_size,
-                                 din_c=m.vlm_with_expert.config.text_config.hidden_size)
+                                 din_c=m.vlm_with_expert.config.text_config.hidden_size, **kw)
     if variant in PLAN_VARIANTS:
         policy.planner = Planner(din=policy.model.vlm_with_expert.config.text_config.hidden_size,
                                  n_role=N_ROLE if variant == "role" else 0)

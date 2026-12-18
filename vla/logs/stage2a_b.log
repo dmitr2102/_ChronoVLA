@@ -1,0 +1,30 @@
+15:30 обучение tl3_b: exit=0
+15:30 готов runs/tl3_b/step_012500.pt
+15:34 b_mholdt5: записано results/tl3_b_step_012500__mholdt5__awake_self.json
+15:40 b_mholdh5: записано results/tl3_b_step_012500__mholdh5__awake_self.json
+15:45 b_mhold: записано results/tl3_b_step_012500__mhold__awake_self.json
+15:51 b_mholdh: записано results/tl3_b_step_012500__mholdh__awake_self.json
+15:55 b_mholdt5_or: записано results/tl3_b_step_012500__mholdt5__awake_oracle.json
+15:59 b_mholdh5_or: записано results/tl3_b_step_012500__mholdh5__awake_oracle.json
+16:04 b_mrept5: записано results/tl3_b_step_012500__mrept5__awake_self.json
+16:08 b_mreph5: записано results/tl3_b_step_012500__mreph5__awake_self.json
+16:13 b_m3seen: записано results/tl3_b_step_012500__m3seen__awake_self.json
+16:17 b_mlift: записано results/tl3_b_step_012500__mlift__awake_self.json
+16:25 b_m1seen: записано results/tl3_b_step_012500__m1seen__awake_self.json
+16:36 b_m2held: записано results/tl3_b_step_012500__m2held__awake_self.json
+16:46 b_mc2held: записано results/tl3_b_step_012500__mc2held__awake_self.json
+16:55 b_mreplamp: записано results/tl3_b_step_012500__mreplamp__awake_self.json
+17:00 b_mhold_shp: записано results/tl3_b_step_012500__mhold__awake_self_shift1p2.json
+17:04 b_mhold_shm: записано results/tl3_b_step_012500__mhold__awake_self_shift1m1.json
+17:09 b_mhold_er: записано results/tl3_b_step_012500__mhold__awake_self_erase1.json
+17:13 b_mholdt5_sl: записано results/tl3_b_step_012500__mholdt5__sleep_self.json
+17:16 b_mholdw5: записано results/tl3_b_step_012500__mholdw5__sleep_self.json
+17:18 b_mrepw5: записано results/tl3_b_step_012500__mrepw5__sleep_self.json
+17:18 проверки tl3_b: готово
+17:48 обучение none_b: exit=0
+17:48 готов runs/none_b/step_012500.pt
+17:50 none_mholdt5: записано results/none_b_step_012500__mholdt5__awake.json
+17:53 none_mrept5: записано results/none_b_step_012500__mrept5__awake.json
+17:55 none_m3seen: записано results/none_b_step_012500__m3seen__awake.json
+17:57 none_mlift: записано results/none_b_step_012500__mlift__awake.json
+17:57 stage2a_b: готово

@@ -1,0 +1,5 @@
+  готово 8/24, 70 с
+  готово 16/24, 130 с
+  готово 24/24, 201 с
+{"n": 24, "ok": 1.0, "final_ok": 1.0, "false_start": 0.0, "post_move": 0.0, "infer": 24.541666666666668, "slept": 12336.125, "intents": 48, "timed": 24, "int_in_015": 1.0, "int_in_005": 0.5, "int_done": 1.0, "int_false_start": 0.0, "med_abs": 0.07500000000000001, "p90_abs": 0.15000000000000002, "by_intent": {"lift_BEG_untimed": {"n": 12, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "lift_END_timed": {"n": 12, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_BEG_untimed": {"n": 12, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_END_timed": {"n": 12, "ok": 1.0, "done": 1.0, "false_start": 0.0}}, "by_type": {"hold": {"n": 24, "ok": 1.0}}, "parse_ok": 0.75, "ok_given_parse": 1.0, "events_missed": 0, "ckpt": "runs/tl3_a/step_012500.pt", "suite": "mholdw5", "sleep": 1, "replan": 10, "variant": "tl3", "mode": "self", "fix_pose": 2, "planner": "plan3_c0,plan3_c1,plan3_c2", "seconds": 204}
+записано results/tl3_a_step_012500__mholdw5__sleep_self.json

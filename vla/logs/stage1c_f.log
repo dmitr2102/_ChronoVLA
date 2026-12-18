@@ -1,0 +1,9 @@
+05:27 готов runs/tl2_b/step_010000.pt
+05:27 обучение tl2_b закончилось, начинаю tlora_h
+07:07 готов runs/tlora_h/step_010000.pt
+07:10 tlorah_m1tap: записано results/tlora_h_step_010000__m1tap__awake_self.json
+07:12 tlorah_mlift: записано results/tlora_h_step_010000__mlift__awake_self.json
+07:14 tlorah_m1pick: записано results/tlora_h_step_010000__m1pick__awake_self.json
+07:19 tlorah_m1seen: записано results/tlora_h_step_010000__m1seen__awake_self.json
+07:20 tlorah_muntimed: записано results/tlora_h_step_010000__muntimed__awake_self.json
+07:20 stage1c_f: готово

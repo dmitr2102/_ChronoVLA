@@ -1,0 +1,8 @@
+  готово 8/48, 61 с
+  готово 16/48, 94 с
+  готово 24/48, 130 с
+  готово 32/48, 165 с
+  готово 40/48, 201 с
+  готово 48/48, 232 с
+{"n": 48, "ok": 0.375, "final_ok": 1.0, "false_start": 0.041666666666666664, "post_move": 0.0, "infer": 78.25, "slept": 0.0, "intents": 48, "timed": 48, "int_in_015": 0.375, "int_done": 0.7083333333333334, "int_false_start": 0.041666666666666664, "med_abs": 0.15000000000000002, "p90_abs": 0.535, "by_intent": {"lift_ACC_timed": {"n": 28, "ok": 0.0, "done": 0.5357142857142857, "false_start": 0.07142857142857142}, "lift_BEG_timed": {"n": 20, "ok": 0.9, "done": 0.95, "false_start": 0.0}}, "by_type": {"single": {"n": 48, "ok": 0.375}}, "parse_ok": 1.0, "ok_given_parse": 0.375, "events": 32, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/tl2_b/step_010000.pt", "suite": "mlift", "sleep": 0, "replan": 10, "variant": "tl2", "mode": "self", "fix_pose": 2, "acc_lead": null, "seconds": 235}
+записано results/tl2_b_step_010000__mlift__awake_self.json

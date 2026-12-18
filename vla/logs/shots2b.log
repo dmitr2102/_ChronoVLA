@@ -1,0 +1,3 @@
+tl3_b_hold_press_unseen: шаги [2, 21, 31, 51, 77, 91, 260]; команда: Could you maintain pressure on the top of the blue cube for a total of 2.5 seconds?
+   события: {'grasp': None, 'touch': 21, 'lift': None, 'place': None, 'release': 27, 'lower': None, 'touch1': 21, 'touch2': 75} | при повторе те же 
+16:08 снимки готовы

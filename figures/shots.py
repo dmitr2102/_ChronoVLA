@@ -8,6 +8,8 @@
 Шаги задаются выражениями через запятую: cmd — приход первой команды, lg и ly — загорание зелёной и жёлтой ламп,
 s0, t0, s1, t1 — начало подготовки и момент первого и второго намерения, grasp, touch, lift, place — шаги событий
 (схват закрылся на кубе, касание, куб поднят, куб на диске), end — конец эпизода. Пример: "t0-60,t0-12,t0,t0+30".
+Этап 2 (удержание и повтор): release — конец первого касания, lower — куб опустился ниже +5 см, touch1, touch2, … —
+шаги касаний по порядку (touch1 совпадает с touch).
 
 Снимки кладутся в figures/shots/<имя>/: side_<шаг>.jpg — вид со стороны (512×512), base_<шаг>.png и
 hand_<шаг>.png — то, что видит модель (камера над столом и камера на руке, 128×128), meta.json — команда,
@@ -44,7 +46,11 @@ def steps_of(at, names, T):
 
 
 def events(res):
-    return dict(grasp=res["grasped_at"], touch=res["touched_at"], lift=res["lifted_at"], place=res["placed_at"])
+    ev = dict(grasp=res["grasped_at"], touch=res["touched_at"], lift=res["lifted_at"], place=res["placed_at"])
+    if "touches" in res:                    # этап 2: все касания, конец первого касания, куб опущен
+        ev.update(release=(res["releases"] or [None])[0], lower=res["lowered_at"])
+        ev.update({f"touch{i + 1}": k for i, k in enumerate(res["touches"])})
+    return ev
 
 
 def main():

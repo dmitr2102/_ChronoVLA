@@ -1,0 +1,51 @@
+  готово 8/96, 34 с
+  готово 16/96, 50 с
+  готово 24/96, 63 с
+  готово 32/96, 75 с
+  готово 40/96, 89 с
+  готово 48/96, 110 с
+Traceback (most recent call last):
+  File "/home/dmitr2102/_ChronoVLA/vla/eval3.py", line 558, in <module>
+    main()
+  File "/home/dmitr2102/_ChronoVLA/vla/eval3.py", line 405, in main
+    deliver(e)
+  File "/home/dmitr2102/_ChronoVLA/vla/eval3.py", line 360, in deliver
+    p["qv"] = watcher.query(*ph.batch([key], dev)).float()
+                             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/_ChronoVLA/vla/model.py", line 246, in batch
+    items = [self.seq(t, device) for t in texts]
+             ^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/_ChronoVLA/vla/model.py", line 237, in seq
+    self.cache[text] = self.lm(input_ids=ids).last_hidden_state[0].to(torch.bfloat16)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py", line 370, in forward
+    inputs_embeds: torch.Tensor = self.embed_tokens(input_ids)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/torch/nn/modules/sparse.py", line 189, in forward
+    return F.embedding(
+           ^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/torch/nn/functional.py", line 2567, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Expected tensor for argument #1 'indices' to have one of the following scalar types: Long, Int; but got torch.cuda.FloatTensor instead (while checking arguments for embedding)

@@ -1,0 +1,8 @@
+  готово 8/48, 34 с
+  готово 16/48, 52 с
+  готово 24/48, 70 с
+  готово 32/48, 89 с
+  готово 40/48, 106 с
+  готово 48/48, 126 с
+{"n": 48, "ok": 0.125, "final_ok": 1.0, "false_start": 0.6666666666666666, "post_move": 0.0, "infer": 66.29166666666667, "slept": 0.0, "intents": 48, "timed": 48, "int_in_015": 0.125, "int_done": 0.6041666666666666, "int_false_start": 0.6666666666666666, "med_abs": 4.6000000000000005, "p90_abs": 20.819999999999997, "by_intent": {"tap_ACC_timed": {"n": 23, "ok": 0.17391304347826086, "done": 0.30434782608695654, "false_start": 0.782608695652174}, "tap_BEG_timed": {"n": 25, "ok": 0.08, "done": 0.88, "false_start": 0.56}}, "by_type": {"single": {"n": 48, "ok": 0.125}}, "parse_ok": 1.0, "ok_given_parse": 0.125, "events": 35, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/tlora_h/step_010000.pt", "suite": "m1tap", "sleep": 0, "replan": 10, "variant": "tl2", "mode": "self", "fix_pose": 2, "acc_lead": null, "seconds": 129}
+записано results/tlora_h_step_010000__m1tap__awake_self.json

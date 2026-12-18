@@ -1,0 +1,5 @@
+13:00 обучение tl3_a закончилось
+13:02 mholdt5: RuntimeError: Expected tensor for argument #1 'indices' to have one of the following scala
+13:04 mrept5: RuntimeError: Expected tensor for argument #1 'indices' to have one of the following scala
+13:06 mholdh5: RuntimeError: Expected tensor for argument #1 'indices' to have one of the following scala
+13:08 mreph5: RuntimeError: Expected tensor for argument #1 'indices' to have one of the following scala

@@ -1,0 +1,14 @@
+  готово 8/96, 34 с
+  готово 16/96, 50 с
+  готово 24/96, 72 с
+  готово 32/96, 84 с
+  готово 40/96, 105 с
+  готово 48/96, 126 с
+  готово 56/96, 144 с
+  готово 64/96, 170 с
+  готово 72/96, 184 с
+  готово 80/96, 207 с
+  готово 88/96, 223 с
+  готово 96/96, 242 с
+{"n": 96, "ok": 0.7604166666666666, "final_ok": 1.0, "false_start": 0.0, "post_move": 0.0, "infer": 57.677083333333336, "slept": 0.0, "intents": 328, "timed": 270, "int_in_015": 0.774074074074074, "int_in_005": 0.6, "int_done": 0.8323170731707317, "int_false_start": 0.0, "med_abs": 0.05, "p90_abs": 0.1, "by_intent": {"tap_ACC_timed": {"n": 22, "ok": 0.5, "done": 0.5, "false_start": 0.0}, "tap_BEG_timed": {"n": 16, "ok": 0.9375, "done": 0.9375, "false_start": 0.0}, "tap_BEG_untimed": {"n": 58, "ok": 0.9482758620689655, "done": 0.9482758620689655, "false_start": 0.0}, "tap_chain_timed": {"n": 232, "ok": 0.7887931034482759, "done": 0.8275862068965517, "false_start": 0.0}}, "by_type": {"repeat": {"n": 96, "ok": 0.7604166666666666}}, "count_ok": 0.84375, "ckpt": "runs/tl3_a/step_012500.pt", "suite": "mreph5", "sleep": 0, "replan": 10, "variant": "tl3", "mode": "oracle", "fix_pose": 2, "planner": null, "seconds": 246}
+записано results/tl3_a_step_012500__mreph5__awake_oracle.json

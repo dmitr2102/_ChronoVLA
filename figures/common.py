@@ -29,9 +29,14 @@ INK, INK2, GRID, AXIS, SURFACE = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#f
 BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN, VIOLET, RED = (
     "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647")
 BLUE_LIGHT = "#84b9f3"          # вторая ступень того же тона: более строгий допуск той же величины
+AQUA_LIGHT = "#7fdcc8"          # вторая ступень тона надстройки с адаптерами: её второй запуск
 GRAY = "#9a9a9a"                # контроли и нижние границы
 # цвет закреплён за моделью
-COLORS = dict(tl2_a=BLUE, time_a=ORANGE, tlora_a=AQUA, time_h=VIOLET, skill_a=GRAY, none_a=GRAY)
+# второй запуск той же модели (tl2_b) — вторая ступень её тона
+COLORS = dict(tl2_a=BLUE, tl2_b=BLUE_LIGHT, time_a=ORANGE, tlora_a=AQUA, tlora_b=AQUA_LIGHT, time_h=VIOLET, tlora_h=MAGENTA, skill_a=GRAY,
+              none_a=GRAY,
+              # этап 2: tl3_a — запись «закончить» после своего события; tl3_b — запись «держать» с самого начала
+              tl3_a=BLUE, tl3_b=GREEN, none_b=GRAY)
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 9, "text.color": INK, "axes.labelcolor": INK2,

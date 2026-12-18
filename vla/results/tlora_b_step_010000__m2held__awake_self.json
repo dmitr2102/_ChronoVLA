@@ -1,0 +1,6287 @@
+{
+ "summary": {
+  "n": 96,
+  "ok": 0.9270833333333334,
+  "final_ok": 0.96875,
+  "false_start": 0.010416666666666666,
+  "post_move": 0.010416666666666666,
+  "infer": 101.63541666666667,
+  "slept": 0.0,
+  "intents": 192,
+  "timed": 192,
+  "int_in_015": 0.9583333333333334,
+  "int_done": 0.984375,
+  "int_false_start": 0.005208333333333333,
+  "med_abs": 0.05,
+  "p90_abs": 0.05,
+  "by_intent": {
+   "pick_ACC_timed": {
+    "n": 22,
+    "ok": 0.9545454545454546,
+    "done": 1.0,
+    "false_start": 0.0
+   },
+   "pick_BEG_timed": {
+    "n": 2,
+    "ok": 1.0,
+    "done": 1.0,
+    "false_start": 0.0
+   },
+   "place_ACC_timed": {
+    "n": 82,
+    "ok": 0.975609756097561,
+    "done": 1.0,
+    "false_start": 0.012195121951219513
+   },
+   "place_BEG_timed": {
+    "n": 14,
+    "ok": 0.7857142857142857,
+    "done": 0.7857142857142857,
+    "false_start": 0.0
+   },
+   "tap_ACC_timed": {
+    "n": 61,
+    "ok": 0.9836065573770492,
+    "done": 1.0,
+    "false_start": 0.0
+   },
+   "tap_BEG_timed": {
+    "n": 11,
+    "ok": 0.9090909090909091,
+    "done": 1.0,
+    "false_start": 0.0
+   }
+  },
+  "by_type": {
+   "double": {
+    "n": 96,
+    "ok": 0.9270833333333334
+   }
+  },
+  "parse_ok": 1.0,
+  "ok_given_parse": 0.9270833333333334,
+  "events": 156,
+  "event_exact": 1.0,
+  "event_within1": 1.0,
+  "events_missed": 0,
+  "ckpt": "runs/tlora_b/step_010000.pt",
+  "suite": "m2held",
+  "sleep": 0,
+  "replan": 10,
+  "variant": "tl2",
+  "mode": "self",
+  "fix_pose": 2,
+  "acc_lead": null,
+  "seconds": 372
+ },
+ "episodes": [
+  {
+   "suite": "m2held",
+   "index": 5,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 363,
+     "s": 303,
+     "moment": 363,
+     "done": 363,
+     "err": 0.0,
+     "pre_disp": 0.0013253280194476247,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 532,
+     "s": 432,
+     "moment": 532,
+     "done": 532,
+     "err": 0.0,
+     "pre_disp": 4.235653250361793e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 531,
+   "false_start": false,
+   "placed_at": 532,
+   "grasped_at": 363,
+   "touched_at": null,
+   "lifted_at": 438,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.30904465913772583,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 740,
+   "n_infer": 74,
+   "slept": 0,
+   "instruction": "Snatch the blue cube and relocate it to the red disc: the first one 11.7 seconds after the yellow lamp lights up and the second one 24.1 seconds after the green lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "snatch the blue cube and relocate it to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 6,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 315,
+     "s": 255,
+     "moment": 314,
+     "done": 314,
+     "err": -0.05,
+     "pre_disp": 0.0008983886800706387,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 535,
+     "s": 435,
+     "moment": 534,
+     "done": 534,
+     "err": -0.05,
+     "pre_disp": 1.1515667210915126e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    314
+   ],
+   "releases": [
+    322
+   ],
+   "lowered_at": 534,
+   "false_start": false,
+   "placed_at": 534,
+   "grasped_at": 451,
+   "touched_at": 314,
+   "lifted_at": 460,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.31997543573379517,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 740,
+   "n_infer": 74,
+   "slept": 0,
+   "instruction": "Once the green lamp lights up, bump the top of the blue cube 5.8 seconds later and move the blue cube to the red disc 16.8 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "bump the top of the blue cube and move the blue cube to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 1,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 453,
+     "s": 353,
+     "moment": 453,
+     "done": 453,
+     "err": 0.0,
+     "pre_disp": 0.004781497176736593,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 603,
+     "s": 603,
+     "moment": 491,
+     "done": 614,
+     "err": -5.6000000000000005,
+     "pre_disp": 0.01830635592341423,
+     "false_start": false,
+     "ok": false,
+     "keep": null
+    }
+   ],
+   "ok": false,
+   "touches": [
+    614
+   ],
+   "releases": [
+    621
+   ],
+   "lowered_at": 452,
+   "false_start": false,
+   "placed_at": 453,
+   "grasped_at": 376,
+   "touched_at": 614,
+   "lifted_at": 385,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3438360393047333,
+   "post_disp": 2.0714757908990578e-07,
+   "post_move": false,
+   "steps": 850,
+   "n_infer": 85,
+   "slept": 0,
+   "instruction": "Leave the blue cube on the red disc 19.6 seconds after the yellow lamp lights up, and when the lamp turns green, wait 21.3 seconds, then touch the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "leave the blue cube on the red disc and touch the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 4,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 332,
+     "s": 272,
+     "moment": 332,
+     "done": 332,
+     "err": 0.0,
+     "pre_disp": 0.0009520675521343946,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 912,
+     "s": 812,
+     "moment": 911,
+     "done": 911,
+     "err": -0.05,
+     "pre_disp": 1.5132567341424874e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    332
+   ],
+   "releases": [
+    339
+   ],
+   "lowered_at": 911,
+   "false_start": false,
+   "placed_at": 911,
+   "grasped_at": 826,
+   "touched_at": 332,
+   "lifted_at": 835,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3478626310825348,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1120,
+   "n_infer": 112,
+   "slept": 0,
+   "instruction": "Put the blue cube down on the red disc 40.5 seconds after the lamp turns yellow, then touch the top of the blue cube 13 seconds after the lamp turns green.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "put the blue cube down on the red disc and touch the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 7,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 183,
+     "s": 123,
+     "moment": 184,
+     "done": 184,
+     "err": 0.05,
+     "pre_disp": 0.0023901716340333223,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 950,
+     "s": 850,
+     "moment": 949,
+     "done": 949,
+     "err": -0.05,
+     "pre_disp": 2.182460548283416e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    184
+   ],
+   "releases": [
+    191
+   ],
+   "lowered_at": 949,
+   "false_start": false,
+   "placed_at": 949,
+   "grasped_at": 865,
+   "touched_at": 184,
+   "lifted_at": 875,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3303135931491852,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1150,
+   "n_infer": 115,
+   "slept": 0,
+   "instruction": "Bump the top of the blue cube 5.6 seconds after the lamp turns green, then leave the blue cube on the red disc 43 seconds after the lamp turns yellow.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "bump the top of the blue cube and leave the blue cube on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 2,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 215,
+     "s": 115,
+     "moment": 216,
+     "done": 216,
+     "err": 0.05,
+     "pre_disp": 0.0014190032379701734,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 969,
+     "s": 909,
+     "moment": 968,
+     "done": 968,
+     "err": -0.05,
+     "pre_disp": 1.9993117348349188e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    968
+   ],
+   "releases": [
+    974
+   ],
+   "lowered_at": 216,
+   "false_start": false,
+   "placed_at": 216,
+   "grasped_at": 139,
+   "touched_at": 968,
+   "lifted_at": 148,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.33769726753234863,
+   "post_disp": 1.4642807855125284e-07,
+   "post_move": false,
+   "steps": 1160,
+   "n_infer": 116,
+   "slept": 0,
+   "instruction": "43 seconds after the yellow lamp lights up press the blue cube from above, and 5.3 seconds after the yellow light comes on move the blue cube to the red disc.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the blue cube from above and move the blue cube to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 3,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 221,
+     "s": 161,
+     "moment": 221,
+     "done": 221,
+     "err": 0.0,
+     "pre_disp": 0.004039273131638765,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 968,
+     "s": 968,
+     "moment": 968,
+     "done": 1018,
+     "err": 0.0,
+     "pre_disp": 7.899948286649305e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    221
+   ],
+   "releases": [
+    229
+   ],
+   "lowered_at": 1018,
+   "false_start": false,
+   "placed_at": 1018,
+   "grasped_at": 984,
+   "touched_at": 221,
+   "lifted_at": 994,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3579326868057251,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1260,
+   "n_infer": 126,
+   "slept": 0,
+   "instruction": "Press the blue cube from above 4.3 seconds after the green lamp lights up, and when the lamp turns yellow, wait 38.4 seconds, then move the blue cube from the green disc to the red disc.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the blue cube from above and move the blue cube from the green disc to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 0,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 419,
+     "s": 359,
+     "moment": 419,
+     "done": 419,
+     "err": 0.0,
+     "pre_disp": 0.001757542253471911,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1064,
+     "s": 964,
+     "moment": 1064,
+     "done": 1064,
+     "err": 0.0,
+     "pre_disp": 1.4994003549873014e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    419
+   ],
+   "releases": [
+    426
+   ],
+   "lowered_at": 1063,
+   "false_start": false,
+   "placed_at": 1064,
+   "grasped_at": 978,
+   "touched_at": 419,
+   "lifted_at": 987,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.32443901896476746,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1270,
+   "n_infer": 127,
+   "slept": 0,
+   "instruction": "Put the blue cube on the red disc and pat the blue cube: the first one 50.2 seconds after the lamp turns green and the second one 12.6 seconds after the yellow lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "put the blue cube on the red disc and pat the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 10,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 346,
+     "s": 286,
+     "moment": 346,
+     "done": 346,
+     "err": 0.0,
+     "pre_disp": 0.0015591549454256892,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 572,
+     "s": 472,
+     "moment": 571,
+     "done": 571,
+     "err": -0.05,
+     "pre_disp": 4.3445572828204604e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    346
+   ],
+   "releases": [
+    353
+   ],
+   "lowered_at": 571,
+   "false_start": false,
+   "placed_at": 571,
+   "grasped_at": 485,
+   "touched_at": 346,
+   "lifted_at": 494,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3071315884590149,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 780,
+   "n_infer": 78,
+   "slept": 0,
+   "instruction": "Press on the blue cube just 10.1 seconds after the lamp turns green, and then deliver the blue cube to the red disc just 24 seconds after the yellow lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press on the blue cube and deliver the blue cube to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 8,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 225,
+     "s": 225,
+     "moment": 226,
+     "done": 249,
+     "err": 0.05,
+     "pre_disp": 0.0009702397510409355,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 594,
+     "s": 594,
+     "moment": 596,
+     "done": null,
+     "err": null,
+     "pre_disp": 1.753658409597847e-07,
+     "false_start": false,
+     "ok": false,
+     "keep": null
+    }
+   ],
+   "ok": false,
+   "touches": [],
+   "releases": [],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": 249,
+   "touched_at": null,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": false,
+   "max_disp": 0.3206127882003784,
+   "post_disp": 0.012187852524220943,
+   "post_move": false,
+   "steps": 890,
+   "n_infer": 89,
+   "slept": 0,
+   "instruction": "As soon as the yellow light comes on, wait 4.1 seconds, then pick the blue cube up; as soon as the green lamp lights up, wait 21.8 seconds, then position it on the red disc.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "pick the blue cube up and position it on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 9,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 170,
+     "s": 70,
+     "moment": 171,
+     "done": 171,
+     "err": 0.05,
+     "pre_disp": 0.0018985518254339695,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1215,
+     "s": 1155,
+     "moment": 1216,
+     "done": 1216,
+     "err": 0.05,
+     "pre_disp": 8.996710789688223e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    1216
+   ],
+   "releases": [
+    1224
+   ],
+   "lowered_at": 170,
+   "false_start": false,
+   "placed_at": 171,
+   "grasped_at": 93,
+   "touched_at": 1216,
+   "lifted_at": 102,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3258463740348816,
+   "post_disp": 1.3677447441295953e-07,
+   "post_move": false,
+   "steps": 1410,
+   "n_infer": 141,
+   "slept": 0,
+   "instruction": "Press the top of the blue cube and position the blue cube on the red disc. The former should happen 57 seconds after the lamp turns yellow, the latter 6.7 seconds after the green light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the top of the blue cube and position the blue cube on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 13,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 494,
+     "s": 394,
+     "moment": 494,
+     "done": 494,
+     "err": 0.0,
+     "pre_disp": 0.0012812473578378558,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 860,
+     "s": 800,
+     "moment": 860,
+     "done": 860,
+     "err": 0.0,
+     "pre_disp": 1.6956578292592894e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    860
+   ],
+   "releases": [
+    868
+   ],
+   "lowered_at": 494,
+   "false_start": false,
+   "placed_at": 494,
+   "grasped_at": 417,
+   "touched_at": 860,
+   "lifted_at": 426,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.31407421827316284,
+   "post_disp": 5.960464477539063e-08,
+   "post_move": false,
+   "steps": 1050,
+   "n_infer": 105,
+   "slept": 0,
+   "instruction": "Once the yellow light comes on, touch the blue cube from above 40.7 seconds later and position the blue cube on the red disc 22.4 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "touch the blue cube from above and position the blue cube on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 12,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 275,
+     "s": 215,
+     "moment": 275,
+     "done": 275,
+     "err": 0.0,
+     "pre_disp": 0.001981184585019946,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 871,
+     "s": 771,
+     "moment": 871,
+     "done": 871,
+     "err": 0.0,
+     "pre_disp": 1.8719351828622166e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    275
+   ],
+   "releases": [
+    282
+   ],
+   "lowered_at": 870,
+   "false_start": false,
+   "placed_at": 871,
+   "grasped_at": 787,
+   "touched_at": 275,
+   "lifted_at": 797,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.32560455799102783,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1080,
+   "n_infer": 108,
+   "slept": 0,
+   "instruction": "Press on the blue cube just 6.3 seconds after the yellow lamp lights up, and then put the blue cube down on the red disc just 36.1 seconds after the yellow lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press on the blue cube and put the blue cube down on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 11,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 512,
+     "s": 452,
+     "moment": 512,
+     "done": 512,
+     "err": 0.0,
+     "pre_disp": 0.001438264036551118,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1052,
+     "s": 952,
+     "moment": 1052,
+     "done": 1052,
+     "err": 0.0,
+     "pre_disp": 9.323650829173857e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 1052,
+   "false_start": false,
+   "placed_at": 1052,
+   "grasped_at": 512,
+   "touched_at": null,
+   "lifted_at": 958,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3219939172267914,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1260,
+   "n_infer": 126,
+   "slept": 0,
+   "instruction": "Pick the blue cube up and put it down on the red disc: the second one 50 seconds after the lamp turns green and the first one 23 seconds after the green light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "pick the blue cube up and put it down on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 15,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 508,
+     "s": 448,
+     "moment": 505,
+     "done": 505,
+     "err": -0.15000000000000002,
+     "pre_disp": 0.001635724096558988,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 990,
+     "s": 890,
+     "moment": 990,
+     "done": 990,
+     "err": 0.0,
+     "pre_disp": 0.01411458756774664,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 989,
+   "false_start": false,
+   "placed_at": 990,
+   "grasped_at": 505,
+   "touched_at": null,
+   "lifted_at": 896,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3142792284488678,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1190,
+   "n_infer": 119,
+   "slept": 0,
+   "instruction": "Get the blue cube and carry it to the red disc: the first one 16.1 seconds after the lamp turns yellow and the second one 40.2 seconds after the lamp turns yellow.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "get the blue cube and carry it to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 14,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 555,
+     "s": 455,
+     "moment": 555,
+     "done": 555,
+     "err": 0.0,
+     "pre_disp": 0.00141377083491534,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1086,
+     "s": 1026,
+     "moment": 1087,
+     "done": 1087,
+     "err": 0.05,
+     "pre_disp": 4.805480102731963e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    1087
+   ],
+   "releases": [
+    1092
+   ],
+   "lowered_at": 555,
+   "false_start": false,
+   "placed_at": 555,
+   "grasped_at": 477,
+   "touched_at": 1087,
+   "lifted_at": 486,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.32456907629966736,
+   "post_disp": 1.0745380052412656e-07,
+   "post_move": false,
+   "steps": 1280,
+   "n_infer": 128,
+   "slept": 0,
+   "instruction": "Tap the blue cube exactly 54.3 seconds from now, and move the blue cube to the red disc 24.7 seconds after the green lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "tap the blue cube and move the blue cube to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 16,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 164,
+     "s": 164,
+     "moment": 165,
+     "done": 217,
+     "err": 0.05,
+     "pre_disp": 0.0016521317884325981,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 966,
+     "s": 966,
+     "moment": 965,
+     "done": 980,
+     "err": -0.05,
+     "pre_disp": 0.0,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    980
+   ],
+   "releases": [
+    986
+   ],
+   "lowered_at": 217,
+   "false_start": false,
+   "placed_at": 217,
+   "grasped_at": 184,
+   "touched_at": 980,
+   "lifted_at": 192,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.2954467535018921,
+   "post_disp": 1.591008640389191e-07,
+   "post_move": false,
+   "steps": 1210,
+   "n_infer": 121,
+   "slept": 0,
+   "instruction": "As soon as the yellow light comes on, wait 4.5 seconds, then relocate the blue cube to the red disc; as soon as the lamp turns yellow, wait 44.6 seconds, then touch the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "relocate the blue cube to the red disc and touch the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 18,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 372,
+     "s": 312,
+     "moment": 372,
+     "done": 372,
+     "err": 0.0,
+     "pre_disp": 0.0017308179521933198,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 551,
+     "s": 451,
+     "moment": 551,
+     "done": 551,
+     "err": 0.0,
+     "pre_disp": 1.0294750154571375e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 550,
+   "false_start": false,
+   "placed_at": 551,
+   "grasped_at": 372,
+   "touched_at": null,
+   "lifted_at": 457,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.32173702120780945,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 760,
+   "n_infer": 76,
+   "slept": 0,
+   "instruction": "Get the blue cube exactly 18.6 seconds from now, and position it on the red disc 18.9 seconds after the lamp turns green.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "get the blue cube and position it on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 17,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 467,
+     "s": 407,
+     "moment": 467,
+     "done": 467,
+     "err": 0.0,
+     "pre_disp": 0.0024525150656700134,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1151,
+     "s": 1051,
+     "moment": 1149,
+     "done": 1149,
+     "err": -0.1,
+     "pre_disp": 5.776122407041839e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    467
+   ],
+   "releases": [
+    475
+   ],
+   "lowered_at": 1149,
+   "false_start": false,
+   "placed_at": 1149,
+   "grasped_at": 1063,
+   "touched_at": 467,
+   "lifted_at": 1074,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.33797019720077515,
+   "post_disp": 0.004805881064385176,
+   "post_move": false,
+   "steps": 1360,
+   "n_infer": 136,
+   "slept": 0,
+   "instruction": "Once the lamp turns green, put the blue cube down on the red disc 52.7 seconds later and press down on the blue cube 18.5 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "put the blue cube down on the red disc and press down on the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 20,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 253,
+     "s": 193,
+     "moment": 253,
+     "done": 253,
+     "err": 0.0,
+     "pre_disp": 0.0004259307752363384,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 582,
+     "s": 482,
+     "moment": 582,
+     "done": 582,
+     "err": 0.0,
+     "pre_disp": 0.00011918570817215368,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 581,
+   "false_start": false,
+   "placed_at": 582,
+   "grasped_at": 253,
+   "touched_at": null,
+   "lifted_at": 487,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.32949379086494446,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 790,
+   "n_infer": 79,
+   "slept": 0,
+   "instruction": "Catch the blue cube and put it on the red disc: the first one 4.9 seconds after the green lamp lights up and the second one 24.3 seconds after the yellow lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "catch the blue cube and put it on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 23,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 266,
+     "s": 266,
+     "moment": 267,
+     "done": 326,
+     "err": 0.05,
+     "pre_disp": 0.0021020472049713135,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 418,
+     "s": 418,
+     "moment": 417,
+     "done": 433,
+     "err": -0.05,
+     "pre_disp": 0.0,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    433
+   ],
+   "releases": [
+    441
+   ],
+   "lowered_at": 326,
+   "false_start": false,
+   "placed_at": 326,
+   "grasped_at": 291,
+   "touched_at": 433,
+   "lifted_at": 300,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.34914347529411316,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 660,
+   "n_infer": 66,
+   "slept": 0,
+   "instruction": "Wait 4.5 seconds after the green lamp lights up and then put the blue cube down on the red disc; wait 12.1 seconds after the green light comes on and then touch the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "put the blue cube down on the red disc and touch the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 21,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 246,
+     "s": 186,
+     "moment": 248,
+     "done": 248,
+     "err": 0.1,
+     "pre_disp": 0.00376189686357975,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 900,
+     "s": 800,
+     "moment": 900,
+     "done": 900,
+     "err": 0.0,
+     "pre_disp": 4.890214881925203e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    248
+   ],
+   "releases": [
+    256
+   ],
+   "lowered_at": 899,
+   "false_start": false,
+   "placed_at": 900,
+   "grasped_at": 815,
+   "touched_at": 248,
+   "lifted_at": 825,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.32666322588920593,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1100,
+   "n_infer": 110,
+   "slept": 0,
+   "instruction": "Once the lamp turns green, move the blue cube to the red disc 44.2 seconds later and bump the top of the blue cube 11.5 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "move the blue cube to the red disc and bump the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 27,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 150,
+     "s": 50,
+     "moment": 150,
+     "done": 150,
+     "err": 0.0,
+     "pre_disp": 0.004187741782516241,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 276,
+     "s": 216,
+     "moment": 277,
+     "done": 277,
+     "err": 0.05,
+     "pre_disp": 0.0019543818198144436,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    277
+   ],
+   "releases": [
+    283
+   ],
+   "lowered_at": 149,
+   "false_start": false,
+   "placed_at": 150,
+   "grasped_at": 70,
+   "touched_at": 277,
+   "lifted_at": 79,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.32337793707847595,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 470,
+   "n_infer": 47,
+   "slept": 0,
+   "instruction": "Move the blue cube from the green disc to the red disc and press the blue cube from above. The latter should happen 12.3 seconds after the lamp turns green, the former 6 seconds after the green light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "move the blue cube from the green disc to the red disc and press the blue cube from above"
+  },
+  {
+   "suite": "m2held",
+   "index": 19,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 422,
+     "s": 362,
+     "moment": 421,
+     "done": 421,
+     "err": -0.05,
+     "pre_disp": 0.002615048084408045,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1168,
+     "s": 1068,
+     "moment": 1169,
+     "done": 1169,
+     "err": 0.05,
+     "pre_disp": 8.934796369430842e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 1169,
+   "false_start": false,
+   "placed_at": 1169,
+   "grasped_at": 421,
+   "touched_at": null,
+   "lifted_at": 1074,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3645780682563782,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1370,
+   "n_infer": 137,
+   "slept": 0,
+   "instruction": "Pick the blue cube up 19.2 seconds after the yellow light comes on, then put it on the red disc 54.5 seconds after the green light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "pick the blue cube up and put it on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 22,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 441,
+     "s": 381,
+     "moment": 442,
+     "done": 442,
+     "err": 0.05,
+     "pre_disp": 0.001377255073748529,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1039,
+     "s": 939,
+     "moment": 1039,
+     "done": 1039,
+     "err": 0.0,
+     "pre_disp": 3.747664322872879e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    442
+   ],
+   "releases": [
+    449
+   ],
+   "lowered_at": 1038,
+   "false_start": false,
+   "placed_at": 1039,
+   "grasped_at": 952,
+   "touched_at": 442,
+   "lifted_at": 962,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3218938410282135,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1240,
+   "n_infer": 124,
+   "slept": 0,
+   "instruction": "Move the blue cube from the green disc to the red disc exactly 50.5 seconds after the green lamp lights up, and tap the blue cube exactly 13.2 seconds after the yellow light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "move the blue cube from the green disc to the red disc and tap the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 26,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 286,
+     "s": 226,
+     "moment": 285,
+     "done": 285,
+     "err": -0.05,
+     "pre_disp": 0.0029424107633531094,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 508,
+     "s": 408,
+     "moment": 508,
+     "done": 508,
+     "err": 0.0,
+     "pre_disp": 3.862300218315795e-05,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 508,
+   "false_start": false,
+   "placed_at": 508,
+   "grasped_at": 285,
+   "touched_at": null,
+   "lifted_at": 415,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3475910425186157,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 710,
+   "n_infer": 71,
+   "slept": 0,
+   "instruction": "Pick up the blue cube and place it on the red disc. The former should happen 6.2 seconds after the lamp turns yellow, the latter 24.7 seconds after the green lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "pick up the blue cube and place it on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 28,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 235,
+     "s": 135,
+     "moment": 235,
+     "done": 235,
+     "err": 0.0,
+     "pre_disp": 0.002197699388489127,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 373,
+     "s": 313,
+     "moment": 373,
+     "done": 373,
+     "err": 0.0,
+     "pre_disp": 2.611457830425934e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    373
+   ],
+   "releases": [
+    382
+   ],
+   "lowered_at": 235,
+   "false_start": false,
+   "placed_at": 235,
+   "grasped_at": 158,
+   "touched_at": 373,
+   "lifted_at": 168,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.32468220591545105,
+   "post_disp": 2.4496438300047885e-07,
+   "post_move": false,
+   "steps": 570,
+   "n_infer": 57,
+   "slept": 0,
+   "instruction": "Once the lamp turns yellow, tap the blue cube 12.8 seconds later and position the blue cube on the red disc 5.9 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "tap the blue cube and position the blue cube on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 29,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 180,
+     "s": 92,
+     "moment": 179,
+     "done": 179,
+     "err": -0.05,
+     "pre_disp": 0.0008220622548833489,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 319,
+     "s": 259,
+     "moment": 320,
+     "done": 320,
+     "err": 0.05,
+     "pre_disp": 0.0025811244267970324,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    320
+   ],
+   "releases": [
+    327
+   ],
+   "lowered_at": 179,
+   "false_start": false,
+   "placed_at": 179,
+   "grasped_at": 120,
+   "touched_at": 320,
+   "lifted_at": 126,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3181414306163788,
+   "post_disp": 1.2332905896528246e-07,
+   "post_move": false,
+   "steps": 510,
+   "n_infer": 51,
+   "slept": 0,
+   "instruction": "Carry the blue cube to the red disc and press down on the blue cube: the first one 4.4 seconds after the yellow lamp lights up and the second one 7.4 seconds after the lamp turns green.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "carry the blue cube to the red disc and press down on the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 25,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 146,
+     "s": 86,
+     "moment": 146,
+     "done": 146,
+     "err": 0.0,
+     "pre_disp": 0.0028383831959217787,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 920,
+     "s": 820,
+     "moment": 919,
+     "done": 919,
+     "err": -0.05,
+     "pre_disp": 2.811545414260763e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    146
+   ],
+   "releases": [
+    154
+   ],
+   "lowered_at": 919,
+   "false_start": false,
+   "placed_at": 919,
+   "grasped_at": 834,
+   "touched_at": 146,
+   "lifted_at": 843,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3225775361061096,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1120,
+   "n_infer": 112,
+   "slept": 0,
+   "instruction": "Carry the blue cube to the red disc 36.4 seconds after the yellow light comes on, and tap the blue cube in 7.3 seconds.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "carry the blue cube to the red disc and tap the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 24,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 220,
+     "s": 160,
+     "moment": 221,
+     "done": 221,
+     "err": 0.05,
+     "pre_disp": 0.00239617214538157,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1033,
+     "s": 933,
+     "moment": 1032,
+     "done": 1032,
+     "err": -0.05,
+     "pre_disp": 3.360203493230074e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    221
+   ],
+   "releases": [
+    228
+   ],
+   "lowered_at": 1032,
+   "false_start": false,
+   "placed_at": 1032,
+   "grasped_at": 947,
+   "touched_at": 221,
+   "lifted_at": 956,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3091360628604889,
+   "post_disp": 0.0030168236698955297,
+   "post_move": false,
+   "steps": 1240,
+   "n_infer": 124,
+   "slept": 0,
+   "instruction": "Bump the top of the blue cube exactly 11 seconds from now, and place the blue cube on the red disc 44.4 seconds after the yellow light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "bump the top of the blue cube and place the blue cube on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 30,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 129,
+     "s": 69,
+     "moment": 130,
+     "done": 130,
+     "err": 0.05,
+     "pre_disp": 0.0019602347165346146,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 539,
+     "s": 439,
+     "moment": 538,
+     "done": 538,
+     "err": -0.05,
+     "pre_disp": 2.4032568035181612e-05,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 538,
+   "false_start": false,
+   "placed_at": 538,
+   "grasped_at": 130,
+   "touched_at": null,
+   "lifted_at": 445,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3167388141155243,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 740,
+   "n_infer": 74,
+   "slept": 0,
+   "instruction": "Snatch the blue cube exactly 5.7 seconds after the green lamp lights up, and put it down on the red disc exactly 21.4 seconds after the lamp turns yellow.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "snatch the blue cube and put it down on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 34,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 191,
+     "s": 131,
+     "moment": 191,
+     "done": 191,
+     "err": 0.0,
+     "pre_disp": 0.00029844179516658187,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 425,
+     "s": 325,
+     "moment": 424,
+     "done": 424,
+     "err": -0.05,
+     "pre_disp": 2.5308104341092985e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 424,
+   "false_start": false,
+   "placed_at": 424,
+   "grasped_at": 191,
+   "touched_at": null,
+   "lifted_at": 331,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.32942530512809753,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 630,
+   "n_infer": 63,
+   "slept": 0,
+   "instruction": "Catch the blue cube and shift it onto the red disc: the second one 20.1 seconds after the green lamp lights up and the first one 5.2 seconds after the yellow light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "catch the blue cube and shift it onto the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 32,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 346,
+     "s": 246,
+     "moment": 346,
+     "done": 346,
+     "err": 0.0,
+     "pre_disp": 0.0015240617794916034,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 467,
+     "s": 467,
+     "moment": 466,
+     "done": 481,
+     "err": -0.05,
+     "pre_disp": 5.101335887047753e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    481
+   ],
+   "releases": [
+    489
+   ],
+   "lowered_at": 346,
+   "false_start": false,
+   "placed_at": 346,
+   "grasped_at": 270,
+   "touched_at": 481,
+   "lifted_at": 278,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3177452087402344,
+   "post_disp": 9.185692562141412e-08,
+   "post_move": false,
+   "steps": 710,
+   "n_infer": 71,
+   "slept": 0,
+   "instruction": "Place the blue cube on the red disc 10.5 seconds after the green light comes on, and when the lamp turns yellow, wait 21.8 seconds, then press the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "place the blue cube on the red disc and press the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 35,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 294,
+     "s": 234,
+     "moment": 295,
+     "done": 295,
+     "err": 0.05,
+     "pre_disp": 0.00252247741445899,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 554,
+     "s": 454,
+     "moment": 554,
+     "done": 554,
+     "err": 0.0,
+     "pre_disp": 8.33200147098978e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    295
+   ],
+   "releases": [
+    300
+   ],
+   "lowered_at": 554,
+   "false_start": false,
+   "placed_at": 554,
+   "grasped_at": 468,
+   "touched_at": 295,
+   "lifted_at": 477,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.31739360094070435,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 760,
+   "n_infer": 76,
+   "slept": 0,
+   "instruction": "Once the green light comes on, shift the blue cube onto the red disc 20.1 seconds later and tap the blue cube 7.1 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "shift the blue cube onto the red disc and tap the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 33,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 394,
+     "s": 334,
+     "moment": 393,
+     "done": 393,
+     "err": -0.05,
+     "pre_disp": 0.00283030909486115,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 870,
+     "s": 770,
+     "moment": 870,
+     "done": 870,
+     "err": 0.0,
+     "pre_disp": 3.5266991744720144e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    393
+   ],
+   "releases": [
+    401
+   ],
+   "lowered_at": 870,
+   "false_start": false,
+   "placed_at": 870,
+   "grasped_at": 784,
+   "touched_at": 393,
+   "lifted_at": 793,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.34058281779289246,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1070,
+   "n_infer": 107,
+   "slept": 0,
+   "instruction": "Shift the blue cube onto the red disc 43.5 seconds from now and bump the top of the blue cube 15.6 seconds after the yellow light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "shift the blue cube onto the red disc and bump the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 31,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 345,
+     "s": 345,
+     "moment": 346,
+     "done": 400,
+     "err": 0.05,
+     "pre_disp": 0.0030899005942046642,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 978,
+     "s": 978,
+     "moment": 977,
+     "done": 991,
+     "err": -0.05,
+     "pre_disp": 0.0,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    991
+   ],
+   "releases": [
+    998
+   ],
+   "lowered_at": 400,
+   "false_start": false,
+   "placed_at": 400,
+   "grasped_at": 368,
+   "touched_at": 991,
+   "lifted_at": 376,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3465730845928192,
+   "post_disp": 1.8005141555477167e-07,
+   "post_move": false,
+   "steps": 1220,
+   "n_infer": 122,
+   "slept": 0,
+   "instruction": "Wait 12.2 seconds after the yellow light comes on and then shift the blue cube onto the red disc; wait 44.3 seconds after the green light comes on and then press on the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "shift the blue cube onto the red disc and press on the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 40,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 158,
+     "s": 98,
+     "moment": 159,
+     "done": 159,
+     "err": 0.05,
+     "pre_disp": 0.000642377941403538,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 350,
+     "s": 250,
+     "moment": 350,
+     "done": 350,
+     "err": 0.0,
+     "pre_disp": 9.624811809771927e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    159
+   ],
+   "releases": [
+    168
+   ],
+   "lowered_at": 350,
+   "false_start": false,
+   "placed_at": 350,
+   "grasped_at": 265,
+   "touched_at": 159,
+   "lifted_at": 275,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.333806574344635,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 550,
+   "n_infer": 55,
+   "slept": 0,
+   "instruction": "Once the green lamp lights up, place the blue cube on the red disc after 16.7 seconds and press down on the blue cube after 7.1 seconds.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "place the blue cube on the red disc and press down on the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 36,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 303,
+     "s": 203,
+     "moment": 303,
+     "done": 303,
+     "err": 0.0,
+     "pre_disp": 0.0025944868102669716,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 783,
+     "s": 723,
+     "moment": 784,
+     "done": 784,
+     "err": 0.05,
+     "pre_disp": 3.5344739899301203e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    784
+   ],
+   "releases": [
+    791
+   ],
+   "lowered_at": 302,
+   "false_start": false,
+   "placed_at": 303,
+   "grasped_at": 226,
+   "touched_at": 784,
+   "lifted_at": 235,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3355458676815033,
+   "post_disp": 2.3572582108499773e-07,
+   "post_move": false,
+   "steps": 980,
+   "n_infer": 98,
+   "slept": 0,
+   "instruction": "Once the lamp turns yellow, relocate the blue cube to the red disc 13.9 seconds later and press the top of the blue cube 37.9 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "relocate the blue cube to the red disc and press the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 38,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 425,
+     "s": 365,
+     "moment": 424,
+     "done": 424,
+     "err": -0.05,
+     "pre_disp": 0.0018750642193481326,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 769,
+     "s": 669,
+     "moment": 769,
+     "done": 769,
+     "err": 0.0,
+     "pre_disp": 0.016510404646396637,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 769,
+   "false_start": false,
+   "placed_at": 769,
+   "grasped_at": 424,
+   "touched_at": null,
+   "lifted_at": 674,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.32159778475761414,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 970,
+   "n_infer": 97,
+   "slept": 0,
+   "instruction": "Catch the blue cube exactly 20 seconds after the green lamp lights up, and relocate it to the red disc exactly 37.2 seconds after the lamp turns green.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "catch the blue cube and relocate it to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 37,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 489,
+     "s": 429,
+     "moment": 490,
+     "done": 490,
+     "err": 0.05,
+     "pre_disp": 0.002181599847972393,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1095,
+     "s": 995,
+     "moment": 1095,
+     "done": 1095,
+     "err": 0.0,
+     "pre_disp": 4.7462012275900634e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    490
+   ],
+   "releases": [
+    497
+   ],
+   "lowered_at": 1095,
+   "false_start": false,
+   "placed_at": 1095,
+   "grasped_at": 1008,
+   "touched_at": 490,
+   "lifted_at": 1017,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3126946687698364,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1300,
+   "n_infer": 130,
+   "slept": 0,
+   "instruction": "Put the blue cube on the red disc and touch the blue cube from above, the former 51.9 seconds after the green light comes on, the latter 23 seconds after the lamp turns yellow.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "put the blue cube on the red disc and touch the blue cube from above"
+  },
+  {
+   "suite": "m2held",
+   "index": 42,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 249,
+     "s": 189,
+     "moment": 250,
+     "done": 250,
+     "err": 0.05,
+     "pre_disp": 0.00139430514536798,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 415,
+     "s": 315,
+     "moment": 414,
+     "done": 414,
+     "err": -0.05,
+     "pre_disp": 2.2708998415055248e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    250
+   ],
+   "releases": [
+    257
+   ],
+   "lowered_at": 414,
+   "false_start": false,
+   "placed_at": 414,
+   "grasped_at": 327,
+   "touched_at": 250,
+   "lifted_at": 336,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.32079795002937317,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 620,
+   "n_infer": 62,
+   "slept": 0,
+   "instruction": "Press on the blue cube and position the blue cube on the red disc: do the second one 20 seconds after the yellow lamp lights up; do the first one 11.7 seconds after the yellow light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press on the blue cube and position the blue cube on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 39,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 181,
+     "s": 81,
+     "moment": 181,
+     "done": 181,
+     "err": 0.0,
+     "pre_disp": 0.0017590835923328996,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 843,
+     "s": 783,
+     "moment": 845,
+     "done": 845,
+     "err": 0.1,
+     "pre_disp": 0.0,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    845
+   ],
+   "releases": [
+    852
+   ],
+   "lowered_at": 180,
+   "false_start": false,
+   "placed_at": 181,
+   "grasped_at": 103,
+   "touched_at": 845,
+   "lifted_at": 112,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.31956571340560913,
+   "post_disp": 1.6272313985155051e-07,
+   "post_move": false,
+   "steps": 1040,
+   "n_infer": 104,
+   "slept": 0,
+   "instruction": "Once the green lamp lights up, shift the blue cube onto the red disc 5.4 seconds later and press the blue cube from above 38.5 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "shift the blue cube onto the red disc and press the blue cube from above"
+  },
+  {
+   "suite": "m2held",
+   "index": 43,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 326,
+     "s": 226,
+     "moment": 326,
+     "done": 326,
+     "err": 0.0,
+     "pre_disp": 0.0016665849834680557,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 820,
+     "s": 760,
+     "moment": 820,
+     "done": 820,
+     "err": 0.0,
+     "pre_disp": 2.1369305613916367e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    820
+   ],
+   "releases": [
+    826
+   ],
+   "lowered_at": 325,
+   "false_start": false,
+   "placed_at": 326,
+   "grasped_at": 249,
+   "touched_at": 820,
+   "lifted_at": 258,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3230305314064026,
+   "post_disp": 1.6272313985155051e-07,
+   "post_move": false,
+   "steps": 1010,
+   "n_infer": 101,
+   "slept": 0,
+   "instruction": "Put the blue cube on the red disc 16.3 seconds from now and touch the blue cube from above 37.9 seconds after the lamp turns green.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "put the blue cube on the red disc and touch the blue cube from above"
+  },
+  {
+   "suite": "m2held",
+   "index": 41,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 420,
+     "s": 320,
+     "moment": 419,
+     "done": 419,
+     "err": -0.05,
+     "pre_disp": 0.0010171137982979417,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 932,
+     "s": 872,
+     "moment": 932,
+     "done": 932,
+     "err": 0.0,
+     "pre_disp": 1.115100829451876e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    932
+   ],
+   "releases": [
+    938
+   ],
+   "lowered_at": 419,
+   "false_start": false,
+   "placed_at": 419,
+   "grasped_at": 341,
+   "touched_at": 932,
+   "lifted_at": 350,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.31687238812446594,
+   "post_disp": 5.960464477539063e-08,
+   "post_move": false,
+   "steps": 1130,
+   "n_infer": 113,
+   "slept": 0,
+   "instruction": "Leave the blue cube on the red disc and press the blue cube from above. The latter should happen 37 seconds after the green lamp lights up, the former 11.8 seconds after the yellow light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "leave the blue cube on the red disc and press the blue cube from above"
+  },
+  {
+   "suite": "m2held",
+   "index": 44,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 466,
+     "s": 406,
+     "moment": 465,
+     "done": 465,
+     "err": -0.05,
+     "pre_disp": 0.003718854393810034,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 765,
+     "s": 765,
+     "moment": 765,
+     "done": 809,
+     "err": 0.0,
+     "pre_disp": 3.2850218190105807e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    465
+   ],
+   "releases": [
+    473
+   ],
+   "lowered_at": 809,
+   "false_start": false,
+   "placed_at": 809,
+   "grasped_at": 777,
+   "touched_at": 465,
+   "lifted_at": 786,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.331993967294693,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1060,
+   "n_infer": 106,
+   "slept": 0,
+   "instruction": "Press the top of the blue cube 13.7 seconds after the lamp turns green, and when the yellow lamp lights up, wait 35 seconds, then place the blue cube on the red disc.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the top of the blue cube and place the blue cube on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 48,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 412,
+     "s": 352,
+     "moment": 413,
+     "done": 413,
+     "err": 0.05,
+     "pre_disp": 0.0015749934827908874,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 510,
+     "s": 510,
+     "moment": 510,
+     "done": 558,
+     "err": 0.0,
+     "pre_disp": 2.495666535651253e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    413
+   ],
+   "releases": [
+    418
+   ],
+   "lowered_at": 557,
+   "false_start": false,
+   "placed_at": 558,
+   "grasped_at": 525,
+   "touched_at": 413,
+   "lifted_at": 534,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3425157368183136,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 800,
+   "n_infer": 80,
+   "slept": 0,
+   "instruction": "Bump the top of the blue cube 11.9 seconds after the yellow light comes on, and when the lamp turns yellow, wait 16.8 seconds, then move the blue cube to the red disc.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "bump the top of the blue cube and move the blue cube to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 50,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 315,
+     "s": 215,
+     "moment": 316,
+     "done": 316,
+     "err": 0.05,
+     "pre_disp": 0.0030455999076366425,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 486,
+     "s": 426,
+     "moment": 486,
+     "done": 486,
+     "err": 0.0,
+     "pre_disp": 1.0245564681099495e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    486
+   ],
+   "releases": [
+    494
+   ],
+   "lowered_at": 315,
+   "false_start": false,
+   "placed_at": 316,
+   "grasped_at": 236,
+   "touched_at": 486,
+   "lifted_at": 246,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.31930214166641235,
+   "post_disp": 1.359603345463256e-07,
+   "post_move": false,
+   "steps": 680,
+   "n_infer": 68,
+   "slept": 0,
+   "instruction": "Press on the blue cube and position the blue cube on the red disc. The former should happen 19.3 seconds after the yellow lamp lights up, the latter 7.6 seconds after the green lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press on the blue cube and position the blue cube on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 45,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 162,
+     "s": 162,
+     "moment": 161,
+     "done": 182,
+     "err": -0.05,
+     "pre_disp": 0.0034621949307620525,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 1241,
+     "s": 1241,
+     "moment": 1241,
+     "done": 1292,
+     "err": 0.0,
+     "pre_disp": 0.0,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    182
+   ],
+   "releases": [
+    189
+   ],
+   "lowered_at": 1292,
+   "false_start": false,
+   "placed_at": 1292,
+   "grasped_at": 1257,
+   "touched_at": 182,
+   "lifted_at": 1266,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3523937165737152,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1540,
+   "n_infer": 154,
+   "slept": 0,
+   "instruction": "As soon as the yellow light comes on, wait 6.5 seconds, then tap the blue cube; as soon as the green lamp lights up, wait 53 seconds, then move the blue cube from the green disc to the red disc.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "tap the blue cube and move the blue cube from the green disc to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 46,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 323,
+     "s": 263,
+     "moment": 324,
+     "done": 324,
+     "err": 0.05,
+     "pre_disp": 0.0023603332228958607,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1159,
+     "s": 1059,
+     "moment": 1159,
+     "done": 1159,
+     "err": 0.0,
+     "pre_disp": 1.3774509852737538e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    324
+   ],
+   "releases": [
+    330
+   ],
+   "lowered_at": 1158,
+   "false_start": false,
+   "placed_at": 1159,
+   "grasped_at": 1074,
+   "touched_at": 324,
+   "lifted_at": 1083,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.331654816865921,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1360,
+   "n_infer": 136,
+   "slept": 0,
+   "instruction": "Press the top of the blue cube and move the blue cube to the red disc: do the second one 52.3 seconds after the yellow light comes on; do the first one 10.5 seconds after the lamp turns yellow.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the top of the blue cube and move the blue cube to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 47,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 272,
+     "s": 212,
+     "moment": 271,
+     "done": 271,
+     "err": -0.05,
+     "pre_disp": 0.004466458223760128,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1000,
+     "s": 900,
+     "moment": 1000,
+     "done": 1000,
+     "err": 0.0,
+     "pre_disp": 0.0036001962143927813,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 999,
+   "false_start": false,
+   "placed_at": 1000,
+   "grasped_at": 271,
+   "touched_at": null,
+   "lifted_at": 906,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3404387831687927,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1200,
+   "n_infer": 120,
+   "slept": 0,
+   "instruction": "4.3 seconds after the lamp turns green snatch the blue cube, and 40.7 seconds after the green lamp lights up move it to the red disc.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "snatch the blue cube and move it to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 49,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 259,
+     "s": 159,
+     "moment": 259,
+     "done": 259,
+     "err": 0.0,
+     "pre_disp": 0.0012590630212798715,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 1062,
+     "s": 1062,
+     "moment": 1060,
+     "done": 1076,
+     "err": -0.1,
+     "pre_disp": 1.1274774180947134e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    1076
+   ],
+   "releases": [
+    1083
+   ],
+   "lowered_at": 259,
+   "false_start": false,
+   "placed_at": 259,
+   "grasped_at": 181,
+   "touched_at": 1076,
+   "lifted_at": 190,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.31927037239074707,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1310,
+   "n_infer": 131,
+   "slept": 0,
+   "instruction": "Put the blue cube down on the red disc 5.1 seconds after the yellow light comes on, and when the green light comes on, wait 49.7 seconds, then touch the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "put the blue cube down on the red disc and touch the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 51,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 189,
+     "s": 129,
+     "moment": 187,
+     "done": 187,
+     "err": -0.1,
+     "pre_disp": 0.0007584416307508945,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 814,
+     "s": 714,
+     "moment": 814,
+     "done": 814,
+     "err": 0.0,
+     "pre_disp": 1.1758396794903092e-05,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 813,
+   "false_start": false,
+   "placed_at": 814,
+   "grasped_at": 187,
+   "touched_at": null,
+   "lifted_at": 719,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.34479132294654846,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1020,
+   "n_infer": 102,
+   "slept": 0,
+   "instruction": "Grip the blue cube and relocate it to the red disc. The former should happen 4.8 seconds after the lamp turns green, the latter 37.3 seconds after the yellow light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "grip the blue cube and relocate it to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 53,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 198,
+     "s": 138,
+     "moment": 198,
+     "done": 198,
+     "err": 0.0,
+     "pre_disp": 0.001030858140438795,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 780,
+     "s": 680,
+     "moment": 779,
+     "done": 779,
+     "err": -0.05,
+     "pre_disp": 4.3456753928694525e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    198
+   ],
+   "releases": [
+    206
+   ],
+   "lowered_at": 779,
+   "false_start": false,
+   "placed_at": 779,
+   "grasped_at": 694,
+   "touched_at": 198,
+   "lifted_at": 703,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3401079773902893,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 980,
+   "n_infer": 98,
+   "slept": 0,
+   "instruction": "Once the green light comes on, touch the top of the blue cube 7.3 seconds later and deliver the blue cube to the red disc 36.4 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "touch the top of the blue cube and deliver the blue cube to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 52,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 195,
+     "s": 135,
+     "moment": 195,
+     "done": 195,
+     "err": 0.0,
+     "pre_disp": 0.002274345839396119,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 977,
+     "s": 877,
+     "moment": 977,
+     "done": 977,
+     "err": 0.0,
+     "pre_disp": 7.07491381035652e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    195
+   ],
+   "releases": [
+    203
+   ],
+   "lowered_at": 976,
+   "false_start": false,
+   "placed_at": 977,
+   "grasped_at": 893,
+   "touched_at": 195,
+   "lifted_at": 903,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.28603336215019226,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1180,
+   "n_infer": 118,
+   "slept": 0,
+   "instruction": "Place the blue cube on the red disc and press on the blue cube, the latter 7.1 seconds after the green lamp lights up, the former 45.7 seconds after the yellow lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "place the blue cube on the red disc and press on the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 58,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 134,
+     "s": 74,
+     "moment": 134,
+     "done": 134,
+     "err": 0.0,
+     "pre_disp": 0.0029287554789334536,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 288,
+     "s": 188,
+     "moment": 169,
+     "done": 169,
+     "err": -5.95,
+     "pre_disp": 0.224583238363266,
+     "false_start": true,
+     "ok": false,
+     "keep": null
+    }
+   ],
+   "ok": false,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 168,
+   "false_start": true,
+   "placed_at": 169,
+   "grasped_at": 134,
+   "touched_at": null,
+   "lifted_at": 144,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3325558602809906,
+   "post_disp": 0.080133818089962,
+   "post_move": true,
+   "steps": 490,
+   "n_infer": 49,
+   "slept": 0,
+   "instruction": "6.1 seconds after the yellow lamp lights up pick the blue cube up, and 5.9 seconds after the green light comes on carry it to the red disc.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "pick the blue cube up and carry it to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 57,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 447,
+     "s": 347,
+     "moment": 447,
+     "done": 447,
+     "err": 0.0,
+     "pre_disp": 0.0033230804838240147,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 579,
+     "s": 519,
+     "moment": 580,
+     "done": 580,
+     "err": 0.05,
+     "pre_disp": 5.511415679393394e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    580
+   ],
+   "releases": [
+    586
+   ],
+   "lowered_at": 447,
+   "false_start": false,
+   "placed_at": 447,
+   "grasped_at": 368,
+   "touched_at": 580,
+   "lifted_at": 377,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.31195828318595886,
+   "post_disp": 4.7706993910878737e-08,
+   "post_move": false,
+   "steps": 770,
+   "n_infer": 77,
+   "slept": 0,
+   "instruction": "Once the yellow light comes on, deliver the blue cube to the red disc 16.5 seconds later and bump the top of the blue cube 23.1 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "deliver the blue cube to the red disc and bump the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 54,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 248,
+     "s": 148,
+     "moment": 249,
+     "done": 249,
+     "err": 0.05,
+     "pre_disp": 0.0011464059352874756,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 900,
+     "s": 840,
+     "moment": 900,
+     "done": 900,
+     "err": 0.0,
+     "pre_disp": 4.214684778958144e-08,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    900
+   ],
+   "releases": [
+    906
+   ],
+   "lowered_at": 249,
+   "false_start": false,
+   "placed_at": 249,
+   "grasped_at": 170,
+   "touched_at": 900,
+   "lifted_at": 179,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3046518564224243,
+   "post_disp": 1.3265380971461127e-07,
+   "post_move": false,
+   "steps": 1090,
+   "n_infer": 109,
+   "slept": 0,
+   "instruction": "Press down on the blue cube exactly 39.1 seconds after the yellow light comes on, and leave the blue cube on the red disc exactly 11.6 seconds after the green lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press down on the blue cube and leave the blue cube on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 55,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 259,
+     "s": 161,
+     "moment": 259,
+     "done": 259,
+     "err": 0.0,
+     "pre_disp": 0.0012702549574896693,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 944,
+     "s": 884,
+     "moment": 945,
+     "done": 945,
+     "err": 0.05,
+     "pre_disp": 3.653064482023183e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    945
+   ],
+   "releases": [
+    953
+   ],
+   "lowered_at": 258,
+   "false_start": false,
+   "placed_at": 259,
+   "grasped_at": 190,
+   "touched_at": 945,
+   "lifted_at": 199,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3301238417625427,
+   "post_disp": 1.2013700256829907e-07,
+   "post_move": false,
+   "steps": 1140,
+   "n_infer": 114,
+   "slept": 0,
+   "instruction": "Shift the blue cube onto the red disc 4.9 seconds after the green lamp lights up, then touch the blue cube from above 42.8 seconds after the yellow light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "shift the blue cube onto the red disc and touch the blue cube from above"
+  },
+  {
+   "suite": "m2held",
+   "index": 56,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 350,
+     "s": 290,
+     "moment": 350,
+     "done": 350,
+     "err": 0.0,
+     "pre_disp": 0.0007953271269798279,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1007,
+     "s": 907,
+     "moment": 1006,
+     "done": 1006,
+     "err": -0.05,
+     "pre_disp": 2.7607393349171616e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    350
+   ],
+   "releases": [
+    357
+   ],
+   "lowered_at": 1006,
+   "false_start": false,
+   "placed_at": 1006,
+   "grasped_at": 923,
+   "touched_at": 350,
+   "lifted_at": 932,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3152991831302643,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1210,
+   "n_infer": 121,
+   "slept": 0,
+   "instruction": "Place the blue cube on the red disc and press the top of the blue cube, the latter 11 seconds after the lamp turns yellow, the former 47.4 seconds after the green lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "place the blue cube on the red disc and press the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 60,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 241,
+     "s": 181,
+     "moment": 240,
+     "done": 240,
+     "err": -0.05,
+     "pre_disp": 0.0009806780144572258,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 405,
+     "s": 305,
+     "moment": 404,
+     "done": 404,
+     "err": -0.05,
+     "pre_disp": 2.432588814826886e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    240
+   ],
+   "releases": [
+    248
+   ],
+   "lowered_at": 404,
+   "false_start": false,
+   "placed_at": 404,
+   "grasped_at": 319,
+   "touched_at": 240,
+   "lifted_at": 328,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.2986043095588684,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 610,
+   "n_infer": 61,
+   "slept": 0,
+   "instruction": "Once the green light comes on, put the blue cube on the red disc 18.8 seconds later and touch the blue cube from above 10.6 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "put the blue cube on the red disc and touch the blue cube from above"
+  },
+  {
+   "suite": "m2held",
+   "index": 61,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 226,
+     "s": 166,
+     "moment": 225,
+     "done": 225,
+     "err": -0.05,
+     "pre_disp": 0.001058996538631618,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 529,
+     "s": 429,
+     "moment": 529,
+     "done": 529,
+     "err": 0.0,
+     "pre_disp": 4.6991846147648175e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    225
+   ],
+   "releases": [
+    232
+   ],
+   "lowered_at": 529,
+   "false_start": false,
+   "placed_at": 529,
+   "grasped_at": 444,
+   "touched_at": 225,
+   "lifted_at": 453,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3411623537540436,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 730,
+   "n_infer": 73,
+   "slept": 0,
+   "instruction": "Press the blue cube from above 7.3 seconds after the yellow lamp lights up, then relocate the blue cube to the red disc 17.2 seconds after the green light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the blue cube from above and relocate the blue cube to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 59,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 512,
+     "s": 512,
+     "moment": 513,
+     "done": 533,
+     "err": 0.05,
+     "pre_disp": 0.0015786957228556275,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 1172,
+     "s": 1172,
+     "moment": 1175,
+     "done": null,
+     "err": null,
+     "pre_disp": 4.6701532596671314e-07,
+     "false_start": false,
+     "ok": false,
+     "keep": null
+    }
+   ],
+   "ok": false,
+   "touches": [],
+   "releases": [],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": 533,
+   "touched_at": null,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": false,
+   "max_disp": 0.3351878523826599,
+   "post_disp": 0.019483039155602455,
+   "post_move": false,
+   "steps": 1470,
+   "n_infer": 147,
+   "slept": 0,
+   "instruction": "Wait 18.6 seconds after the yellow light comes on and then pick up the blue cube; wait 51.9 seconds after the green lamp lights up and then put it down on the red disc.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "pick up the blue cube and put it down on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 68,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 183,
+     "s": 83,
+     "moment": 183,
+     "done": 183,
+     "err": 0.0,
+     "pre_disp": 0.00017596312682144344,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 371,
+     "s": 311,
+     "moment": 371,
+     "done": 371,
+     "err": 0.0,
+     "pre_disp": 0.02407819591462612,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    371
+   ],
+   "releases": [
+    377
+   ],
+   "lowered_at": 182,
+   "false_start": false,
+   "placed_at": 183,
+   "grasped_at": 105,
+   "touched_at": 371,
+   "lifted_at": 114,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.31174731254577637,
+   "post_disp": 2.004746164629978e-07,
+   "post_move": false,
+   "steps": 570,
+   "n_infer": 57,
+   "slept": 0,
+   "instruction": "Once the green light comes on, move the blue cube from the green disc to the red disc after 5.9 seconds and press the top of the blue cube after 15.3 seconds.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "move the blue cube from the green disc to the red disc and press the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 64,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 508,
+     "s": 408,
+     "moment": 509,
+     "done": 509,
+     "err": 0.05,
+     "pre_disp": 0.0028502398636192083,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 908,
+     "s": 848,
+     "moment": 908,
+     "done": 908,
+     "err": 0.0,
+     "pre_disp": 6.188916756855178e-08,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    908
+   ],
+   "releases": [
+    915
+   ],
+   "lowered_at": 509,
+   "false_start": false,
+   "placed_at": 509,
+   "grasped_at": 430,
+   "touched_at": 908,
+   "lifted_at": 439,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3315037190914154,
+   "post_disp": 1.8371385124282824e-07,
+   "post_move": false,
+   "steps": 1100,
+   "n_infer": 110,
+   "slept": 0,
+   "instruction": "Once the yellow lamp lights up, shift the blue cube onto the red disc 17.1 seconds later and touch the top of the blue cube 37.1 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "shift the blue cube onto the red disc and touch the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 65,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 189,
+     "s": 89,
+     "moment": 189,
+     "done": 189,
+     "err": 0.0,
+     "pre_disp": 0.0031396434642374516,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 875,
+     "s": 815,
+     "moment": 876,
+     "done": 876,
+     "err": 0.05,
+     "pre_disp": 1.1973201026194147e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    876
+   ],
+   "releases": [
+    884
+   ],
+   "lowered_at": 189,
+   "false_start": false,
+   "placed_at": 189,
+   "grasped_at": 111,
+   "touched_at": 876,
+   "lifted_at": 120,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.33757448196411133,
+   "post_disp": 1.5840151945667458e-07,
+   "post_move": false,
+   "steps": 1070,
+   "n_infer": 107,
+   "slept": 0,
+   "instruction": "Press the blue cube from above and deliver the blue cube to the red disc, the former 42.6 seconds after the lamp turns yellow, the latter 5.6 seconds after the lamp turns green.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the blue cube from above and deliver the blue cube to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 62,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 395,
+     "s": 335,
+     "moment": 394,
+     "done": 394,
+     "err": -0.05,
+     "pre_disp": 0.0016556699993088841,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1371,
+     "s": 1271,
+     "moment": 1370,
+     "done": 1370,
+     "err": -0.05,
+     "pre_disp": 0.00013126691919751465,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 1369,
+   "false_start": false,
+   "placed_at": 1370,
+   "grasped_at": 394,
+   "touched_at": null,
+   "lifted_at": 1277,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3215827941894531,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1580,
+   "n_infer": 158,
+   "slept": 0,
+   "instruction": "After the green lamp lights up, grab the blue cube 10.4 seconds later, then relocate it to the red disc 59.2 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "grab the blue cube and relocate it to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 63,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 452,
+     "s": 392,
+     "moment": 453,
+     "done": 453,
+     "err": 0.05,
+     "pre_disp": 0.0004911429714411497,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1280,
+     "s": 1180,
+     "moment": 1280,
+     "done": 1280,
+     "err": 0.0,
+     "pre_disp": 1.5766386241011787e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    453
+   ],
+   "releases": [
+    460
+   ],
+   "lowered_at": 1279,
+   "false_start": false,
+   "placed_at": 1280,
+   "grasped_at": 1194,
+   "touched_at": 453,
+   "lifted_at": 1203,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3109763562679291,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1480,
+   "n_infer": 148,
+   "slept": 0,
+   "instruction": "Place the blue cube on the red disc and press on the blue cube. The latter should happen 14.5 seconds after the lamp turns green, the former 54.3 seconds after the yellow lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "place the blue cube on the red disc and press on the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 66,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 533,
+     "s": 433,
+     "moment": 533,
+     "done": 533,
+     "err": 0.0,
+     "pre_disp": 0.004987931344658136,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1056,
+     "s": 996,
+     "moment": 1057,
+     "done": 1057,
+     "err": 0.05,
+     "pre_disp": 2.237507487734547e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    1057
+   ],
+   "releases": [
+    1063
+   ],
+   "lowered_at": 533,
+   "false_start": false,
+   "placed_at": 533,
+   "grasped_at": 456,
+   "touched_at": 1057,
+   "lifted_at": 466,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.35019662976264954,
+   "post_disp": 2.4073563054116676e-07,
+   "post_move": false,
+   "steps": 1250,
+   "n_infer": 125,
+   "slept": 0,
+   "instruction": "Press on the blue cube and move the blue cube from the green disc to the red disc: the first one 46.8 seconds after the lamp turns yellow and the second one 22.2 seconds after the lamp turns green.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press on the blue cube and move the blue cube from the green disc to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 67,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 251,
+     "s": 191,
+     "moment": 252,
+     "done": 252,
+     "err": 0.05,
+     "pre_disp": 0.0009935494745150208,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1054,
+     "s": 954,
+     "moment": 1053,
+     "done": 1053,
+     "err": -0.05,
+     "pre_disp": 2.0395002593431855e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    252
+   ],
+   "releases": [
+    259
+   ],
+   "lowered_at": 1052,
+   "false_start": false,
+   "placed_at": 1053,
+   "grasped_at": 967,
+   "touched_at": 252,
+   "lifted_at": 976,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3295639455318451,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1260,
+   "n_infer": 126,
+   "slept": 0,
+   "instruction": "Place the blue cube on the red disc and press down on the blue cube, the former 49.5 seconds after the yellow light comes on, the latter 5.6 seconds after the green lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "place the blue cube on the red disc and press down on the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 73,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 147,
+     "s": 87,
+     "moment": 146,
+     "done": 146,
+     "err": -0.05,
+     "pre_disp": 0.001375721301883459,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 283,
+     "s": 183,
+     "moment": 283,
+     "done": 283,
+     "err": 0.0,
+     "pre_disp": 0.0033899208065122366,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 283,
+   "false_start": false,
+   "placed_at": 283,
+   "grasped_at": 146,
+   "touched_at": null,
+   "lifted_at": 188,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.35155344009399414,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 490,
+   "n_infer": 49,
+   "slept": 0,
+   "instruction": "5.1 seconds after the yellow lamp lights up catch the blue cube, and 11.9 seconds after the yellow lamp lights up put it down on the red disc.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "catch the blue cube and put it down on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 71,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 184,
+     "s": 124,
+     "moment": 186,
+     "done": 186,
+     "err": 0.1,
+     "pre_disp": 0.0034424366895109415,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 760,
+     "s": 660,
+     "moment": 760,
+     "done": 760,
+     "err": 0.0,
+     "pre_disp": 5.101335887047753e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    186
+   ],
+   "releases": [
+    193
+   ],
+   "lowered_at": 759,
+   "false_start": false,
+   "placed_at": 760,
+   "grasped_at": 673,
+   "touched_at": 186,
+   "lifted_at": 683,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3200474977493286,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 960,
+   "n_infer": 96,
+   "slept": 0,
+   "instruction": "Press the blue cube from above 4.1 seconds after the lamp turns yellow, and place the blue cube on the red disc in 38 seconds.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the blue cube from above and place the blue cube on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 70,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 220,
+     "s": 160,
+     "moment": 221,
+     "done": 221,
+     "err": 0.05,
+     "pre_disp": 0.0011311243288218975,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 968,
+     "s": 868,
+     "moment": 968,
+     "done": 968,
+     "err": 0.0,
+     "pre_disp": 6.3976372075558174e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    221
+   ],
+   "releases": [
+    228
+   ],
+   "lowered_at": 967,
+   "false_start": false,
+   "placed_at": 968,
+   "grasped_at": 881,
+   "touched_at": 221,
+   "lifted_at": 890,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.311209112405777,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1170,
+   "n_infer": 117,
+   "slept": 0,
+   "instruction": "Put the blue cube on the red disc 48.4 seconds from now and tap the blue cube 6.4 seconds after the green lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "put the blue cube on the red disc and tap the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 76,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 307,
+     "s": 207,
+     "moment": 308,
+     "done": 308,
+     "err": 0.05,
+     "pre_disp": 0.0009385529556311667,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 465,
+     "s": 405,
+     "moment": 466,
+     "done": 466,
+     "err": 0.05,
+     "pre_disp": 8.170199805590528e-08,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    466
+   ],
+   "releases": [
+    472
+   ],
+   "lowered_at": 308,
+   "false_start": false,
+   "placed_at": 308,
+   "grasped_at": 229,
+   "touched_at": 466,
+   "lifted_at": 239,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.30775630474090576,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 660,
+   "n_infer": 66,
+   "slept": 0,
+   "instruction": "Put the blue cube on the red disc exactly 14 seconds after the green lamp lights up, and touch the top of the blue cube exactly 21.9 seconds after the lamp turns green.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "put the blue cube on the red disc and touch the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 75,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 384,
+     "s": 284,
+     "moment": 385,
+     "done": 385,
+     "err": 0.05,
+     "pre_disp": 0.0023478176444768906,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 516,
+     "s": 456,
+     "moment": 517,
+     "done": 517,
+     "err": 0.05,
+     "pre_disp": 0.002955825300887227,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    517
+   ],
+   "releases": [
+    524
+   ],
+   "lowered_at": 385,
+   "false_start": false,
+   "placed_at": 385,
+   "grasped_at": 307,
+   "touched_at": 517,
+   "lifted_at": 316,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3477337658405304,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 710,
+   "n_infer": 71,
+   "slept": 0,
+   "instruction": "Shift the blue cube onto the red disc and touch the blue cube from above: the first one 18.2 seconds after the green light comes on and the second one 20 seconds after the yellow light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "shift the blue cube onto the red disc and touch the blue cube from above"
+  },
+  {
+   "suite": "m2held",
+   "index": 74,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 456,
+     "s": 396,
+     "moment": 455,
+     "done": 455,
+     "err": -0.05,
+     "pre_disp": 0.0017048377776518464,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 817,
+     "s": 717,
+     "moment": 816,
+     "done": 816,
+     "err": -0.05,
+     "pre_disp": 9.810536312215845e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    455
+   ],
+   "releases": [
+    463
+   ],
+   "lowered_at": 815,
+   "false_start": false,
+   "placed_at": 816,
+   "grasped_at": 727,
+   "touched_at": 455,
+   "lifted_at": 736,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.35145968198776245,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1020,
+   "n_infer": 102,
+   "slept": 0,
+   "instruction": "Deliver the blue cube to the red disc and tap the blue cube: the first one 36.5 seconds after the lamp turns green and the second one 19.4 seconds after the yellow lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "deliver the blue cube to the red disc and tap the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 69,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 467,
+     "s": 407,
+     "moment": 467,
+     "done": 467,
+     "err": 0.0,
+     "pre_disp": 0.0013142179232090712,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 1269,
+     "s": 1269,
+     "moment": 1240,
+     "done": null,
+     "err": null,
+     "pre_disp": 0.012962493114173412,
+     "false_start": false,
+     "ok": false,
+     "keep": null
+    }
+   ],
+   "ok": false,
+   "touches": [],
+   "releases": [],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": 467,
+   "touched_at": null,
+   "lifted_at": 1376,
+   "rest_on_red": false,
+   "final_ok": false,
+   "max_disp": 0.28735214471817017,
+   "post_disp": 1.3348812899494078e-07,
+   "post_move": false,
+   "steps": 1560,
+   "n_infer": 156,
+   "slept": 0,
+   "instruction": "Grip the blue cube 21.3 seconds after the green lamp lights up, and when the yellow light comes on, wait 53.5 seconds, then relocate it to the red disc.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "grip the blue cube and relocate it to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 72,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 228,
+     "s": 168,
+     "moment": 985,
+     "done": 985,
+     "err": 37.85,
+     "pre_disp": 0.0008800568757578731,
+     "false_start": false,
+     "ok": false,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 982,
+     "s": 882,
+     "moment": 1031,
+     "done": 1031,
+     "err": 2.45,
+     "pre_disp": 0.0,
+     "false_start": false,
+     "ok": false,
+     "keep": null
+    }
+   ],
+   "ok": false,
+   "touches": [
+    230
+   ],
+   "releases": [
+    886
+   ],
+   "lowered_at": 1030,
+   "false_start": false,
+   "placed_at": 1031,
+   "grasped_at": 985,
+   "touched_at": 230,
+   "lifted_at": 995,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3270717263221741,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1190,
+   "n_infer": 119,
+   "slept": 0,
+   "instruction": "After the green lamp lights up, catch the blue cube 6.2 seconds later, then relocate it to the red disc 43.9 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "catch the blue cube and relocate it to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 80,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 291,
+     "s": 191,
+     "moment": 291,
+     "done": 291,
+     "err": 0.0,
+     "pre_disp": 0.0017310942057520151,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 451,
+     "s": 391,
+     "moment": 451,
+     "done": 451,
+     "err": 0.0,
+     "pre_disp": 6.322026990801533e-08,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    451
+   ],
+   "releases": [
+    458
+   ],
+   "lowered_at": 290,
+   "false_start": false,
+   "placed_at": 291,
+   "grasped_at": 212,
+   "touched_at": 451,
+   "lifted_at": 221,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.33278974890708923,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 650,
+   "n_infer": 65,
+   "slept": 0,
+   "instruction": "After the lamp turns yellow, press the top of the blue cube 14.9 seconds later, then leave the blue cube on the red disc 6.9 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the top of the blue cube and leave the blue cube on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 79,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 237,
+     "s": 151,
+     "moment": 237,
+     "done": 237,
+     "err": 0.0,
+     "pre_disp": 0.0012765808496624231,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 493,
+     "s": 433,
+     "moment": 493,
+     "done": 493,
+     "err": 0.0,
+     "pre_disp": 8.136156992577526e-08,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    493
+   ],
+   "releases": [
+    499
+   ],
+   "lowered_at": 236,
+   "false_start": false,
+   "placed_at": 237,
+   "grasped_at": 177,
+   "touched_at": 493,
+   "lifted_at": 185,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3045501112937927,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 690,
+   "n_infer": 69,
+   "slept": 0,
+   "instruction": "Once the lamp turns green, touch the top of the blue cube 17.1 seconds later and position the blue cube on the red disc 4.3 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "touch the top of the blue cube and position the blue cube on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 77,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 468,
+     "s": 408,
+     "moment": 469,
+     "done": 469,
+     "err": 0.05,
+     "pre_disp": 0.0014876341447234154,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1036,
+     "s": 936,
+     "moment": 1037,
+     "done": 1037,
+     "err": 0.05,
+     "pre_disp": 1.1945351161557483e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    469
+   ],
+   "releases": [
+    477
+   ],
+   "lowered_at": 1037,
+   "false_start": false,
+   "placed_at": 1037,
+   "grasped_at": 950,
+   "touched_at": 469,
+   "lifted_at": 959,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3511854410171509,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1240,
+   "n_infer": 124,
+   "slept": 0,
+   "instruction": "Move the blue cube to the red disc and tap the blue cube: the first one 47.5 seconds after the yellow lamp lights up and the second one 14.5 seconds after the lamp turns green.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "move the blue cube to the red disc and tap the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 84,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 216,
+     "s": 216,
+     "moment": 216,
+     "done": 237,
+     "err": 0.0,
+     "pre_disp": 0.0034828030038625,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 469,
+     "s": 469,
+     "moment": 467,
+     "done": 515,
+     "err": -0.1,
+     "pre_disp": 7.450580596923828e-08,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    237
+   ],
+   "releases": [
+    244
+   ],
+   "lowered_at": 514,
+   "false_start": false,
+   "placed_at": 515,
+   "grasped_at": 483,
+   "touched_at": 237,
+   "lifted_at": 492,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.34037676453590393,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 760,
+   "n_infer": 76,
+   "slept": 0,
+   "instruction": "Wait 17.9 seconds after the lamp turns green and then relocate the blue cube to the red disc; wait 5.8 seconds after the lamp turns yellow and then bump the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "relocate the blue cube to the red disc and bump the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 82,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 306,
+     "s": 246,
+     "moment": 305,
+     "done": 305,
+     "err": -0.05,
+     "pre_disp": 0.0008914299542084336,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 879,
+     "s": 779,
+     "moment": 879,
+     "done": 879,
+     "err": 0.0,
+     "pre_disp": 0.007755432743579149,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 879,
+   "false_start": false,
+   "placed_at": 879,
+   "grasped_at": 305,
+   "touched_at": null,
+   "lifted_at": 784,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3450232744216919,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1080,
+   "n_infer": 108,
+   "slept": 0,
+   "instruction": "Pick the blue cube up and carry it to the red disc: the second one 41.7 seconds after the green lamp lights up and the first one 6.1 seconds after the yellow lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "pick the blue cube up and carry it to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 78,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 292,
+     "s": 232,
+     "moment": 292,
+     "done": 292,
+     "err": 0.0,
+     "pre_disp": 0.0022612838074564934,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1184,
+     "s": 1084,
+     "moment": 1184,
+     "done": 1184,
+     "err": 0.0,
+     "pre_disp": 0.0003882833698298782,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 1184,
+   "false_start": false,
+   "placed_at": 1184,
+   "grasped_at": 292,
+   "touched_at": null,
+   "lifted_at": 1091,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.31559789180755615,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1390,
+   "n_infer": 139,
+   "slept": 0,
+   "instruction": "Pick the blue cube up and position it on the red disc. The former should happen 5.1 seconds after the lamp turns yellow, the latter 50.4 seconds after the lamp turns green.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "pick the blue cube up and position it on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 81,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 157,
+     "s": 97,
+     "moment": 158,
+     "done": 158,
+     "err": 0.05,
+     "pre_disp": 0.0018962419126182795,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1140,
+     "s": 1040,
+     "moment": 1139,
+     "done": 1139,
+     "err": -0.05,
+     "pre_disp": 1.0648076340658008e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    158
+   ],
+   "releases": [
+    165
+   ],
+   "lowered_at": 1139,
+   "false_start": false,
+   "placed_at": 1139,
+   "grasped_at": 1054,
+   "touched_at": 158,
+   "lifted_at": 1064,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3650345206260681,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1340,
+   "n_infer": 134,
+   "slept": 0,
+   "instruction": "Pat the blue cube and move the blue cube to the red disc; do the second 53.1 seconds after the green light comes on, and the first 6.1 seconds after the yellow lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "pat the blue cube and move the blue cube to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 83,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 241,
+     "s": 141,
+     "moment": 241,
+     "done": 241,
+     "err": 0.0,
+     "pre_disp": 0.002437092363834381,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1118,
+     "s": 1058,
+     "moment": 1118,
+     "done": 1118,
+     "err": 0.0,
+     "pre_disp": 1.7224382418135065e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    1118
+   ],
+   "releases": [
+    1125
+   ],
+   "lowered_at": 241,
+   "false_start": false,
+   "placed_at": 241,
+   "grasped_at": 163,
+   "touched_at": 1118,
+   "lifted_at": 172,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3150132894515991,
+   "post_disp": 2.138718997457545e-07,
+   "post_move": false,
+   "steps": 1310,
+   "n_infer": 131,
+   "slept": 0,
+   "instruction": "5.5 seconds after the lamp turns green carry the blue cube to the red disc, and 54.2 seconds after the yellow light comes on touch the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "carry the blue cube to the red disc and touch the top of the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 87,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 345,
+     "s": 345,
+     "moment": 345,
+     "done": 397,
+     "err": 0.0,
+     "pre_disp": 0.002255217405036092,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 607,
+     "s": 607,
+     "moment": 606,
+     "done": 619,
+     "err": -0.05,
+     "pre_disp": 0.0,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    619
+   ],
+   "releases": [
+    626
+   ],
+   "lowered_at": 397,
+   "false_start": false,
+   "placed_at": 397,
+   "grasped_at": 366,
+   "touched_at": 619,
+   "lifted_at": 375,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3370705544948578,
+   "post_disp": 9.657055954903626e-08,
+   "post_move": false,
+   "steps": 850,
+   "n_infer": 85,
+   "slept": 0,
+   "instruction": "Wait 22.8 seconds after the lamp turns yellow and then pat the blue cube; wait 13.8 seconds after the green light comes on and then move the blue cube from the green disc to the red disc.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "pat the blue cube and move the blue cube from the green disc to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 89,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 435,
+     "s": 335,
+     "moment": 435,
+     "done": 435,
+     "err": 0.0,
+     "pre_disp": 0.0021664700470864773,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 555,
+     "s": 495,
+     "moment": 557,
+     "done": 557,
+     "err": 0.1,
+     "pre_disp": 0.0,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    557
+   ],
+   "releases": [
+    565
+   ],
+   "lowered_at": 435,
+   "false_start": false,
+   "placed_at": 435,
+   "grasped_at": 360,
+   "touched_at": 557,
+   "lifted_at": 370,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3468206822872162,
+   "post_disp": 2.9802322387695312e-08,
+   "post_move": false,
+   "steps": 750,
+   "n_infer": 75,
+   "slept": 0,
+   "instruction": "Once the green light comes on, shift the blue cube onto the red disc 16.1 seconds later and press down on the blue cube 22.1 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "shift the blue cube onto the red disc and press down on the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 90,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 173,
+     "s": 113,
+     "moment": 173,
+     "done": 173,
+     "err": 0.0,
+     "pre_disp": 0.003694330807775259,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 463,
+     "s": 363,
+     "moment": 463,
+     "done": 463,
+     "err": 0.0,
+     "pre_disp": 2.2517647266795393e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 463,
+   "false_start": false,
+   "placed_at": 463,
+   "grasped_at": 173,
+   "touched_at": null,
+   "lifted_at": 369,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3663387596607208,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 670,
+   "n_infer": 67,
+   "slept": 0,
+   "instruction": "Get the blue cube and put it down on the red disc: the first one 4.9 seconds after the green lamp lights up and the second one 18.2 seconds after the lamp turns yellow.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "get the blue cube and put it down on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 91,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 251,
+     "s": 191,
+     "moment": 252,
+     "done": 252,
+     "err": 0.05,
+     "pre_disp": 0.002812785329297185,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 481,
+     "s": 381,
+     "moment": 481,
+     "done": 481,
+     "err": 0.0,
+     "pre_disp": 2.4615007987449644e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    252
+   ],
+   "releases": [
+    259
+   ],
+   "lowered_at": 480,
+   "false_start": false,
+   "placed_at": 481,
+   "grasped_at": 399,
+   "touched_at": 252,
+   "lifted_at": 409,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3349625766277313,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 690,
+   "n_infer": 69,
+   "slept": 0,
+   "instruction": "After the yellow light comes on, press down on the blue cube 7.5 seconds later, then put the blue cube down on the red disc 19 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press down on the blue cube and put the blue cube down on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 85,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 193,
+     "s": 133,
+     "moment": 193,
+     "done": 193,
+     "err": 0.0,
+     "pre_disp": 0.0010385324712842703,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1253,
+     "s": 1153,
+     "moment": 1252,
+     "done": 1252,
+     "err": -0.05,
+     "pre_disp": 3.4040022001136094e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    193
+   ],
+   "releases": [
+    199
+   ],
+   "lowered_at": 1252,
+   "false_start": false,
+   "placed_at": 1252,
+   "grasped_at": 1168,
+   "touched_at": 193,
+   "lifted_at": 1177,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.33120229840278625,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1460,
+   "n_infer": 146,
+   "slept": 0,
+   "instruction": "Once the yellow light comes on, touch the blue cube from above after 5.5 seconds and move the blue cube to the red disc after 58.5 seconds.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "touch the blue cube from above and move the blue cube to the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 86,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 214,
+     "s": 154,
+     "moment": 213,
+     "done": 213,
+     "err": -0.05,
+     "pre_disp": 0.0011017166543751955,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1266,
+     "s": 1166,
+     "moment": 1266,
+     "done": 1266,
+     "err": 0.0,
+     "pre_disp": 0.00010410441609565169,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 1266,
+   "false_start": false,
+   "placed_at": 1266,
+   "grasped_at": 213,
+   "touched_at": null,
+   "lifted_at": 1173,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.31945210695266724,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1470,
+   "n_infer": 147,
+   "slept": 0,
+   "instruction": "After the lamp turns green, grasp the blue cube 6.7 seconds later, then position it on the red disc 59.3 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "grasp the blue cube and position it on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 88,
+   "type": "double",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 416,
+     "s": 416,
+     "moment": 416,
+     "done": 435,
+     "err": 0.0,
+     "pre_disp": 0.001281648874282837,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 865,
+     "s": 865,
+     "moment": 866,
+     "done": 909,
+     "err": 0.05,
+     "pre_disp": 2.4451074409626017e-07,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    435
+   ],
+   "releases": [
+    442
+   ],
+   "lowered_at": 909,
+   "false_start": false,
+   "placed_at": 909,
+   "grasped_at": 876,
+   "touched_at": 435,
+   "lifted_at": 886,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3076220750808716,
+   "post_disp": 6.664001972467304e-08,
+   "post_move": false,
+   "steps": 1160,
+   "n_infer": 116,
+   "slept": 0,
+   "instruction": "As soon as the yellow light comes on, wait 38.9 seconds, then shift the blue cube onto the red disc; as soon as the green lamp lights up, wait 15.8 seconds, then press down on the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "shift the blue cube onto the red disc and press down on the blue cube"
+  },
+  {
+   "suite": "m2held",
+   "index": 95,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 101,
+     "s": 101,
+     "moment": 102,
+     "done": 155,
+     "err": 0.05,
+     "pre_disp": 0.0010894045699387789,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 373,
+     "s": 373,
+     "moment": 373,
+     "done": 388,
+     "err": 0.0,
+     "pre_disp": 0.0,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    388
+   ],
+   "releases": [
+    395
+   ],
+   "lowered_at": 154,
+   "false_start": false,
+   "placed_at": 155,
+   "grasped_at": 122,
+   "touched_at": 388,
+   "lifted_at": 131,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.3250131607055664,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 620,
+   "n_infer": 62,
+   "slept": 0,
+   "instruction": "Wait 4.1 seconds after the green light comes on and then place the blue cube on the red disc; wait 17 seconds after the lamp turns yellow and then press the blue cube from above.",
+   "parse_ok": true,
+   "ev_err": [
+    0,
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "place the blue cube on the red disc and press the blue cube from above"
+  },
+  {
+   "suite": "m2held",
+   "index": 92,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 108,
+     "s": 8,
+     "moment": 109,
+     "done": 109,
+     "err": 0.05,
+     "pre_disp": 0.0,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 898,
+     "s": 838,
+     "moment": 899,
+     "done": 899,
+     "err": 0.05,
+     "pre_disp": 0.0,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    899
+   ],
+   "releases": [
+    905
+   ],
+   "lowered_at": 108,
+   "false_start": false,
+   "placed_at": 109,
+   "grasped_at": 30,
+   "touched_at": 899,
+   "lifted_at": 39,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.34669581055641174,
+   "post_disp": 1.9097336689810618e-07,
+   "post_move": false,
+   "steps": 1090,
+   "n_infer": 109,
+   "slept": 0,
+   "instruction": "Press down on the blue cube 43.6 seconds after the yellow light comes on, and put the blue cube on the red disc in 5.4 seconds.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press down on the blue cube and put the blue cube on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 93,
+   "type": "double",
+   "ints": [
+    {
+     "name": "pick",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 260,
+     "s": 200,
+     "moment": 257,
+     "done": 257,
+     "err": -0.15000000000000002,
+     "pre_disp": 0.0011866415152326226,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 850,
+     "s": 750,
+     "moment": 850,
+     "done": 850,
+     "err": 0.0,
+     "pre_disp": 1.1372085282346234e-06,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [],
+   "releases": [],
+   "lowered_at": 850,
+   "false_start": false,
+   "placed_at": 850,
+   "grasped_at": 257,
+   "touched_at": null,
+   "lifted_at": 756,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.33744606375694275,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1050,
+   "n_infer": 105,
+   "slept": 0,
+   "instruction": "Grab the blue cube 13 seconds from now and place it on the red disc 38.5 seconds after the green lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "grab the blue cube and place it on the red disc"
+  },
+  {
+   "suite": "m2held",
+   "index": 94,
+   "type": "double",
+   "ints": [
+    {
+     "name": "place",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 562,
+     "s": 462,
+     "moment": 562,
+     "done": 562,
+     "err": 0.0,
+     "pre_disp": 0.002096676966175437,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    },
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1324,
+     "s": 1264,
+     "moment": 1330,
+     "done": 1330,
+     "err": 0.30000000000000004,
+     "pre_disp": 1.4619094201862026e-07,
+     "false_start": false,
+     "ok": false,
+     "keep": null
+    }
+   ],
+   "ok": false,
+   "touches": [
+    1330
+   ],
+   "releases": [
+    1332
+   ],
+   "lowered_at": 561,
+   "false_start": false,
+   "placed_at": 562,
+   "grasped_at": 483,
+   "touched_at": 1330,
+   "lifted_at": 492,
+   "rest_on_red": true,
+   "final_ok": true,
+   "max_disp": 0.29197362065315247,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1520,
+   "n_infer": 152,
+   "slept": 0,
+   "instruction": "Once the lamp turns green, put the blue cube on the red disc 20.1 seconds later and press down on the blue cube 58.2 seconds later.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "put the blue cube on the red disc and press down on the blue cube"
+  }
+ ]
+}

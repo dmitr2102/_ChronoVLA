@@ -1,0 +1,4609 @@
+{
+ "name": "plan3_c2",
+ "split": "test5",
+ "n": 1000,
+ "train_args": {
+  "cmd": "test",
+  "name": "plan3_c2",
+  "steps": 4000,
+  "batch": 64,
+  "lr": 0.0005,
+  "n": 1000,
+  "qmode": "wide",
+  "seed": 0,
+  "split": "test5",
+  "tag": "plan3_c2",
+  "refmix": 0.0,
+  "aug": 0.0,
+  "robot_acts": 0,
+  "compose": 0.0,
+  "aug3": 0,
+  "hold": 0
+ },
+ "metrics": {
+  "hold": {
+   "all": {
+    "count": 1000,
+    "full": 0.665,
+    "bind": 0.965,
+    "n": 1.0,
+    "act": 0.839,
+    "asp": 0.981,
+    "num": 0.999,
+    "anchor": 0.942,
+    "color": 0.966,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.713,
+    "order": 0.868,
+    "hold": 0.849
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 1000,
+    "full": 0.665,
+    "bind": 0.965,
+    "n": 1.0,
+    "act": 0.839,
+    "asp": 0.981,
+    "num": 0.999,
+    "anchor": 0.942,
+    "color": 0.966,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.713,
+    "order": 0.868,
+    "hold": 0.849
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 132,
+    "full": 0.8409,
+    "bind": 0.9924,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 0.9924,
+    "anchor": 0.9924,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.8485,
+    "order": 0.0,
+    "hold": 1.0
+   },
+   "start_untimed": {
+    "count": 457,
+    "full": 0.6696,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.7549,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.6696,
+    "order": 1.0,
+    "hold": 0.8621
+   },
+   "start_now": {
+    "count": 200,
+    "full": 0.61,
+    "bind": 0.835,
+    "n": 1.0,
+    "act": 0.93,
+    "asp": 0.935,
+    "num": 1.0,
+    "anchor": 0.835,
+    "color": 0.835,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.795,
+    "order": 1.0,
+    "hold": 0.825
+   },
+   "start_lamp": {
+    "count": 194,
+    "full": 0.5979,
+    "bind": 0.9948,
+    "n": 1.0,
+    "act": 0.8196,
+    "asp": 0.9948,
+    "num": 1.0,
+    "anchor": 0.8814,
+    "color": 0.9948,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.6392,
+    "order": 1.0,
+    "hold": 0.8144
+   },
+   "start_cross": {
+    "count": 149,
+    "full": 0.8121,
+    "bind": 0.9933,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 0.9664,
+    "num": 0.9933,
+    "anchor": 0.9866,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.8322,
+    "order": 0.1141,
+    "hold": 0.8859
+   },
+   "by_tpl": {
+    "[after {E}, pause for {Q}; next,] {A} [for a period of {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[after {E}, pause for {Q}; next,] {A} [for a total of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[after {E}, pause for {Q}; next,] {A} [for the next {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[after {E}, pause for {Q}; next,] {A} [throughout the following {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[after {E}, pause for {Q}; next,] {A} then {H} [for the next {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[after {E}, pause for {Q}; next,] {A} then {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[after {E}, pause for {Q}; next,] {A}, after that {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[after {E}, pause for {Q}; next,] {A}, after that {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[after {E}, pause for {Q}; next,] {A}, after that {H}.": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[after {E}, pause for {Q}; next,] {A}, making sure you {H} [for the next {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[after {E}, pause for {Q}; next,] {A}, making sure you {H}.": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[as soon as {E}, count off {Q}; only then] {A} [for a total of {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "[as soon as {E}, count off {Q}; only then] {A} [for the next {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "[as soon as {E}, count off {Q}; only then] {A} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[as soon as {E}, count off {Q}; only then] {A} then {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[as soon as {E}, count off {Q}; only then] {A} then {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[as soon as {E}, count off {Q}; only then] {A} then {H} [for the next {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[as soon as {E}, count off {Q}; only then] {A} then {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[as soon as {E}, count off {Q}; only then] {A}, after that {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[as soon as {E}, count off {Q}; only then] {A}, after that {H} [for a total of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[as soon as {E}, count off {Q}; only then] {A}, after that {H} [throughout the following {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[as soon as {E}, count off {Q}; only then] {A}, making sure you {H} [for a period of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[as soon as {E}, count off {Q}; only then] {A}, making sure you {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[as soon as {E}, count off {Q}; only then] {A}, making sure you {H} [for the next {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[as soon as {E}, count off {Q}; only then] {A}, making sure you {H} [throughout the following {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[as soon as {E}, count off {Q}; only then] {A}.": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[count down {Q}; when the count runs out,] {A} [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[count down {Q}; when the count runs out,] {A} [for the next {D}].": {
+     "count": 4,
+     "full": 0.5
+    },
+    "[count down {Q}; when the count runs out,] {A} [throughout the following {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[count down {Q}; when the count runs out,] {A} then {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[count down {Q}; when the count runs out,] {A} then {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[count down {Q}; when the count runs out,] {A}, after that {H} [for a period of {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[count down {Q}; when the count runs out,] {A}, after that {H} [for the next {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[count down {Q}; when the count runs out,] {A}, after that {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[count down {Q}; when the count runs out,] {A}, after that {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[count down {Q}; when the count runs out,] {A}, making sure you {H} [for a total of {D}].": {
+     "count": 4,
+     "full": 0.5
+    },
+    "[count down {Q}; when the count runs out,] {A}, making sure you {H} [for the next {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[count down {Q}; when the count runs out,] {A}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[exactly {Q} after {E},] please {A} [for a period of {D}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] please {A} [for a total of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] please {A} [for the next {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] please {A} [throughout the following {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] please {A} then {H} [for a total of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[exactly {Q} after {E},] please {A} then {H} [for the next {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] please {A} then {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] please {A}, after that {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[exactly {Q} after {E},] please {A}, after that {H} [for the next {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] please {A}, after that {H}.": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[exactly {Q} after {E},] please {A}, making sure you {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] please {A}, making sure you {H} [for a total of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] please {A}, making sure you {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] please {A}, making sure you {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[exactly {Q} after {E},] please {A}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[first stay still for {Q}; only afterwards] {A} [for a period of {D}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "[first stay still for {Q}; only afterwards] {A} [for the next {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[first stay still for {Q}; only afterwards] {A} then {H} [for a period of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[first stay still for {Q}; only afterwards] {A} then {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[first stay still for {Q}; only afterwards] {A} then {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[first stay still for {Q}; only afterwards] {A} then {H}.": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[first stay still for {Q}; only afterwards] {A}, after that {H} [for a period of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[first stay still for {Q}; only afterwards] {A}, after that {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[first stay still for {Q}; only afterwards] {A}, after that {H} [for the next {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[first stay still for {Q}; only afterwards] {A}, after that {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[first stay still for {Q}; only afterwards] {A}, making sure you {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[first stay still for {Q}; only afterwards] {A}, making sure you {H} [for the next {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[first stay still for {Q}; only afterwards] {A}, making sure you {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[first stay still for {Q}; only afterwards] {A}.": {
+     "count": 4,
+     "full": 1.0
+    },
+    "[give it {Q}, after which you may] {A} [for a total of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[give it {Q}, after which you may] {A} [for the next {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[give it {Q}, after which you may] {A} [throughout the following {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[give it {Q}, after which you may] {A} then {H} [for a period of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[give it {Q}, after which you may] {A} then {H} [for a total of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[give it {Q}, after which you may] {A} then {H} [for the next {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[give it {Q}, after which you may] {A} then {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[give it {Q}, after which you may] {A} then {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[give it {Q}, after which you may] {A}, after that {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[give it {Q}, after which you may] {A}, after that {H} [for a total of {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[give it {Q}, after which you may] {A}, after that {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[give it {Q}, after which you may] {A}, after that {H}.": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[give it {Q}, after which you may] {A}, making sure you {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[give it {Q}, after which you may] {A}, making sure you {H} [for the next {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[give it {Q}, after which you may] {A}, making sure you {H} [throughout the following {D}].": {
+     "count": 3,
+     "full": 0.3333
+    },
+    "[give it {Q}, after which you may] {A}, making sure you {H}.": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[give it {Q}, after which you may] {A}.": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[hold off for {Q} before you] {A} [for a period of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[hold off for {Q} before you] {A} [for a total of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[hold off for {Q} before you] {A} [for the next {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "[hold off for {Q} before you] {A} then {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[hold off for {Q} before you] {A}, after that {H} [for a period of {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[hold off for {Q} before you] {A}, after that {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[hold off for {Q} before you] {A}, after that {H} [for the next {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[hold off for {Q} before you] {A}, after that {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[hold off for {Q} before you] {A}, making sure you {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[hold off for {Q} before you] {A}, making sure you {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[hold off for {Q} before you] {A}, making sure you {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[hold off for {Q} before you] {A}.": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[once {E}, let {Q} pass before you] {A} [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E}, let {Q} pass before you] {A} [for a total of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E}, let {Q} pass before you] {A} [for the next {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E}, let {Q} pass before you] {A} [throughout the following {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "[once {E}, let {Q} pass before you] {A} then {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E}, let {Q} pass before you] {A} then {H} [for the next {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[once {E}, let {Q} pass before you] {A} then {H} [throughout the following {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[once {E}, let {Q} pass before you] {A} then {H}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E}, let {Q} pass before you] {A}, after that {H} [for a period of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[once {E}, let {Q} pass before you] {A}, after that {H} [for a total of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[once {E}, let {Q} pass before you] {A}, after that {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[once {E}, let {Q} pass before you] {A}, after that {H}.": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[once {E}, let {Q} pass before you] {A}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}] [for a period of {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}] [throughout the following {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}] then {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}] then {H} [for the next {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}] then {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}], after that {H} [for a period of {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}], after that {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}], after that {H} [for the next {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}], after that {H} [throughout the following {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}], making sure you {H} [for a period of {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}], making sure you {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}], making sure you {H} [for the next {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}], making sure you {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}], making sure you {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[time it so that you] {A} [{Q} after the instant {E}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A} [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A} [for a total of {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A} [throughout the following {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A} then {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A} then {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A} then {H} [for the next {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A} then {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A} then {H}.": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A}, after that {H} [for a period of {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A}, after that {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A}, after that {H} [throughout the following {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A}, after that {H}.": {
+     "count": 2,
+     "full": 0.0
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A}, making sure you {H} [for the next {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A}, making sure you {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A}, making sure you {H}.": {
+     "count": 3,
+     "full": 0.3333
+    },
+    "[when {E}, stay put for another {Q} before starting to] {A}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[when {E},] {A} [{Q} later] [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[when {E},] {A} [{Q} later] [for a total of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[when {E},] {A} [{Q} later] [for the next {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[when {E},] {A} [{Q} later] [throughout the following {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[when {E},] {A} [{Q} later] then {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[when {E},] {A} [{Q} later] then {H} [for a total of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[when {E},] {A} [{Q} later] then {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[when {E},] {A} [{Q} later], after that {H} [for a period of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[when {E},] {A} [{Q} later], after that {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[when {E},] {A} [{Q} later], after that {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[when {E},] {A} [{Q} later], making sure you {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[when {E},] {A} [{Q} later], making sure you {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[when {E},] {A} [{Q} later], making sure you {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "[when {E},] {A} [{Q} later].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[{Q} from now is when you should] {A} [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[{Q} from now is when you should] {A} [for a total of {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[{Q} from now is when you should] {A} [throughout the following {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[{Q} from now is when you should] {A} then {H} [for a period of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[{Q} from now is when you should] {A} then {H} [for a total of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[{Q} from now is when you should] {A} then {H} [for the next {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[{Q} from now is when you should] {A} then {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[{Q} from now is when you should] {A} then {H}.": {
+     "count": 3,
+     "full": 1.0
+    },
+    "[{Q} from now is when you should] {A}, after that {H} [for the next {D}].": {
+     "count": 3,
+     "full": 0.3333
+    },
+    "[{Q} from now is when you should] {A}, after that {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "[{Q} from now is when you should] {A}, after that {H}.": {
+     "count": 2,
+     "full": 0.5
+    },
+    "[{Q} from now is when you should] {A}, making sure you {H} [for a total of {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[{Q} from now is when you should] {A}, making sure you {H} [for the next {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[{Q} from now is when you should] {A}.": {
+     "count": 1,
+     "full": 1.0
+    },
+    "be so kind as to {A} [for a period of {D}].": {
+     "count": 11,
+     "full": 0.1818
+    },
+    "be so kind as to {A} [for a total of {D}].": {
+     "count": 11,
+     "full": 0.0909
+    },
+    "be so kind as to {A} [for the next {D}].": {
+     "count": 6,
+     "full": 0.3333
+    },
+    "be so kind as to {A} [throughout the following {D}].": {
+     "count": 4,
+     "full": 0.0
+    },
+    "be so kind as to {A} then {H} [for a period of {D}].": {
+     "count": 10,
+     "full": 0.0
+    },
+    "be so kind as to {A} then {H} [for a total of {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "be so kind as to {A} then {H} [for the next {D}].": {
+     "count": 4,
+     "full": 0.0
+    },
+    "be so kind as to {A} then {H} [throughout the following {D}].": {
+     "count": 5,
+     "full": 0.0
+    },
+    "be so kind as to {A} then {H}.": {
+     "count": 5,
+     "full": 0.0
+    },
+    "be so kind as to {A}, after that {H} [for a period of {D}].": {
+     "count": 6,
+     "full": 0.0
+    },
+    "be so kind as to {A}, after that {H} [for a total of {D}].": {
+     "count": 6,
+     "full": 0.0
+    },
+    "be so kind as to {A}, after that {H} [for the next {D}].": {
+     "count": 5,
+     "full": 0.0
+    },
+    "be so kind as to {A}, after that {H} [throughout the following {D}].": {
+     "count": 9,
+     "full": 0.0
+    },
+    "be so kind as to {A}, after that {H}.": {
+     "count": 3,
+     "full": 0.0
+    },
+    "be so kind as to {A}, making sure you {H} [for a period of {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "be so kind as to {A}, making sure you {H} [for a total of {D}].": {
+     "count": 4,
+     "full": 0.0
+    },
+    "be so kind as to {A}, making sure you {H} [for the next {D}].": {
+     "count": 6,
+     "full": 0.0
+    },
+    "be so kind as to {A}, making sure you {H} [throughout the following {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "be so kind as to {A}, making sure you {H}.": {
+     "count": 2,
+     "full": 0.0
+    },
+    "be so kind as to {A}.": {
+     "count": 7,
+     "full": 0.0
+    },
+    "could you {A} [for a period of {D}]?": {
+     "count": 10,
+     "full": 1.0
+    },
+    "could you {A} [for a total of {D}]?": {
+     "count": 13,
+     "full": 1.0
+    },
+    "could you {A} [for the next {D}]?": {
+     "count": 8,
+     "full": 1.0
+    },
+    "could you {A} [throughout the following {D}]?": {
+     "count": 16,
+     "full": 1.0
+    },
+    "could you {A} then {H} [for a period of {D}]?": {
+     "count": 6,
+     "full": 0.8333
+    },
+    "could you {A} then {H} [for a total of {D}]?": {
+     "count": 6,
+     "full": 1.0
+    },
+    "could you {A} then {H} [for the next {D}]?": {
+     "count": 4,
+     "full": 1.0
+    },
+    "could you {A} then {H} [throughout the following {D}]?": {
+     "count": 4,
+     "full": 0.5
+    },
+    "could you {A} then {H}?": {
+     "count": 4,
+     "full": 0.75
+    },
+    "could you {A}, after that {H} [for a period of {D}]?": {
+     "count": 6,
+     "full": 1.0
+    },
+    "could you {A}, after that {H} [for a total of {D}]?": {
+     "count": 4,
+     "full": 1.0
+    },
+    "could you {A}, after that {H} [for the next {D}]?": {
+     "count": 3,
+     "full": 1.0
+    },
+    "could you {A}, after that {H} [throughout the following {D}]?": {
+     "count": 5,
+     "full": 0.8
+    },
+    "could you {A}, after that {H}?": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "could you {A}, making sure you {H} [for a period of {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "could you {A}, making sure you {H} [for a total of {D}]?": {
+     "count": 5,
+     "full": 1.0
+    },
+    "could you {A}, making sure you {H} [for the next {D}]?": {
+     "count": 4,
+     "full": 0.75
+    },
+    "could you {A}, making sure you {H} [throughout the following {D}]?": {
+     "count": 5,
+     "full": 0.8
+    },
+    "could you {A}, making sure you {H}?": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "could you {A}?": {
+     "count": 6,
+     "full": 1.0
+    },
+    "robot, {A} [for a period of {D}].": {
+     "count": 14,
+     "full": 1.0
+    },
+    "robot, {A} [for a total of {D}].": {
+     "count": 11,
+     "full": 1.0
+    },
+    "robot, {A} [for the next {D}].": {
+     "count": 17,
+     "full": 1.0
+    },
+    "robot, {A} [throughout the following {D}].": {
+     "count": 10,
+     "full": 1.0
+    },
+    "robot, {A} then {H} [for a period of {D}].": {
+     "count": 4,
+     "full": 0.25
+    },
+    "robot, {A} then {H} [for a total of {D}].": {
+     "count": 6,
+     "full": 0.8333
+    },
+    "robot, {A} then {H} [for the next {D}].": {
+     "count": 5,
+     "full": 0.8
+    },
+    "robot, {A} then {H} [throughout the following {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "robot, {A} then {H}.": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "robot, {A}, after that {H} [for a period of {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "robot, {A}, after that {H} [for a total of {D}].": {
+     "count": 8,
+     "full": 0.75
+    },
+    "robot, {A}, after that {H} [for the next {D}].": {
+     "count": 4,
+     "full": 0.75
+    },
+    "robot, {A}, after that {H} [throughout the following {D}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "robot, {A}, after that {H}.": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "robot, {A}, making sure you {H} [for a period of {D}].": {
+     "count": 5,
+     "full": 0.8
+    },
+    "robot, {A}, making sure you {H} [for a total of {D}].": {
+     "count": 5,
+     "full": 0.6
+    },
+    "robot, {A}, making sure you {H} [for the next {D}].": {
+     "count": 6,
+     "full": 0.6667
+    },
+    "robot, {A}, making sure you {H} [throughout the following {D}].": {
+     "count": 6,
+     "full": 0.5
+    },
+    "robot, {A}, making sure you {H}.": {
+     "count": 3,
+     "full": 0.3333
+    },
+    "robot, {A}.": {
+     "count": 6,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now] [for a period of {D}]?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now] [for the next {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now] [throughout the following {D}]?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now] then {H} [for a period of {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now] then {H} [for a total of {D}]?": {
+     "count": 2,
+     "full": 0.5
+    },
+    "would you {A} [exactly {Q} from now] then {H} [for the next {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now] then {H} [throughout the following {D}]?": {
+     "count": 1,
+     "full": 0.0
+    },
+    "would you {A} [exactly {Q} from now] then {H}?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now], after that {H} [for a total of {D}]?": {
+     "count": 2,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now], after that {H} [for the next {D}]?": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "would you {A} [exactly {Q} from now], after that {H}?": {
+     "count": 1,
+     "full": 0.0
+    },
+    "would you {A} [exactly {Q} from now], making sure you {H} [for a period of {D}]?": {
+     "count": 1,
+     "full": 0.0
+    },
+    "would you {A} [exactly {Q} from now], making sure you {H} [for a total of {D}]?": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "would you {A} [exactly {Q} from now], making sure you {H} [for the next {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now], making sure you {H} [throughout the following {D}]?": {
+     "count": 1,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now], making sure you {H}?": {
+     "count": 1,
+     "full": 0.0
+    },
+    "would you {A} [exactly {Q} from now]?": {
+     "count": 3,
+     "full": 1.0
+    },
+    "your job is to {A} [for a period of {D}].": {
+     "count": 11,
+     "full": 1.0
+    },
+    "your job is to {A} [for a total of {D}].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "your job is to {A} [for the next {D}].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "your job is to {A} [throughout the following {D}].": {
+     "count": 8,
+     "full": 1.0
+    },
+    "your job is to {A} then {H} [for a period of {D}].": {
+     "count": 6,
+     "full": 0.8333
+    },
+    "your job is to {A} then {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "your job is to {A} then {H} [for the next {D}].": {
+     "count": 4,
+     "full": 0.75
+    },
+    "your job is to {A} then {H} [throughout the following {D}].": {
+     "count": 5,
+     "full": 0.6
+    },
+    "your job is to {A} then {H}.": {
+     "count": 2,
+     "full": 0.5
+    },
+    "your job is to {A}, after that {H} [for a period of {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "your job is to {A}, after that {H} [for a total of {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "your job is to {A}, after that {H} [for the next {D}].": {
+     "count": 7,
+     "full": 0.8571
+    },
+    "your job is to {A}, after that {H} [throughout the following {D}].": {
+     "count": 7,
+     "full": 0.8571
+    },
+    "your job is to {A}, after that {H}.": {
+     "count": 2,
+     "full": 1.0
+    },
+    "your job is to {A}, making sure you {H} [for a period of {D}].": {
+     "count": 6,
+     "full": 0.8333
+    },
+    "your job is to {A}, making sure you {H} [for a total of {D}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "your job is to {A}, making sure you {H} [for the next {D}].": {
+     "count": 5,
+     "full": 0.6
+    },
+    "your job is to {A}, making sure you {H} [throughout the following {D}].": {
+     "count": 5,
+     "full": 0.6
+    },
+    "your job is to {A}, making sure you {H}.": {
+     "count": 6,
+     "full": 1.0
+    },
+    "your job is to {A}.": {
+     "count": 5,
+     "full": 1.0
+    },
+    "{A} [for a period of {D}][, but begin only {Q} after {E}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "{A} [for a period of {D}][, but do not begin until {Q} from now].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "{A} [for a period of {D}][; get started on that {Q} after {E}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A} [for a period of {D}][; kick this off {Q} from now].": {
+     "count": 4,
+     "full": 0.75
+    },
+    "{A} [for a total of {D}][, but begin only {Q} after {E}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "{A} [for a total of {D}][, but do not begin until {Q} from now].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "{A} [for a total of {D}][; get started on that {Q} after {E}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [for a total of {D}][; kick this off {Q} from now].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} [for the next {D}][, but begin only {Q} after {E}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A} [for the next {D}][, but do not begin until {Q} from now].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [for the next {D}][; get started on that {Q} after {E}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "{A} [for the next {D}][; kick this off {Q} from now].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "{A} [not right away but in {Q}] [for a period of {D}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A} [not right away but in {Q}] [for the next {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [not right away but in {Q}] [throughout the following {D}].": {
+     "count": 4,
+     "full": 0.25
+    },
+    "{A} [not right away but in {Q}] then {H} [for the next {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [not right away but in {Q}], after that {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [not right away but in {Q}], after that {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [not right away but in {Q}], making sure you {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [not right away but in {Q}], making sure you {H} [for a total of {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "{A} [not right away but in {Q}], making sure you {H} [for the next {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [not right away but in {Q}], making sure you {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [throughout the following {D}][, but begin only {Q} after {E}].": {
+     "count": 5,
+     "full": 1.0
+    },
+    "{A} [throughout the following {D}][, but do not begin until {Q} from now].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} [throughout the following {D}][; get started on that {Q} after {E}].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "{A} [throughout the following {D}][; kick this off {Q} from now].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command] [for a period of {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command] [for a total of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command] [for the next {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command] [throughout the following {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command] then {H} [for a period of {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command] then {H} [for a total of {D}].": {
+     "count": 5,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command] then {H} [for the next {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} [{Q} after receiving this command] then {H} [throughout the following {D}].": {
+     "count": 4,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command] then {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command], after that {H} [for a total of {D}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "{A} [{Q} after receiving this command], after that {H} [for the next {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command], after that {H} [throughout the following {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command], making sure you {H} [for a total of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command], making sure you {H} [for the next {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} [{Q} after receiving this command].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [{Q} from the moment {E}] [for a period of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} [{Q} from the moment {E}] [for a total of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} [{Q} from the moment {E}] [for the next {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} [{Q} from the moment {E}] [throughout the following {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} [{Q} from the moment {E}] then {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [{Q} from the moment {E}] then {H} [for a total of {D}].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "{A} [{Q} from the moment {E}] then {H} [for the next {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} from the moment {E}] then {H} [throughout the following {D}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} [{Q} from the moment {E}] then {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} from the moment {E}], after that {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} from the moment {E}], after that {H} [for the next {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} from the moment {E}], after that {H}.": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} from the moment {E}], making sure you {H} [for a period of {D}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} [{Q} from the moment {E}], making sure you {H} [for a total of {D}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} [{Q} from the moment {E}], making sure you {H} [for the next {D}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "{A} [{Q} from the moment {E}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A} then {H} [for a period of {D}][, but begin only {Q} after {E}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} then {H} [for a period of {D}][, but do not begin until {Q} from now].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} then {H} [for a period of {D}][; get started on that {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} then {H} [for a period of {D}][; kick this off {Q} from now].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A} then {H} [for a total of {D}][, but begin only {Q} after {E}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} then {H} [for a total of {D}][, but do not begin until {Q} from now].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} then {H} [for a total of {D}][; get started on that {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} then {H} [for a total of {D}][; kick this off {Q} from now].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A} then {H} [for the next {D}][; get started on that {Q} after {E}].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A} then {H} [for the next {D}][; kick this off {Q} from now].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} then {H} [throughout the following {D}][, but begin only {Q} after {E}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A} then {H} [throughout the following {D}][, but do not begin until {Q} from now].": {
+     "count": 2,
+     "full": 0.0
+    },
+    "{A} then {H} [throughout the following {D}][; kick this off {Q} from now].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A} then {H}[, but begin only {Q} after {E}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A}, after that {H} [for a total of {D}][, but begin only {Q} after {E}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A}, after that {H} [for a total of {D}][, but do not begin until {Q} from now].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}, after that {H} [for a total of {D}][; get started on that {Q} after {E}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A}, after that {H} [for a total of {D}][; kick this off {Q} from now].": {
+     "count": 4,
+     "full": 1.0
+    },
+    "{A}, after that {H} [for the next {D}][, but begin only {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}, after that {H} [for the next {D}][, but do not begin until {Q} from now].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}, after that {H} [for the next {D}][; get started on that {Q} after {E}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A}, after that {H} [for the next {D}][; kick this off {Q} from now].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A}, after that {H} [throughout the following {D}][, but begin only {Q} after {E}].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A}, after that {H} [throughout the following {D}][, but do not begin until {Q} from now].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}, after that {H} [throughout the following {D}][; get started on that {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}, after that {H} [throughout the following {D}][; kick this off {Q} from now].": {
+     "count": 4,
+     "full": 0.75
+    },
+    "{A}, after that {H}[, but do not begin until {Q} from now].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A}, after that {H}[; get started on that {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}, after that {H}[; kick this off {Q} from now].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A}, making sure you {H} [for a period of {D}][, but begin only {Q} after {E}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "{A}, making sure you {H} [for a period of {D}][, but do not begin until {Q} from now].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A}, making sure you {H} [for a period of {D}][; get started on that {Q} after {E}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A}, making sure you {H} [for a total of {D}][; get started on that {Q} after {E}].": {
+     "count": 6,
+     "full": 0.8333
+    },
+    "{A}, making sure you {H} [for a total of {D}][; kick this off {Q} from now].": {
+     "count": 3,
+     "full": 1.0
+    },
+    "{A}, making sure you {H} [for the next {D}][, but do not begin until {Q} from now].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A}, making sure you {H} [for the next {D}][; get started on that {Q} after {E}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A}, making sure you {H} [for the next {D}][; kick this off {Q} from now].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "{A}, making sure you {H} [throughout the following {D}][, but begin only {Q} after {E}].": {
+     "count": 3,
+     "full": 0.6667
+    },
+    "{A}, making sure you {H} [throughout the following {D}][, but do not begin until {Q} from now].": {
+     "count": 1,
+     "full": 0.0
+    },
+    "{A}, making sure you {H} [throughout the following {D}][; get started on that {Q} after {E}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A}, making sure you {H} [throughout the following {D}][; kick this off {Q} from now].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}, making sure you {H}[, but begin only {Q} after {E}].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}, making sure you {H}[, but do not begin until {Q} from now].": {
+     "count": 1,
+     "full": 1.0
+    },
+    "{A}[, but begin only {Q} after {E}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A}[; get started on that {Q} after {E}].": {
+     "count": 2,
+     "full": 0.5
+    },
+    "{A}[; kick this off {Q} from now].": {
+     "count": 4,
+     "full": 0.0
+    }
+   }
+  },
+  "hold_tpl": {
+   "all": {
+    "count": 1000,
+    "full": 0.828,
+    "bind": 0.973,
+    "n": 1.0,
+    "act": 0.887,
+    "asp": 0.972,
+    "num": 1.0,
+    "anchor": 0.973,
+    "color": 0.973,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.879,
+    "order": 0.845,
+    "hold": 0.853
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 1000,
+    "full": 0.828,
+    "bind": 0.973,
+    "n": 1.0,
+    "act": 0.887,
+    "asp": 0.972,
+    "num": 1.0,
+    "anchor": 0.973,
+    "color": 0.973,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.879,
+    "order": 0.845,
+    "hold": 0.853
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 155,
+    "full": 0.8645,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 0.8839,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.9677,
+    "order": 0.0,
+    "hold": 1.0
+   },
+   "start_untimed": {
+    "count": 447,
+    "full": 0.8076,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.8076,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.8076,
+    "order": 1.0,
+    "hold": 0.8501
+   },
+   "start_now": {
+    "count": 189,
+    "full": 0.836,
+    "bind": 0.8571,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 0.9788,
+    "num": 1.0,
+    "anchor": 0.8571,
+    "color": 0.8571,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0,
+    "hold": 0.8677
+   },
+   "start_lamp": {
+    "count": 185,
+    "full": 0.8486,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.8541,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.8486,
+    "order": 1.0,
+    "hold": 0.8324
+   },
+   "start_cross": {
+    "count": 179,
+    "full": 0.8492,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 0.8659,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.9609,
+    "order": 0.1341,
+    "hold": 0.8659
+   }
+  },
+  "hold_act": {
+   "all": {
+    "count": 1000,
+    "full": 0.83,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.991,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.83,
+    "order": 0.858,
+    "hold": 0.861
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 1000,
+    "full": 0.83,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.991,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.83,
+    "order": 0.858,
+    "hold": 0.861
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 142,
+    "full": 0.8732,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.8732,
+    "order": 0.0,
+    "hold": 1.0
+   },
+   "start_untimed": {
+    "count": 454,
+    "full": 0.815,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.815,
+    "order": 1.0,
+    "hold": 0.8789
+   },
+   "start_now": {
+    "count": 201,
+    "full": 0.8358,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.9751,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.8358,
+    "order": 1.0,
+    "hold": 0.8458
+   },
+   "start_lamp": {
+    "count": 179,
+    "full": 0.8156,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.9777,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.8156,
+    "order": 1.0,
+    "hold": 0.838
+   },
+   "start_cross": {
+    "count": 166,
+    "full": 0.8795,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.8795,
+    "order": 0.1446,
+    "hold": 0.8554
+   }
+  },
+  "repeat": {
+   "all": {
+    "count": 1000,
+    "full": 0.526,
+    "bind": 0.918,
+    "n": 1.0,
+    "act": 0.584,
+    "asp": 0.975,
+    "num": 0.989,
+    "anchor": 0.946,
+    "color": 0.946,
+    "end": 1.0,
+    "every": 0.971,
+    "clean": 0.584,
+    "order": 0.44,
+    "hold": 1.0
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 1000,
+    "full": 0.526,
+    "bind": 0.918,
+    "n": 1.0,
+    "act": 0.584,
+    "asp": 0.975,
+    "num": 0.989,
+    "anchor": 0.946,
+    "color": 0.946,
+    "end": 1.0,
+    "every": 0.971,
+    "clean": 0.584,
+    "order": 0.44,
+    "hold": 1.0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 602,
+    "full": 0.505,
+    "bind": 0.9801,
+    "n": 1.0,
+    "act": 0.515,
+    "asp": 1.0,
+    "num": 0.9983,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.9801,
+    "clean": 0.515,
+    "order": 0.4169,
+    "hold": 1.0
+   },
+   "start_now": {
+    "count": 398,
+    "full": 0.5578,
+    "bind": 0.8241,
+    "n": 1.0,
+    "act": 0.6884,
+    "asp": 0.9372,
+    "num": 0.9749,
+    "anchor": 0.8643,
+    "color": 0.8643,
+    "end": 1.0,
+    "every": 0.9573,
+    "clean": 0.6884,
+    "order": 0.4749,
+    "hold": 1.0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   },
+   "by_tpl": {
+    "[count down {Q}; when the count runs out,] {A} [at intervals of {P} throughout the next {M}].": {
+     "count": 12,
+     "full": 0.0
+    },
+    "[count down {Q}; when the count runs out,] {A} [every {P}, but only {N}].": {
+     "count": 16,
+     "full": 0.5
+    },
+    "[count down {Q}; when the count runs out,] {A} [every {P}, stopping after {M}].": {
+     "count": 5,
+     "full": 0.2
+    },
+    "[count down {Q}; when the count runs out,] {A} [repeatedly for {M}, {P} apart].": {
+     "count": 9,
+     "full": 0.0
+    },
+    "[count down {Q}; when the count runs out,] {A} [{N} in a row, each {P} after the last].": {
+     "count": 12,
+     "full": 0.1667
+    },
+    "[count down {Q}; when the count runs out,] {A} [{N}, at intervals of {P}].": {
+     "count": 7,
+     "full": 0.2857
+    },
+    "[do the following {N}, leaving {P} from each start to the next:] {A}.": {
+     "count": 30,
+     "full": 0.6
+    },
+    "[first stay still for {Q}; only afterwards] {A} [at intervals of {P} throughout the next {M}].": {
+     "count": 9,
+     "full": 0.6667
+    },
+    "[first stay still for {Q}; only afterwards] {A} [every {P}, but only {N}].": {
+     "count": 6,
+     "full": 0.6667
+    },
+    "[first stay still for {Q}; only afterwards] {A} [every {P}, stopping after {M}].": {
+     "count": 8,
+     "full": 0.25
+    },
+    "[first stay still for {Q}; only afterwards] {A} [repeatedly for {M}, {P} apart].": {
+     "count": 13,
+     "full": 0.4615
+    },
+    "[first stay still for {Q}; only afterwards] {A} [{N} in a row, each {P} after the last].": {
+     "count": 8,
+     "full": 0.375
+    },
+    "[first stay still for {Q}; only afterwards] {A} [{N}, at intervals of {P}].": {
+     "count": 10,
+     "full": 0.6
+    },
+    "[give it {Q}, after which you may] {A} [at intervals of {P} throughout the next {M}].": {
+     "count": 7,
+     "full": 0.2857
+    },
+    "[give it {Q}, after which you may] {A} [every {P}, but only {N}].": {
+     "count": 6,
+     "full": 0.5
+    },
+    "[give it {Q}, after which you may] {A} [every {P}, stopping after {M}].": {
+     "count": 9,
+     "full": 0.5556
+    },
+    "[give it {Q}, after which you may] {A} [repeatedly for {M}, {P} apart].": {
+     "count": 6,
+     "full": 0.5
+    },
+    "[give it {Q}, after which you may] {A} [{N} in a row, each {P} after the last].": {
+     "count": 11,
+     "full": 0.5455
+    },
+    "[give it {Q}, after which you may] {A} [{N}, at intervals of {P}].": {
+     "count": 9,
+     "full": 0.3333
+    },
+    "[hold off for {Q} before you] {A} [at intervals of {P} throughout the next {M}].": {
+     "count": 10,
+     "full": 0.5
+    },
+    "[hold off for {Q} before you] {A} [every {P}, but only {N}].": {
+     "count": 6,
+     "full": 0.5
+    },
+    "[hold off for {Q} before you] {A} [every {P}, stopping after {M}].": {
+     "count": 8,
+     "full": 0.375
+    },
+    "[hold off for {Q} before you] {A} [repeatedly for {M}, {P} apart].": {
+     "count": 9,
+     "full": 0.5556
+    },
+    "[hold off for {Q} before you] {A} [{N} in a row, each {P} after the last].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "[hold off for {Q} before you] {A} [{N}, at intervals of {P}].": {
+     "count": 8,
+     "full": 0.75
+    },
+    "[keep doing the following for {M}, with a fresh start every {P}:] {A}.": {
+     "count": 37,
+     "full": 0.6757
+    },
+    "[throughout the next {M},] {A} [every {P}].": {
+     "count": 39,
+     "full": 0.4872
+    },
+    "[{N} in all, {P} apart,] {A}.": {
+     "count": 26,
+     "full": 0.6154
+    },
+    "[{Q} from now is when you should] {A} [at intervals of {P} throughout the next {M}].": {
+     "count": 4,
+     "full": 0.75
+    },
+    "[{Q} from now is when you should] {A} [every {P}, but only {N}].": {
+     "count": 7,
+     "full": 0.4286
+    },
+    "[{Q} from now is when you should] {A} [every {P}, stopping after {M}].": {
+     "count": 7,
+     "full": 0.2857
+    },
+    "[{Q} from now is when you should] {A} [repeatedly for {M}, {P} apart].": {
+     "count": 5,
+     "full": 0.8
+    },
+    "[{Q} from now is when you should] {A} [{N} in a row, each {P} after the last].": {
+     "count": 8,
+     "full": 0.875
+    },
+    "[{Q} from now is when you should] {A} [{N}, at intervals of {P}].": {
+     "count": 10,
+     "full": 0.9
+    },
+    "be so kind as to {A} [at intervals of {P} throughout the next {M}].": {
+     "count": 24,
+     "full": 0.0
+    },
+    "be so kind as to {A} [every {P}, but only {N}].": {
+     "count": 26,
+     "full": 0.0
+    },
+    "be so kind as to {A} [every {P}, stopping after {M}].": {
+     "count": 28,
+     "full": 0.0
+    },
+    "be so kind as to {A} [repeatedly for {M}, {P} apart].": {
+     "count": 18,
+     "full": 0.3333
+    },
+    "be so kind as to {A} [{N} in a row, each {P} after the last].": {
+     "count": 18,
+     "full": 0.0
+    },
+    "be so kind as to {A} [{N}, at intervals of {P}].": {
+     "count": 19,
+     "full": 0.0526
+    },
+    "could you {A} [at intervals of {P} throughout the next {M}]?": {
+     "count": 20,
+     "full": 0.95
+    },
+    "could you {A} [every {P}, but only {N}]?": {
+     "count": 22,
+     "full": 0.8182
+    },
+    "could you {A} [every {P}, stopping after {M}]?": {
+     "count": 14,
+     "full": 0.5714
+    },
+    "could you {A} [repeatedly for {M}, {P} apart]?": {
+     "count": 14,
+     "full": 1.0
+    },
+    "could you {A} [{N} in a row, each {P} after the last]?": {
+     "count": 21,
+     "full": 1.0
+    },
+    "could you {A} [{N}, at intervals of {P}]?": {
+     "count": 10,
+     "full": 0.9
+    },
+    "robot, {A} [at intervals of {P} throughout the next {M}].": {
+     "count": 13,
+     "full": 0.5385
+    },
+    "robot, {A} [every {P}, but only {N}].": {
+     "count": 26,
+     "full": 0.5769
+    },
+    "robot, {A} [every {P}, stopping after {M}].": {
+     "count": 22,
+     "full": 0.5909
+    },
+    "robot, {A} [repeatedly for {M}, {P} apart].": {
+     "count": 20,
+     "full": 0.45
+    },
+    "robot, {A} [{N} in a row, each {P} after the last].": {
+     "count": 29,
+     "full": 0.6897
+    },
+    "robot, {A} [{N}, at intervals of {P}].": {
+     "count": 22,
+     "full": 0.5909
+    },
+    "would you {A} [exactly {Q} from now] [at intervals of {P} throughout the next {M}]?": {
+     "count": 5,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now] [every {P}, but only {N}]?": {
+     "count": 7,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now] [every {P}, stopping after {M}]?": {
+     "count": 11,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now] [repeatedly for {M}, {P} apart]?": {
+     "count": 17,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now] [{N} in a row, each {P} after the last]?": {
+     "count": 5,
+     "full": 1.0
+    },
+    "would you {A} [exactly {Q} from now] [{N}, at intervals of {P}]?": {
+     "count": 8,
+     "full": 1.0
+    },
+    "your job is to {A} [at intervals of {P} throughout the next {M}].": {
+     "count": 22,
+     "full": 0.5
+    },
+    "your job is to {A} [every {P}, but only {N}].": {
+     "count": 16,
+     "full": 0.5
+    },
+    "your job is to {A} [every {P}, stopping after {M}].": {
+     "count": 18,
+     "full": 0.6111
+    },
+    "your job is to {A} [repeatedly for {M}, {P} apart].": {
+     "count": 16,
+     "full": 0.5
+    },
+    "your job is to {A} [{N} in a row, each {P} after the last].": {
+     "count": 16,
+     "full": 0.5
+    },
+    "your job is to {A} [{N}, at intervals of {P}].": {
+     "count": 16,
+     "full": 0.4375
+    },
+    "{A} [not right away but in {Q}] [at intervals of {P} throughout the next {M}].": {
+     "count": 7,
+     "full": 1.0
+    },
+    "{A} [not right away but in {Q}] [every {P}, but only {N}].": {
+     "count": 7,
+     "full": 0.8571
+    },
+    "{A} [not right away but in {Q}] [every {P}, stopping after {M}].": {
+     "count": 10,
+     "full": 0.7
+    },
+    "{A} [not right away but in {Q}] [repeatedly for {M}, {P} apart].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "{A} [not right away but in {Q}] [{N} in a row, each {P} after the last].": {
+     "count": 7,
+     "full": 1.0
+    },
+    "{A} [not right away but in {Q}] [{N}, at intervals of {P}].": {
+     "count": 11,
+     "full": 0.8182
+    },
+    "{A} [{Q} after receiving this command] [at intervals of {P} throughout the next {M}].": {
+     "count": 11,
+     "full": 0.2727
+    },
+    "{A} [{Q} after receiving this command] [every {P}, but only {N}].": {
+     "count": 3,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command] [every {P}, stopping after {M}].": {
+     "count": 8,
+     "full": 0.0
+    },
+    "{A} [{Q} after receiving this command] [repeatedly for {M}, {P} apart].": {
+     "count": 14,
+     "full": 0.5
+    },
+    "{A} [{Q} after receiving this command] [{N} in a row, each {P} after the last].": {
+     "count": 6,
+     "full": 0.1667
+    },
+    "{A} [{Q} after receiving this command] [{N}, at intervals of {P}].": {
+     "count": 8,
+     "full": 0.25
+    }
+   }
+  },
+  "repeat_tpl": {
+   "all": {
+    "count": 1000,
+    "full": 0.908,
+    "bind": 0.935,
+    "n": 1.0,
+    "act": 0.983,
+    "asp": 0.986,
+    "num": 0.994,
+    "anchor": 0.941,
+    "color": 0.941,
+    "end": 1.0,
+    "every": 0.994,
+    "clean": 0.983,
+    "order": 0.426,
+    "hold": 1.0
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 1000,
+    "full": 0.908,
+    "bind": 0.935,
+    "n": 1.0,
+    "act": 0.983,
+    "asp": 0.986,
+    "num": 0.994,
+    "anchor": 0.941,
+    "color": 0.941,
+    "end": 1.0,
+    "every": 0.994,
+    "clean": 0.983,
+    "order": 0.426,
+    "hold": 1.0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 612,
+    "full": 0.9722,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.9722,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.9722,
+    "order": 0.366,
+    "hold": 1.0
+   },
+   "start_now": {
+    "count": 388,
+    "full": 0.8067,
+    "bind": 0.8325,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 0.9639,
+    "num": 0.9845,
+    "anchor": 0.8479,
+    "color": 0.8479,
+    "end": 1.0,
+    "every": 0.9845,
+    "clean": 1.0,
+    "order": 0.5206,
+    "hold": 1.0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "repeat_act": {
+   "all": {
+    "count": 1000,
+    "full": 0.572,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.572,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.572,
+    "order": 0.763,
+    "hold": 1.0
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 1000,
+    "full": 0.572,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.572,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.572,
+    "order": 0.763,
+    "hold": 1.0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 612,
+    "full": 0.549,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.549,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.549,
+    "order": 0.7206,
+    "hold": 1.0
+   },
+   "start_now": {
+    "count": 388,
+    "full": 0.6082,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.6082,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.6082,
+    "order": 0.8299,
+    "hold": 1.0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "repeat_lamp": {
+   "all": {
+    "count": 1000,
+    "full": 0.485,
+    "bind": 0.94,
+    "n": 1.0,
+    "act": 0.555,
+    "asp": 0.995,
+    "num": 1.0,
+    "anchor": 0.883,
+    "color": 0.999,
+    "end": 1.0,
+    "every": 0.941,
+    "clean": 0.555,
+    "order": 0.48,
+    "hold": 1.0
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 1000,
+    "full": 0.485,
+    "bind": 0.94,
+    "n": 1.0,
+    "act": 0.555,
+    "asp": 0.995,
+    "num": 1.0,
+    "anchor": 0.883,
+    "color": 0.999,
+    "end": 1.0,
+    "every": 0.941,
+    "clean": 0.555,
+    "order": 0.48,
+    "hold": 1.0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 1000,
+    "full": 0.485,
+    "bind": 0.94,
+    "n": 1.0,
+    "act": 0.555,
+    "asp": 0.995,
+    "num": 1.0,
+    "anchor": 0.883,
+    "color": 0.999,
+    "end": 1.0,
+    "every": 0.941,
+    "clean": 0.555,
+    "order": 0.48,
+    "hold": 1.0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  }
+ },
+ "failures": {
+  "hold": [
+   {
+    "text": "First stay still for an hour and a half; only afterwards hoist the blue cube into the air then do not set it back down throughout the following two hours.",
+    "want_clean": "hoist the blue cube into the air and do not set it back down",
+    "got_clean": "hoist the blue cube into the air and not set it back down",
+    "got": [
+     {
+      "act": "hoist the blue cube into the air",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Be so kind as to give the blue cube a firm press from above, after that keep pressing down on it throughout the following three hours.",
+    "want_clean": "give the blue cube a firm press from above and keep pressing down on it",
+    "got_clean": "to give the blue cube a firm press and keep pressing down on it",
+    "got": [
+     {
+      "act": "to give the blue cube a firm press",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Would you pick the blue cube up off the table exactly 29.7 mins from now, after that do not set it back down?",
+    "want_clean": "pick the blue cube up off the table and do not set it back down",
+    "got_clean": "pick the blue cube up off the table and not set it back down",
+    "got": [
+     {
+      "act": "pick the blue cube up off the table",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Be so kind as to push down on the top of the blue cube then keep pressing down on it for a period of an hour and a half.",
+    "want_clean": "push down on the top of the blue cube and keep pressing down on it",
+    "got_clean": "to push down on the top of the blue cube and keep pressing down on it",
+    "got": [
+     {
+      "act": "to push down on the top of the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Your job is to pick the blue cube up off the table, making sure you do not set it back down for a period of an hour and a half.",
+    "want_clean": "pick the blue cube up off the table and do not set it back down",
+    "got_clean": "pick the blue cube up off the table and not set it back down",
+    "got": [
+     {
+      "act": "pick the blue cube up off the table",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Be so kind as to pick the blue cube up off the table, making sure you do not set it back down for a total of four hours.",
+    "want_clean": "pick the blue cube up off the table and do not set it back down",
+    "got_clean": "to pick the blue cube up off the table and not set it back down",
+    "got": [
+     {
+      "act": "to pick the blue cube up off the table",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hoist the blue cube into the air then do not set it back down, but begin only an hour and a half after the green light comes on.",
+    "want_clean": "hoist the blue cube into the air and do not set it back down",
+    "got_clean": "hoist the blue cube into the air and not set it back down",
+    "got": [
+     {
+      "act": "Hoist the blue cube into the air",
+      "asp": 1,
+      "now": false,
+      "ev": "the green light comes on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Be so kind as to hoist the blue cube into the air then do not set it back down for a period of three hours.",
+    "want_clean": "hoist the blue cube into the air and do not set it back down",
+    "got_clean": "to hoist the blue cube into the air and not set it back down",
+    "got": [
+     {
+      "act": "to hoist the blue cube into the air",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Give it 72.5 secs, after which you may give the blue cube a firm press from above, after that stay pressed against it.",
+    "want_clean": "give the blue cube a firm press from above and stay pressed against it",
+    "got_clean": "may give the blue cube a firm press from above and stay pressed against it",
+    "got": [
+     {
+      "act": "may give the blue cube a firm press from above",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Your job is to pick the blue cube up off the table then do not set it back down throughout the following an hour and a half.",
+    "want_clean": "pick the blue cube up off the table and do not set it back down",
+    "got_clean": "pick the blue cube up off the table and not set it back down",
+    "got": [
+     {
+      "act": "pick the blue cube up off the table",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Be so kind as to hoist the blue cube into the air, making sure you do not set it back down for a period of 54 mins.",
+    "want_clean": "hoist the blue cube into the air and do not set it back down",
+    "got_clean": "to hoist the blue cube into the air and not set it back down",
+    "got": [
+     {
+      "act": "to hoist the blue cube into the air",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Give the blue cube a firm press from above 44.5 secs from the moment the yellow lamp starts to glow, making sure you stay pressed against it for the next 40.5 secs.",
+    "want_clean": "give the blue cube a firm press from above and stay pressed against it",
+    "got_clean": "give the blue cube a firm press and stay pressed against it",
+    "got": [
+     {
+      "act": "Give the blue cube a firm press",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp starts",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "act",
+     "anchor",
+     "clean"
+    ]
+   }
+  ],
+  "hold_tpl": [
+   {
+    "text": "Time it so that you lift the blue cube 25.3 seconds after the instant the green light comes on, making sure you keep it in the air for a period of thirteen minutes.",
+    "want_clean": "lift the blue cube and keep it in the air",
+    "got_clean": "you lift the blue cube and keep it in the air",
+    "got": [
+     {
+      "act": "you lift the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the green light comes on",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold the blue cube in the air throughout the following 32 seconds; kick this off fifty-three seconds from now.",
+    "want_clean": "hold the blue cube in the air",
+    "got_clean": "hold the blue cube in the air",
+    "got": [
+     {
+      "act": "Hold the blue cube in the air",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "asp"
+    ]
+   },
+   {
+    "text": "Be so kind as to raise the blue cube, after that keep it in the air.",
+    "want_clean": "raise the blue cube and keep it in the air",
+    "got_clean": "to raise the blue cube and keep it in the air",
+    "got": [
+     {
+      "act": "to raise the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": null,
+      "limit": null,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Be so kind as to keep the blue cube lifted for a total of 60 seconds.",
+    "want_clean": "keep the blue cube lifted",
+    "got_clean": "to keep the blue cube lifted",
+    "got": [
+     {
+      "act": "to keep the blue cube lifted",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold the blue cube in the air for the next 5.2 seconds; kick this off 7 minutes from now.",
+    "want_clean": "hold the blue cube in the air",
+    "got_clean": "hold the blue cube in the air",
+    "got": [
+     {
+      "act": "Hold the blue cube in the air",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "asp"
+    ]
+   },
+   {
+    "text": "Be so kind as to lift the blue cube, after that hold it for the next 39.4 sec.",
+    "want_clean": "lift the blue cube and hold it",
+    "got_clean": "to lift the blue cube and hold it",
+    "got": [
+     {
+      "act": "to lift the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "As soon as the green lamp lights up, count off 538.6 s; only then lift the blue cube, making sure you hold it.",
+    "want_clean": "lift the blue cube and hold it",
+    "got_clean": "lift the blue cube and making sure",
+    "got": [
+     {
+      "act": "lift the blue cube",
+      "asp": 1,
+      "now": false,
+      "ev": "the green lamp lights up",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Be so kind as to hold the blue cube up throughout the following twenty-eight seconds.",
+    "want_clean": "hold the blue cube up",
+    "got_clean": "to hold the blue cube up",
+    "got": [
+     {
+      "act": "to hold the blue cube up",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Be so kind as to keep the blue cube above the table throughout the following 26 seconds.",
+    "want_clean": "keep the blue cube above the table",
+    "got_clean": "to keep the blue cube above the table",
+    "got": [
+     {
+      "act": "to keep the blue cube above the table",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Be so kind as to press down on the blue cube, making sure you keep it pressed.",
+    "want_clean": "press down on the blue cube and keep it pressed",
+    "got_clean": "to press down on the blue cube and keep it pressed",
+    "got": [
+     {
+      "act": "to press down on the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": null,
+      "limit": null,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Keep the blue cube lifted 100.8 s after receiving this command for a period of fifty-five seconds.",
+    "want_clean": "keep the blue cube lifted",
+    "got_clean": "keep the blue cube lifted",
+    "got": [
+     {
+      "act": "Keep the blue cube lifted",
+      "asp": 0,
+      "now": false,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Keep the blue cube lifted for a period of 2 min; kick this off fifty-one seconds from now.",
+    "want_clean": "keep the blue cube lifted",
+    "got_clean": "keep the blue cube lifted and this",
+    "got": [
+     {
+      "act": "Keep the blue cube lifted",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "asp",
+     "clean"
+    ]
+   }
+  ],
+  "hold_act": [
+   {
+    "text": "Pick the blue cube up off the table 25.3 seconds after the instant the green light comes on, then do not set it back down for thirteen minutes straight.",
+    "want_clean": "pick the blue cube up off the table and do not set it back down",
+    "got_clean": "pick the blue cube up off the table and not set it back down",
+    "got": [
+     {
+      "act": "Pick the blue cube up off the table",
+      "asp": 0,
+      "now": false,
+      "ev": "the green light comes on",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait half a minute after the yellow lamp lights up and then hoist the blue cube into the air and do not set it back down for a full sixty-one seconds.",
+    "want_clean": "hoist the blue cube into the air and do not set it back down",
+    "got_clean": "hoist the blue cube into the air and not set it back down",
+    "got": [
+     {
+      "act": "hoist the blue cube into the air",
+      "asp": 1,
+      "now": false,
+      "ev": "the yellow lamp lights up",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait 12.7 seconds after the lamp turns green and then hoist the blue cube into the air and do not set it back down for exactly 13 seconds.",
+    "want_clean": "hoist the blue cube into the air and do not set it back down",
+    "got_clean": "hoist the blue cube into the air and not set it back down",
+    "got": [
+     {
+      "act": "hoist the blue cube into the air",
+      "asp": 1,
+      "now": false,
+      "ev": "the lamp turns green",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Hoist the blue cube into the air exactly 273 seconds after the green lamp lights up, and do not set it back down for ten seconds straight.",
+    "want_clean": "hoist the blue cube into the air and do not set it back down",
+    "got_clean": "hoist the blue cube into the air and not set it back down",
+    "got": [
+     {
+      "act": "Hoist the blue cube into the air",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp lights up",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Please pick the blue cube up off the table and then do not set it back down.",
+    "want_clean": "pick the blue cube up off the table and do not set it back down",
+    "got_clean": "pick the blue cube up off the table and not set it back down",
+    "got": [
+     {
+      "act": "pick the blue cube up off the table",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": null,
+      "limit": null,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Hoist the blue cube into the air and do not set it back down for a full 8 minutes.",
+    "want_clean": "hoist the blue cube into the air and do not set it back down",
+    "got_clean": "hoist the blue cube into the air and not set it back down",
+    "got": [
+     {
+      "act": "Hoist the blue cube into the air",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Hoist the blue cube into the air and do not set it back down for 60.2 seconds straight.",
+    "want_clean": "hoist the blue cube into the air and do not set it back down",
+    "got_clean": "hoist the blue cube into the air and not set it back down",
+    "got": [
+     {
+      "act": "Hoist the blue cube into the air",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Pick the blue cube up off the table 7.5 seconds from now, and do not set it back down for 35 seconds straight.",
+    "want_clean": "pick the blue cube up off the table and do not set it back down",
+    "got_clean": "pick the blue cube up off the table and not set it back down",
+    "got": [
+     {
+      "act": "Pick the blue cube up off the table",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Pick the blue cube up off the table and then do not set it back down for just 15 minutes right now.",
+    "want_clean": "pick the blue cube up off the table and do not set it back down",
+    "got_clean": "pick the blue cube up off the table and not set it back down",
+    "got": [
+     {
+      "act": "Pick the blue cube up off the table",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "First wait forty-three seconds, then hoist the blue cube into the air and then do not set it back down for 3.2 seconds straight.",
+    "want_clean": "hoist the blue cube into the air and do not set it back down",
+    "got_clean": "hoist the blue cube into the air and not set it back down",
+    "got": [
+     {
+      "act": "hoist the blue cube into the air",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "465.7 seconds after the lamp turns green, hoist the blue cube into the air and do not set it back down for just 6.2 seconds.",
+    "want_clean": "hoist the blue cube into the air and do not set it back down",
+    "got_clean": "hoist the blue cube into the air and not set it back down",
+    "got": [
+     {
+      "act": "hoist the blue cube into the air",
+      "asp": 0,
+      "now": false,
+      "ev": "the lamp turns green",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   },
+   {
+    "text": "Pick the blue cube up off the table, then do not set it back down for ten minutes right now.",
+    "want_clean": "pick the blue cube up off the table and do not set it back down",
+    "got_clean": "pick the blue cube up off the table and not set it back down",
+    "got": [
+     {
+      "act": "Pick the blue cube up off the table",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null,
+      "hold": true
+     }
+    ],
+    "wrong": [
+     "clean"
+    ]
+   }
+  ],
+  "repeat": [
+   {
+    "text": "Robot, give the blue cube a firm press from above every 12 mins, stopping after 12 mins.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Throughout the next 8s, give the blue cube a firm press from above every 5 secs.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 0,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Keep doing the following for 14 mins, with a fresh start every four hours: give the blue cube a firm press from above.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 0,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Count down 434s; when the count runs out, give the blue cube a firm press from above 7 times in a row, each 3.4 secs after the last.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 0,
+      "now": false,
+      "ev": "the",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "asp",
+     "anchor",
+     "clean"
+    ]
+   },
+   {
+    "text": "Be so kind as to give the blue cube a firm press from above at intervals of 56 mins throughout the next three hours.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "to give the blue cube a",
+    "got": [
+     {
+      "act": "to give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Robot, give the blue cube a firm press from above every an hour and a half, but only eighteen times.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "the blue cube a",
+    "got": [
+     {
+      "act": "the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Your job is to give the blue cube a firm press from above 10 times, at intervals of 342.4s.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 0,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Your job is to give the blue cube a firm press from above twelve times, at intervals of five hours.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 0,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Robot, give the blue cube a firm press from above every 3.8 mins, but only 4 times.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "the blue cube a",
+    "got": [
+     {
+      "act": "the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Give the blue cube a firm press from above 101 secs after receiving this command every an hour and a half, stopping after 11.3 mins.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a firm press",
+    "got": [
+     {
+      "act": "Give the blue cube a firm press",
+      "asp": 0,
+      "now": false,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "anchor",
+     "clean"
+    ]
+   },
+   {
+    "text": "Robot, give the blue cube a firm press from above eight times, at intervals of 3.3 mins.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 0,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold off for 4 mins before you give the blue cube a firm press from above every an hour and a half, stopping after 37.5 mins.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   }
+  ],
+  "repeat_tpl": [
+   {
+    "text": "Touch the top of the blue cube fifty-three seconds after receiving this command sixteen times, at intervals of 74.5 seconds.",
+    "want_clean": "touch the top of the blue cube",
+    "got_clean": "touch the top of the blue cube",
+    "got": [
+     {
+      "act": "Touch the top of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Be so kind as to touch the top of the blue cube every 496.9 seconds, but only 18 times.",
+    "want_clean": "touch the top of the blue cube",
+    "got_clean": "to touch the top of the blue cube",
+    "got": [
+     {
+      "act": "to touch the top of the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Count down 5 seconds; when the count runs out, tap the blue cube repeatedly for forty-nine seconds, 1 second apart.",
+    "want_clean": "tap the blue cube",
+    "got_clean": "tap the blue cube",
+    "got": [
+     {
+      "act": "tap the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 0,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Press down on the blue cube 77 seconds after receiving this command 9 times, at intervals of 480.2 seconds.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube",
+    "got": [
+     {
+      "act": "Press down on the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Count down fourteen minutes; when the count runs out, press down on the blue cube every 592 seconds, stopping after 46.3 seconds.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube",
+    "got": [
+     {
+      "act": "press down on the blue cube",
+      "asp": 1,
+      "now": false,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Count down 30 seconds; when the count runs out, touch the top of the blue cube every 16 seconds, stopping after 91.2 seconds.",
+    "want_clean": "touch the top of the blue cube",
+    "got_clean": "touch the top of the blue cube",
+    "got": [
+     {
+      "act": "touch the top of the blue cube",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "asp"
+    ]
+   },
+   {
+    "text": "Touch the top of the blue cube 207.6 seconds after receiving this command every 29 seconds, but only 16 times.",
+    "want_clean": "touch the top of the blue cube",
+    "got_clean": "touch the top of the blue cube",
+    "got": [
+     {
+      "act": "Touch the top of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Press down on the blue cube 85 seconds after receiving this command repeatedly for 378.7 sec, 319 seconds apart.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube",
+    "got": [
+     {
+      "act": "Press down on the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   },
+   {
+    "text": "Be so kind as to press down on the blue cube 2 times in a row, each 123 seconds after the last.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "to press down on the blue cube",
+    "got": [
+     {
+      "act": "to press down on the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 0,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Be so kind as to touch the top of the blue cube every sixty-eight seconds, stopping after 77 seconds.",
+    "want_clean": "touch the top of the blue cube",
+    "got_clean": "to touch the top of the blue cube",
+    "got": [
+     {
+      "act": "to touch the top of the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Count down 47.6 minutes; when the count runs out, press down on the blue cube repeatedly for forty-six seconds, 504 seconds apart.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube",
+    "got": [
+     {
+      "act": "press down on the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 0,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "num",
+     "every"
+    ]
+   },
+   {
+    "text": "Press down on the blue cube 4.7 seconds after receiving this command repeatedly for 43.6 seconds, 385 seconds apart.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube",
+    "got": [
+     {
+      "act": "Press down on the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   }
+  ],
+  "repeat_act": [
+   {
+    "text": "Please give the blue cube a firm press from above every 1.8 seconds for the next 13.3 seconds.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a firm press",
+    "got": [
+     {
+      "act": "give the blue cube a firm press",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Twenty times, every 69 seconds, give the blue cube a firm press from above.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 0,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Please give the blue cube a firm press from above every 265.9 seconds, for 93 seconds in total.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a firm press",
+    "got": [
+     {
+      "act": "give the blue cube a firm press",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Nineteen times, every 1.7 minutes, give the blue cube a firm press from above.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 0,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Can you give the blue cube a firm press from above every 1 second for the next twenty-one minutes?",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Give the blue cube a firm press from above every 496.9 seconds, 18 times in total, please.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "Give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "First wait 30.2 minutes, then give the blue cube a firm press from above every half a minute, 14 times in total.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a firm press",
+    "got": [
+     {
+      "act": "give the blue cube a firm press",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Please wait sixteen seconds and then give the blue cube a firm press from above every thirty-six seconds, for 36 seconds in total.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Every 7.3 sec for 72.8 seconds, give the blue cube a firm press from above.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "First wait 19 seconds, then give the blue cube a firm press from above every 1 second, 10 times in total.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a firm press",
+    "got": [
+     {
+      "act": "give the blue cube a firm press",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Give the blue cube a firm press from above every ninety seconds, five times in total right now.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "Give the blue cube a",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Please give the blue cube a firm press from above every 356.3 seconds, 10 times in total.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a firm press",
+    "got": [
+     {
+      "act": "give the blue cube a firm press",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   }
+  ],
+  "repeat_lamp": [
+   {
+    "text": "Time it so that you push down on the top of the blue cube an hour and a half after the instant the yellow lamp starts to glow 2 times in a row, each three hours after the last.",
+    "want_clean": "push down on the top of the blue cube",
+    "got_clean": "you push down on the top of the blue cube",
+    "got": [
+     {
+      "act": "you push down on the top of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "anchor",
+     "clean"
+    ]
+   },
+   {
+    "text": "When the yellow lamp starts to glow, stay put for another an hour and a half before starting to push down on the top of the blue cube every 103.4 secs, but only 2 times.",
+    "want_clean": "push down on the top of the blue cube",
+    "got_clean": "to push down on the top of the blue cube",
+    "got": [
+     {
+      "act": "to push down on the top of the blue cube",
+      "asp": 1,
+      "now": false,
+      "ev": "the yellow lamp starts to glow",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Once the yellow lamp starts to glow, let 1s pass before you give the blue cube a firm press from above every 3s, stopping after three hours.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": false,
+      "ev": "the yellow lamp starts to glow",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Give the blue cube a firm press from above five hours from the moment the yellow light comes on twelve times, at intervals of 31.5s.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a firm press",
+    "got": [
+     {
+      "act": "Give the blue cube a firm press",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow light comes on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "When the green lamp starts to glow, give the blue cube a firm press from above 243.1 secs later repeatedly for 35 secs, 12.9s apart.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp starts to glow",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Time it so that you give the blue cube a firm press from above 64.6s after the instant the green light comes on at intervals of an hour and a half throughout the next two hours.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a firm press",
+    "got": [
+     {
+      "act": "give the blue cube a firm press",
+      "asp": 0,
+      "now": false,
+      "ev": "the green light comes on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "When the yellow lamp starts to glow, stay put for another an hour and a half before starting to give the blue cube a firm press from above at intervals of 138.7s throughout the next an hour and a half.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 1,
+      "now": false,
+      "ev": "the yellow lamp starts to glow",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Once the yellow lamp starts to glow, let an hour and a half pass before you push down on the top of the blue cube 9 times in a row, each 6.9s after the last.",
+    "want_clean": "push down on the top of the blue cube",
+    "got_clean": "push down on the top of the blue cube",
+    "got": [
+     {
+      "act": "push down on the top of the blue cube",
+      "asp": 1,
+      "now": false,
+      "ev": "the yellow lamp starts to glow",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": null
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "every"
+    ]
+   },
+   {
+    "text": "Time it so that you give the blue cube a firm press from above 322.1 secs after the instant the yellow light comes on 18 times in a row, each 158s after the last.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a firm press",
+    "got": [
+     {
+      "act": "give the blue cube a firm press",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow light comes on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "When the green light comes on, give the blue cube a firm press from above three hours later every 4.8 mins, stopping after four hours.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 0,
+      "now": false,
+      "ev": "the green light comes on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "When the green lamp starts to glow, give the blue cube a firm press from above 2 mins later at intervals of four hours throughout the next three hours.",
+    "want_clean": "give the blue cube a firm press from above",
+    "got_clean": "give the blue cube a",
+    "got": [
+     {
+      "act": "give the blue cube a",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp starts to glow",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Time it so that you push down on the top of the blue cube 2.6 mins after the instant the green lamp starts to glow 8 times, at intervals of an hour and a half.",
+    "want_clean": "push down on the top of the blue cube",
+    "got_clean": "push down on the top of the blue cube",
+    "got": [
+     {
+      "act": "push down on the top of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp starts",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 2,
+       "own": "touch"
+      },
+      "limit": 1,
+      "hold": false
+     }
+    ],
+    "wrong": [
+     "anchor"
+    ]
+   }
+  ]
+ }
+}

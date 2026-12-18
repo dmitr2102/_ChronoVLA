@@ -1,0 +1,3671 @@
+{
+ "name": "plan3_a1",
+ "split": "dev",
+ "n": 1000,
+ "train_args": {
+  "cmd": "train",
+  "name": "plan3_a1",
+  "steps": 4000,
+  "batch": 64,
+  "lr": 0.0005,
+  "n": 1000,
+  "qmode": "wide",
+  "seed": 1,
+  "split": "dev",
+  "tag": "",
+  "refmix": 0.4,
+  "aug": 0.5,
+  "robot_acts": 1,
+  "compose": 0.75
+ },
+ "metrics": {
+  "seen": {
+   "all": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.888
+   },
+   "single": {
+    "count": 388,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "double": {
+    "count": 493,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.7728
+   },
+   "untimed": {
+    "count": 119,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 82,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "tpl": {
+   "all": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.754
+   },
+   "single": {
+    "count": 430,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "double": {
+    "count": 482,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.4896
+   },
+   "untimed": {
+    "count": 88,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 108,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "act": {
+   "all": {
+    "count": 1000,
+    "full": 0.829,
+    "bind": 0.999,
+    "n": 0.999,
+    "act": 0.829,
+    "asp": 0.999,
+    "num": 0.999,
+    "anchor": 0.999,
+    "color": 0.999,
+    "end": 0.999,
+    "every": 0.999,
+    "clean": 0.829,
+    "order": 0.88
+   },
+   "single": {
+    "count": 380,
+    "full": 0.8868,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.8868,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.8868,
+    "order": 1.0
+   },
+   "double": {
+    "count": 498,
+    "full": 0.7791,
+    "bind": 0.998,
+    "n": 0.998,
+    "act": 0.7791,
+    "asp": 0.998,
+    "num": 0.998,
+    "anchor": 0.998,
+    "color": 0.998,
+    "end": 0.998,
+    "every": 0.998,
+    "clean": 0.7791,
+    "order": 0.759
+   },
+   "untimed": {
+    "count": 122,
+    "full": 0.8525,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.8525,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.8525,
+    "order": 1.0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 87,
+    "full": 0.6667,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.6667,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.6667,
+    "order": 0.0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "evt": {
+   "all": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.873
+   },
+   "single": {
+    "count": 390,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "double": {
+    "count": 610,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.7918
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 93,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "fmt": {
+   "all": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.884
+   },
+   "single": {
+    "count": 442,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "double": {
+    "count": 558,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.7921
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 86,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "all": {
+   "all": {
+    "count": 1000,
+    "full": 0.784,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.784,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.784,
+    "order": 0.754
+   },
+   "single": {
+    "count": 407,
+    "full": 0.8378,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.8378,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.8378,
+    "order": 1.0
+   },
+   "double": {
+    "count": 502,
+    "full": 0.7012,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.7012,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.7012,
+    "order": 0.51
+   },
+   "untimed": {
+    "count": 91,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 131,
+    "full": 0.5878,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.5878,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.5878,
+    "order": 0.0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "lift": {
+   "all": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "single": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "hold": {
+   "all": {
+    "count": 1000,
+    "full": 0.941,
+    "bind": 0.999,
+    "n": 1.0,
+    "act": 0.941,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 0.999,
+    "every": 1.0,
+    "clean": 0.941,
+    "order": 0.892
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 1000,
+    "full": 0.941,
+    "bind": 0.999,
+    "n": 1.0,
+    "act": 0.941,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 0.999,
+    "every": 1.0,
+    "clean": 0.941,
+    "order": 0.892
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 108,
+    "full": 0.7778,
+    "bind": 0.9907,
+    "n": 1.0,
+    "act": 0.7778,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 0.9907,
+    "every": 1.0,
+    "clean": 0.7778,
+    "order": 0.0
+   },
+   "start_untimed": {
+    "count": 464,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "start_now": {
+    "count": 223,
+    "full": 0.8834,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.8834,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.8834,
+    "order": 1.0
+   },
+   "start_lamp": {
+    "count": 182,
+    "full": 0.9505,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.9505,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.9505,
+    "order": 1.0
+   },
+   "start_cross": {
+    "count": 131,
+    "full": 0.8168,
+    "bind": 0.9924,
+    "n": 1.0,
+    "act": 0.8168,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 0.9924,
+    "every": 1.0,
+    "clean": 0.8168,
+    "order": 0.1756
+   },
+   "by_tpl": {
+    "[once {E}, wait {Q} and then] {A} [for a period of {D}].": {
+     "count": 20,
+     "full": 0.65
+    },
+    "[once {E}, wait {Q} and then] {A} [for precisely {D}].": {
+     "count": 13,
+     "full": 0.8462
+    },
+    "[once {E}, wait {Q} and then] {A}, and then {H} [for a period of {D}].": {
+     "count": 27,
+     "full": 1.0
+    },
+    "[once {E}, wait {Q} and then] {A}, and then {H} [for precisely {D}].": {
+     "count": 28,
+     "full": 1.0
+    },
+    "[once {E}, wait {Q} and then] {A}, and then {H}.": {
+     "count": 8,
+     "full": 1.0
+    },
+    "[once {E}, wait {Q} and then] {A}.": {
+     "count": 5,
+     "full": 1.0
+    },
+    "[wait for {Q} and then] {A} [for a period of {D}].": {
+     "count": 19,
+     "full": 1.0
+    },
+    "[wait for {Q} and then] {A} [for precisely {D}].": {
+     "count": 23,
+     "full": 1.0
+    },
+    "[wait for {Q} and then] {A}, and then {H} [for a period of {D}].": {
+     "count": 17,
+     "full": 1.0
+    },
+    "[wait for {Q} and then] {A}, and then {H} [for precisely {D}].": {
+     "count": 25,
+     "full": 1.0
+    },
+    "[wait for {Q} and then] {A}, and then {H}.": {
+     "count": 9,
+     "full": 1.0
+    },
+    "[wait for {Q} and then] {A}.": {
+     "count": 5,
+     "full": 1.0
+    },
+    "go ahead and {A} [for a period of {D}].": {
+     "count": 62,
+     "full": 1.0
+    },
+    "go ahead and {A} [for precisely {D}].": {
+     "count": 81,
+     "full": 1.0
+    },
+    "go ahead and {A}, and then {H} [for a period of {D}].": {
+     "count": 116,
+     "full": 1.0
+    },
+    "go ahead and {A}, and then {H} [for precisely {D}].": {
+     "count": 130,
+     "full": 1.0
+    },
+    "go ahead and {A}, and then {H}.": {
+     "count": 44,
+     "full": 1.0
+    },
+    "go ahead and {A}.": {
+     "count": 31,
+     "full": 1.0
+    },
+    "{A} [for a period of {D}][, beginning in {Q}].": {
+     "count": 13,
+     "full": 0.4615
+    },
+    "{A} [for a period of {D}][, starting exactly {Q} after {E}].": {
+     "count": 14,
+     "full": 0.3571
+    },
+    "{A} [for precisely {D}][, beginning in {Q}].": {
+     "count": 11,
+     "full": 0.7273
+    },
+    "{A} [for precisely {D}][, starting exactly {Q} after {E}].": {
+     "count": 11,
+     "full": 0.5455
+    },
+    "{A} [in exactly {Q}] [for a period of {D}].": {
+     "count": 16,
+     "full": 0.3125
+    },
+    "{A} [in exactly {Q}] [for precisely {D}].": {
+     "count": 20,
+     "full": 0.35
+    },
+    "{A} [in exactly {Q}], and then {H} [for a period of {D}].": {
+     "count": 28,
+     "full": 1.0
+    },
+    "{A} [in exactly {Q}], and then {H} [for precisely {D}].": {
+     "count": 44,
+     "full": 1.0
+    },
+    "{A} [in exactly {Q}], and then {H}.": {
+     "count": 11,
+     "full": 1.0
+    },
+    "{A} [in exactly {Q}].": {
+     "count": 6,
+     "full": 0.6667
+    },
+    "{A} [precisely {Q} after {E}] [for a period of {D}].": {
+     "count": 16,
+     "full": 1.0
+    },
+    "{A} [precisely {Q} after {E}] [for precisely {D}].": {
+     "count": 12,
+     "full": 1.0
+    },
+    "{A} [precisely {Q} after {E}], and then {H} [for a period of {D}].": {
+     "count": 24,
+     "full": 1.0
+    },
+    "{A} [precisely {Q} after {E}], and then {H} [for precisely {D}].": {
+     "count": 21,
+     "full": 1.0
+    },
+    "{A} [precisely {Q} after {E}], and then {H}.": {
+     "count": 6,
+     "full": 1.0
+    },
+    "{A} [precisely {Q} after {E}].": {
+     "count": 2,
+     "full": 1.0
+    },
+    "{A}, and then {H} [for a period of {D}][, beginning in {Q}].": {
+     "count": 15,
+     "full": 1.0
+    },
+    "{A}, and then {H} [for a period of {D}][, starting exactly {Q} after {E}].": {
+     "count": 17,
+     "full": 1.0
+    },
+    "{A}, and then {H} [for precisely {D}][, beginning in {Q}].": {
+     "count": 16,
+     "full": 1.0
+    },
+    "{A}, and then {H} [for precisely {D}][, starting exactly {Q} after {E}].": {
+     "count": 11,
+     "full": 1.0
+    },
+    "{A}, and then {H}[, beginning in {Q}].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "{A}, and then {H}[, starting exactly {Q} after {E}].": {
+     "count": 6,
+     "full": 1.0
+    },
+    "{A}[, beginning in {Q}].": {
+     "count": 7,
+     "full": 1.0
+    },
+    "{A}[, starting exactly {Q} after {E}].": {
+     "count": 4,
+     "full": 1.0
+    }
+   }
+  },
+  "hold_tpl": {
+   "all": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.87
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.87
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 130,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.0
+   },
+   "start_untimed": {
+    "count": 456,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "start_now": {
+    "count": 206,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "start_lamp": {
+    "count": 184,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 1.0
+   },
+   "start_cross": {
+    "count": 154,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.1558
+   }
+  },
+  "hold_act": {
+   "all": {
+    "count": 1000,
+    "full": 0.907,
+    "bind": 0.998,
+    "n": 1.0,
+    "act": 0.907,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 0.998,
+    "every": 1.0,
+    "clean": 0.907,
+    "order": 0.872
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 1000,
+    "full": 0.907,
+    "bind": 0.998,
+    "n": 1.0,
+    "act": 0.907,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 0.998,
+    "every": 1.0,
+    "clean": 0.907,
+    "order": 0.872
+   },
+   "repeat": {
+    "count": 0
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 128,
+    "full": 0.7422,
+    "bind": 0.9844,
+    "n": 1.0,
+    "act": 0.7422,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 0.9844,
+    "every": 1.0,
+    "clean": 0.7422,
+    "order": 0.0
+   },
+   "start_untimed": {
+    "count": 470,
+    "full": 0.8894,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.8894,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.8894,
+    "order": 1.0
+   },
+   "start_now": {
+    "count": 187,
+    "full": 0.984,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.984,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.984,
+    "order": 1.0
+   },
+   "start_lamp": {
+    "count": 186,
+    "full": 0.9731,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.9731,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.9731,
+    "order": 1.0
+   },
+   "start_cross": {
+    "count": 157,
+    "full": 0.7898,
+    "bind": 0.9873,
+    "n": 1.0,
+    "act": 0.7898,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 0.9873,
+    "every": 1.0,
+    "clean": 0.7898,
+    "order": 0.1847
+   }
+  },
+  "repeat": {
+   "all": {
+    "count": 1000,
+    "full": 0.875,
+    "bind": 0.981,
+    "n": 1.0,
+    "act": 0.894,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.981,
+    "clean": 0.894,
+    "order": 0.484
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 1000,
+    "full": 0.875,
+    "bind": 0.981,
+    "n": 1.0,
+    "act": 0.894,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.981,
+    "clean": 0.894,
+    "order": 0.484
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 587,
+    "full": 0.9847,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.9847,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.9847,
+    "order": 0.4872
+   },
+   "start_now": {
+    "count": 413,
+    "full": 0.7191,
+    "bind": 0.954,
+    "n": 1.0,
+    "act": 0.7651,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.954,
+    "clean": 0.7651,
+    "order": 0.4794
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   },
+   "by_tpl": {
+    "[for {M}, once every {P},] {A}.": {
+     "count": 64,
+     "full": 1.0
+    },
+    "[once every {P},] {A}[, {N}].": {
+     "count": 52,
+     "full": 1.0
+    },
+    "[wait for {Q} and then] {A} [at intervals of {P} for {M}].": {
+     "count": 97,
+     "full": 0.0
+    },
+    "[wait for {Q} and then] {A} [{N} at intervals of {P}].": {
+     "count": 90,
+     "full": 1.0
+    },
+    "go ahead and {A} [at intervals of {P} for {M}].": {
+     "count": 234,
+     "full": 0.9615
+    },
+    "go ahead and {A} [{N} at intervals of {P}].": {
+     "count": 237,
+     "full": 1.0
+    },
+    "{A} [in exactly {Q}] [at intervals of {P} for {M}].": {
+     "count": 101,
+     "full": 0.8911
+    },
+    "{A} [in exactly {Q}] [{N} at intervals of {P}].": {
+     "count": 125,
+     "full": 0.936
+    }
+   }
+  },
+  "repeat_tpl": {
+   "all": {
+    "count": 1000,
+    "full": 0.883,
+    "bind": 0.97,
+    "n": 1.0,
+    "act": 0.912,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.97,
+    "clean": 0.912,
+    "order": 0.516
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 1000,
+    "full": 0.883,
+    "bind": 0.97,
+    "n": 1.0,
+    "act": 0.912,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.97,
+    "clean": 0.912,
+    "order": 0.516
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 619,
+    "full": 0.9806,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 0.9806,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 0.9806,
+    "order": 0.4798
+   },
+   "start_now": {
+    "count": 381,
+    "full": 0.7244,
+    "bind": 0.9213,
+    "n": 1.0,
+    "act": 0.8005,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.9213,
+    "clean": 0.8005,
+    "order": 0.5748
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "repeat_act": {
+   "all": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.756
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 1000,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.756
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 622,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.7299
+   },
+   "start_now": {
+    "count": 378,
+    "full": 1.0,
+    "bind": 1.0,
+    "n": 1.0,
+    "act": 1.0,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 1.0,
+    "clean": 1.0,
+    "order": 0.7989
+   },
+   "start_lamp": {
+    "count": 0
+   },
+   "start_cross": {
+    "count": 0
+   }
+  },
+  "repeat_lamp": {
+   "all": {
+    "count": 1000,
+    "full": 0.718,
+    "bind": 0.993,
+    "n": 1.0,
+    "act": 0.725,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.993,
+    "clean": 0.725,
+    "order": 0.509
+   },
+   "single": {
+    "count": 0
+   },
+   "double": {
+    "count": 0
+   },
+   "untimed": {
+    "count": 0
+   },
+   "hold": {
+    "count": 0
+   },
+   "repeat": {
+    "count": 1000,
+    "full": 0.718,
+    "bind": 0.993,
+    "n": 1.0,
+    "act": 0.725,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.993,
+    "clean": 0.725,
+    "order": 0.509
+   },
+   "double_cross": {
+    "count": 0
+   },
+   "cross3": {
+    "count": 0
+   },
+   "start_untimed": {
+    "count": 0
+   },
+   "start_now": {
+    "count": 0
+   },
+   "start_lamp": {
+    "count": 1000,
+    "full": 0.718,
+    "bind": 0.993,
+    "n": 1.0,
+    "act": 0.725,
+    "asp": 1.0,
+    "num": 1.0,
+    "anchor": 1.0,
+    "color": 1.0,
+    "end": 1.0,
+    "every": 0.993,
+    "clean": 0.725,
+    "order": 0.509
+   },
+   "start_cross": {
+    "count": 0
+   }
+  }
+ },
+ "failures": {
+  "seen": [],
+  "tpl": [],
+  "act": [
+   {
+    "text": "Take hold of the blue cube eighty-two seconds after the lamp turns yellow and set it on the red disc 169 seconds after the green lamp lights up.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the lamp turns yellow",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp lights up",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube exactly 4.7 minutes after the lamp turns green, then set it on the red disc.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the lamp turns green",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube in 14.8 seconds and set it on the red disc 42.6 seconds after the yellow light comes on.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow light comes on",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube and set it on the red disc, please.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube in 473.1 seconds and set it on the red disc seventy-eight seconds after the yellow lamp lights up.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp lights up",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube 114.4 seconds after the yellow lamp lights up and set it on the red disc 1 minute after the green light comes on.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp lights up",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the green light comes on",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube in 4.8 minutes and then set it on the red disc.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube and set it on the red disc, please.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube in 126 sec and set it on the red disc in ten seconds.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube and set it on the red disc: the first 35 minutes after the yellow light comes on, the second 12 seconds after the lamp turns green.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow light comes on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the lamp turns green",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube and set it on the red disc. Do the former 353.9 seconds after the green light comes on and the latter 2.9 seconds after the lamp turns yellow.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the green light comes on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the lamp turns yellow",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube 98 seconds after the green light comes on and then set it on the red disc.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the green light comes on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   }
+  ],
+  "evt": [],
+  "fmt": [],
+  "all": [
+   {
+    "text": "Take hold of the blue cube and set it on the red disc: the first one 15.5s after the yellow lamp switches on and the second one 482s after the yellow lamp switches on.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube and set it on the red disc: the first one an hour and a half after the green lamp switches on and the second one 7.2s after the yellow lamp switches on.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube and set it on the red disc: the second one 19 mins after the yellow lamp switches on and the first one 2 mins after the yellow lamp switches on.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube exactly an hour and a half after the yellow lamp switches on, and set it on the red disc exactly 378.3s after the green lamp switches on.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube and set it on the red disc: the first one 32.5 mins after the green lamp switches on and the second one 188.6 secs after the green lamp switches on.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube and set it on the red disc: the first one 12 secs after the yellow lamp switches on and the second one 31 mins after the green lamp switches on.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube and set it on the red disc: the first one 63 secs after the green lamp switches on and the second one two hours after the yellow lamp switches on.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube exactly 3 mins after the green lamp switches on, and set it on the red disc exactly an hour and a half after the yellow lamp switches on.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube and set it on the red disc: the second one two hours after the yellow lamp switches on and the first one four hours after the green lamp switches on.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube and set it on the red disc: the first one 16.3s after the green lamp switches on and the second one 19 mins after the green lamp switches on.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube in exactly an hour and a half, then set it on the red disc.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Take hold of the blue cube and set it on the red disc: the second one 40s after the green lamp switches on and the first one five hours after the yellow lamp switches on.",
+    "want_clean": "take hold of the blue cube and set it on the red disc",
+    "got_clean": "hold of the blue cube and set it on the red disc",
+    "got": [
+     {
+      "act": "hold of the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 1,
+      "end": null,
+      "every": null,
+      "limit": null
+     },
+     {
+      "act": "set it on the red disc",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   }
+  ],
+  "lift": [],
+  "hold": [
+   {
+    "text": "Once the green lamp switches on, wait 54 mins and then hold down the blue cube for a period of an hour and a half.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "hold down the blue cube for",
+      "asp": 1,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Keep the blue cube up in the air in exactly 6.3 mins for precisely two hours.",
+    "want_clean": "keep the blue cube up in the air",
+    "got_clean": "keep the blue cube up",
+    "got": [
+     {
+      "act": "Keep the blue cube up",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for a period of 4.4 secs, starting exactly an hour and a half after the green lamp switches on.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Keep the blue cube up in the air in exactly 565.6s for precisely 2 secs.",
+    "want_clean": "keep the blue cube up in the air",
+    "got_clean": "keep the blue cube up",
+    "got": [
+     {
+      "act": "Keep the blue cube up",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Keep the blue cube up in the air in exactly 2s for a period of 2.8 mins.",
+    "want_clean": "keep the blue cube up in the air",
+    "got_clean": "keep the blue cube up",
+    "got": [
+     {
+      "act": "Keep the blue cube up",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Keep the blue cube up in the air in exactly 273.8 secs.",
+    "want_clean": "keep the blue cube up in the air",
+    "got_clean": "keep the blue cube up",
+    "got": [
+     {
+      "act": "Keep the blue cube up",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Keep the blue cube up in the air in exactly 9 mins for a period of five hours.",
+    "want_clean": "keep the blue cube up in the air",
+    "got_clean": "keep the blue cube up",
+    "got": [
+     {
+      "act": "Keep the blue cube up",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "lifted"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for a period of 10 mins, starting exactly four hours after the green lamp switches on.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for a period of 76.4 secs, starting exactly an hour and a half after the green lamp switches on.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for precisely an hour and a half, starting exactly 148.9 secs after the green lamp switches on.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for a period of five hours, beginning in an hour and a half.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for a period of 20 secs, beginning in 2.4 mins.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   }
+  ],
+  "hold_tpl": [],
+  "hold_act": [
+   {
+    "text": "Hold down the blue cube for exactly seventy-seven seconds, starting in 4.4 minutes.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for a full 2 min, please.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for 20.8 seconds, starting four minutes after the moment the lamp turns green.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": false,
+      "ev": "the lamp turns green",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for 59 minutes, beginning 31.2 seconds from now.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for a full sixty-six seconds.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for just three minutes right now.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for a full 51.9 sec, starting in 231 seconds.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "2.7 seconds after the green lamp lights up, hold down the blue cube for fifty-four seconds.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "hold down the blue cube for",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp lights up",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for sixteen seconds straight, please.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "First wait fifty-eight seconds, then hold down the blue cube for ten seconds.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "hold down the blue cube for",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": {
+       "q": 1,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for 19 seconds right now.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Hold down the blue cube for just 1.5 seconds, starting 21 seconds after the green light comes on.",
+    "want_clean": "hold down the blue cube",
+    "got_clean": "hold down the blue cube for",
+    "got": [
+     {
+      "act": "Hold down the blue cube for",
+      "asp": 1,
+      "now": false,
+      "ev": "the green light comes on",
+      "q": 1,
+      "end": {
+       "q": 0,
+       "own": "touch"
+      },
+      "every": null,
+      "limit": null
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   }
+  ],
+  "repeat": [
+   {
+    "text": "Push down on the blue cube in exactly 251.3s at intervals of 533.1s for 27.7 secs.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube",
+    "got": [
+     {
+      "act": "Push down on the blue cube",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "every"
+    ]
+   },
+   {
+    "text": "Wait for four hours and then push down on the blue cube at intervals of two hours for 13.4 mins.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Push down on the blue cube in exactly 59.3 secs at intervals of an hour and a half for two hours.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube",
+    "got": [
+     {
+      "act": "Push down on the blue cube",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "every"
+    ]
+   },
+   {
+    "text": "Wait for an hour and a half and then push down on the blue cube at intervals of an hour and a half for 5.6s.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait for 154 secs and then push down on the blue cube at intervals of 10.6 mins for an hour and a half.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait for 8.7 mins and then push down on the blue cube at intervals of an hour and a half for an hour and a half.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait for 20 secs and then push down on the blue cube at intervals of 7s for an hour and a half.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Go ahead and push down on the blue cube at intervals of an hour and a half for 513.9 secs.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait for an hour and a half and then push down on the blue cube at intervals of 72s for 18.1s.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait for 252.7s and then push down on the blue cube at intervals of 1s for 9 mins.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait for 20 mins and then push down on the blue cube at intervals of 19 mins for 33.6s.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Push down on the blue cube in exactly 20.2 secs at intervals of an hour and a half for five hours.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube",
+    "got": [
+     {
+      "act": "Push down on the blue cube",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "every"
+    ]
+   }
+  ],
+  "repeat_tpl": [
+   {
+    "text": "Wait for fourteen seconds and then press down on the blue cube at intervals of 22.5 minutes for twelve seconds.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube at",
+    "got": [
+     {
+      "act": "press down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait for sixty-four seconds and then press down on the blue cube at intervals of 1.6 seconds for 5 minutes.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube at",
+    "got": [
+     {
+      "act": "press down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait for 582 seconds and then tap the blue cube at intervals of 61 seconds for five and a half minutes.",
+    "want_clean": "tap the blue cube",
+    "got_clean": "tap the blue cube at",
+    "got": [
+     {
+      "act": "tap the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait for 4 minutes and then press down on the blue cube at intervals of half a minute for 1.1 seconds.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube at",
+    "got": [
+     {
+      "act": "press down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait for twenty-one minutes and then press down on the blue cube at intervals of 48.8 seconds for 36 seconds.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube at",
+    "got": [
+     {
+      "act": "press down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Touch the top of the blue cube in exactly seventy-nine seconds at intervals of 1 second for 14 seconds.",
+    "want_clean": "touch the top of the blue cube",
+    "got_clean": "touch the top of the blue cube",
+    "got": [
+     {
+      "act": "Touch the top of the blue cube",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "every"
+    ]
+   },
+   {
+    "text": "Wait for 54 seconds and then press down on the blue cube at intervals of 58 seconds for 1.5 seconds.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube at",
+    "got": [
+     {
+      "act": "press down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait for half a minute and then tap the blue cube at intervals of 6.1 seconds for 39 seconds.",
+    "want_clean": "tap the blue cube",
+    "got_clean": "tap the blue cube at",
+    "got": [
+     {
+      "act": "tap the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Wait for a minute and then tap the blue cube at intervals of 8.2 seconds for 20.9 seconds.",
+    "want_clean": "tap the blue cube",
+    "got_clean": "tap the blue cube at",
+    "got": [
+     {
+      "act": "tap the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Go ahead and tap the blue cube at intervals of forty-two minutes for nineteen seconds.",
+    "want_clean": "tap the blue cube",
+    "got_clean": "tap the blue cube at",
+    "got": [
+     {
+      "act": "tap the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": null,
+      "end": null,
+      "every": {
+       "q": 0,
+       "own": "touch"
+      },
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Touch the top of the blue cube in exactly 17 minutes at intervals of 31.1 seconds for 38.6 minutes.",
+    "want_clean": "touch the top of the blue cube",
+    "got_clean": "touch the top of the blue cube",
+    "got": [
+     {
+      "act": "Touch the top of the blue cube",
+      "asp": 0,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "every"
+    ]
+   },
+   {
+    "text": "Wait for thirty-five seconds and then press down on the blue cube at intervals of 153 seconds for 5 seconds.",
+    "want_clean": "press down on the blue cube",
+    "got_clean": "press down on the blue cube at",
+    "got": [
+     {
+      "act": "press down on the blue cube at",
+      "asp": 1,
+      "now": true,
+      "ev": "",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   }
+  ],
+  "repeat_act": [],
+  "repeat_lamp": [
+   {
+    "text": "Once the yellow lamp switches on, wait 11.5 mins and then push down on the blue cube at intervals of 53.5 secs for three hours.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Once the yellow lamp switches on, wait an hour and a half and then push down on the blue cube at intervals of an hour and a half for two hours.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Once the green lamp switches on, wait 7.8 mins and then push down on the blue cube at intervals of an hour and a half for an hour and a half.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Once the green lamp switches on, wait an hour and a half and then push down on the blue cube at intervals of 6.4 mins for 5 mins.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Once the green lamp switches on, wait an hour and a half and then push down on the blue cube at intervals of two hours for 26.1 secs.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Once the yellow lamp switches on, wait four hours and then push down on the blue cube at intervals of 2.6s for 556.4 secs.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Once the green lamp switches on, wait an hour and a half and then push down on the blue cube at intervals of two hours for 8 mins.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Once the green lamp switches on, wait an hour and a half and then push down on the blue cube at intervals of two hours for two hours.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Once the yellow lamp switches on, wait 6.9 secs and then push down on the blue cube at intervals of 31 mins for three hours.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Once the yellow lamp switches on, wait four hours and then push down on the blue cube at intervals of four hours for five hours.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Once the yellow lamp switches on, wait 2.7 mins and then push down on the blue cube at intervals of 258s for 25s.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube at",
+    "got": [
+     {
+      "act": "push down on the blue cube at",
+      "asp": 1,
+      "now": false,
+      "ev": "the yellow lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": {
+       "q": 1,
+       "own": "touch"
+      },
+      "limit": 2
+     }
+    ],
+    "wrong": [
+     "act",
+     "clean"
+    ]
+   },
+   {
+    "text": "Push down on the blue cube precisely an hour and a half after the green lamp switches on at intervals of 11 mins for 3s.",
+    "want_clean": "push down on the blue cube",
+    "got_clean": "push down on the blue cube",
+    "got": [
+     {
+      "act": "Push down on the blue cube",
+      "asp": 0,
+      "now": false,
+      "ev": "the green lamp switches on",
+      "q": 0,
+      "end": null,
+      "every": null,
+      "limit": 1
+     }
+    ],
+    "wrong": [
+     "every"
+    ]
+   }
+  ]
+ }
+}

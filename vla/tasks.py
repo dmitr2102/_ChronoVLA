@@ -12,12 +12,19 @@
 готовиться за PREP шагов до момента (или сразу, как намерение стало известно, если времени меньше), до этого стоит.
 Намерение вида BEG — стоит до момента. Эпизоды, где действия наложились бы, не строятся (feasible).
 
+Этап 2, шаг 2а (удержание и повтор). У намерения появляются производные записи расписания, момент которых
+зависит от исполнения и до эпизода известен только примерно (est=True; точные значения решатель и подсчёт берут из
+событий эпизода):
+  * удержание: намерение вида END («закончить к моменту») — состояние, созданное действием (куб поднят; схват давит
+    на куб), кончается через sec секунд после своего события own («lifted» или «touch»);
+  * повтор: цепочка намерений «нажми к моменту» t_i = t_1 + i·P, где t_1 — первое своё касание.
+
     make_spec_m(suite, i) -> описание эпизода
 """
 import numpy as np
 
 import cmds
-from cmds import ACC, BEG, make_cmd, norm
+from cmds import ACC, BEG, END, count_text, make_cmd, norm
 from common import DT, EVENTS, FORMS_LAMP, FORMS_NOW, HOLES, LAMP_STEPS, TEMPLATES2, fmt_n, in_hole, make_spec2
 
 # За сколько шагов до момента решатель начинает готовиться к намерению вида ACC и какой наименьший запас нужен,
@@ -30,6 +37,12 @@ POST = {("place", ACC, False): 40, ("place", BEG, False): 130, ("pick", ACC, Fal
         ("lift", BEG, False): 90, ("lift", ACC, False): 40}
 GAP = 20                    # наименьшая пауза между концом одного действия и началом подготовки к следующему
 PREP_MAX = max(PREP.values())
+# Этап 2. Примерное время от начала действия до своего события (шагов): по нему строится примерное расписание.
+OWN_LAG = {("tap", ACC): 0, ("tap", BEG): 19, ("lift", ACC): 9, ("lift", BEG): 31}
+END_LEAD = dict(lift=14, tap=3)     # за сколько шагов до конца удержания решатель начинает заканчивать (примерно)
+END_POST = dict(lift=50, tap=30)    # через сколько шагов после конца удержания действие заведомо закончено
+CHAIN_LEAD, CHAIN_POST = 12, 30     # повтор: начало спуска до момента касания (примерно) и конец отхода после него
+HOLD_SEC, PERIOD_SEC, REPS = (2.0, 30.0), (2.0, 10.0), (2, 5)
 
 # Формулировки действий для эпизодов робота: шире, чем группа train в cmds.py. Генератор действий текста команды
 # не видит (только очищенный текст и содержание записей), поэтому формулировок можно дать больше; формулировки
@@ -86,6 +99,26 @@ MSUITES = {
     # шаг 1в: одно намерение со временем, действие задано (проверка переноса времени на действие, отложенное в обучении)
     "m1tap": dict(types=dict(single=1.0), fname="tap"),
     "m1pick": dict(types=dict(single=1.0), fname="pick"),
+    # этап 2, шаг 2а: удержание (категория 2) и повтор (категория 3). Виды эпизода: liftT — «подними куб» со временем
+    # (теперь с примерами), hold — «подними и держи N с» / «нажми и держи N с», repeat — «нажимай каждые P с, K раз».
+    "m3train": dict(types=dict(liftT=0.14, hold=0.50, repeat=0.36)),
+    "m3seen": dict(types=dict(liftT=0.14, hold=0.50, repeat=0.36)),
+    "mhold": dict(types=dict(hold=1.0), dur=True),                                     # удержание с длительностью, знакомые шаблоны
+    "mholdh": dict(types=dict(hold=1.0), dur=True, held=("tpl", "act"), split="test4"),     # отложенные шаблоны и формулировки
+    "mrep": dict(types=dict(repeat=1.0)),
+    "mreph": dict(types=dict(repeat=1.0), held=("tpl", "act"), split="test4"),
+    "mholdw": dict(types=dict(hold=1.0), dur=True, held=("tpl", "act"), split="test4", long=True, start="untimed"),   # удержание 10 минут
+    "mrepw": dict(types=dict(repeat=1.0), held=("tpl", "act"), split="test4", long=True, start="untimed"),          # период 2 минуты
+    "mreplamp": dict(types=dict(repeat=1.0), start="lamp"),           # повтор с началом от лампы: такого сочетания в обучении нет
+    # вторая итоговая группа шаблонов (test5): test4 просмотрена при доводке планировщика
+    "mholdh5": dict(types=dict(hold=1.0), dur=True, held=("tpl", "act"), split="test5"),
+    "mreph5": dict(types=dict(repeat=1.0), held=("tpl", "act"), split="test5"),
+    # отложены только шаблоны (как m2held на этапе 1): формулировки действия — из обучения; по ним считается критерий
+    "mholdt5": dict(types=dict(hold=1.0), dur=True, held=("tpl",), split="test5"),
+    "mrept5": dict(types=dict(repeat=1.0), held=("tpl",), split="test5"),
+    # масштаб без смены формулировок действия: удержание около 10 минут, период около 2 минут
+    "mholdw5": dict(types=dict(hold=1.0), dur=True, held=("tpl",), split="test5", long=True, start="untimed"),
+    "mrepw5": dict(types=dict(repeat=1.0), held=("tpl",), split="test5", long=True, start="untimed"),
 }
 MSEED = {k: 300_000_000 + j * 1_000_000 for j, k in enumerate(MSUITES)}
 
@@ -103,7 +136,8 @@ def _long_q(rng):
 
 
 def flatten(cmd_list, lamps):
-    """Намерения всех команд одним списком с моментами в шагах. None — событие названо после того, как случилось."""
+    """Намерения всех команд одним списком с моментами в шагах. None — событие названо после того, как случилось.
+    Удержание и повтор (этап 2) добавляют производные записи с примерным моментом (est=True)."""
     out = []
     for ci, c in enumerate(cmd_list):
         for k, it in enumerate(c["ints"]):
@@ -114,9 +148,27 @@ def flatten(cmd_list, lamps):
                 if known < c["at"] + 10:
                     return None
             timed = it["sec"] is not None
-            out.append(dict(cmd=ci, k=k, name=it["name"], asp=it["asp"], anchor=it["anchor"], timed=timed,
-                            sec=it["sec"] or 0.0, known=known, t=known + int(round((it["sec"] or 0.0) / DT)),
-                            cont=bool(it.get("cont")), act=it["act"]))
+            base = dict(cmd=ci, k=k, name=it["name"], asp=it["asp"], anchor=it["anchor"], timed=timed,
+                        sec=it["sec"] or 0.0, known=known, t=known + int(round((it["sec"] or 0.0) / DT)),
+                        cont=bool(it.get("cont")), act=it["act"])
+            out.append(base)
+            if not (it.get("hold") or it.get("reps")):
+                continue
+            ref = len(out) - 1
+            own_t = base["t"] + OWN_LAG[(it["name"], it["asp"] if timed else BEG)]      # примерный шаг своего события
+            if it.get("hold"):
+                base["hold"] = True
+                if it.get("end_sec") is not None:
+                    out.append(dict(cmd=ci, k=k, name=it["name"], asp=END, anchor="own", own=it["own"], ref=ref, timed=True,
+                                    sec=it["end_sec"], known=own_t, t=own_t + int(round(it["end_sec"] / DT)), cont=False,
+                                    act=it["act"], est=True))
+            else:
+                base.update(reps=it["reps"], period=it["every_sec"])
+                per = int(round(it["every_sec"] / DT))
+                for i in range(1, it["reps"]):
+                    out.append(dict(cmd=ci, k=k, name=it["name"], asp=ACC, anchor="chain", own=it["own"], ref=ref, rep=i,
+                                    timed=True, sec=round(i * it["every_sec"], 6), known=own_t + (i - 1) * per,
+                                    t=own_t + i * per, cont=False, act=it["act"], est=True))
     return out
 
 
@@ -126,6 +178,14 @@ def feasible(ints, slack=0):
     prev_end, holding, placed = -10**9, False, False
     for it in sched:
         name, asp = it["name"], it["asp"]
+        if it.get("est"):               # производная запись (конец удержания, звено повтора): робот уже на месте
+            lead, post = (END_LEAD[name], END_POST[name]) if asp == END else (CHAIN_LEAD, CHAIN_POST)
+            if asp == ACC and it["t"] - lead < prev_end - CHAIN_POST + 16:
+                return None             # период короче, чем отход после нажатия и новый спуск
+            it.update(s=it["t"] - lead, post=post)
+            prev_end = it["t"] + post
+            holding = holding and not (asp == END and name == "lift")
+            continue
         if name == "place" and placed or name in ("pick", "lift") and (holding or placed) or name == "tap" and holding:
             return None
         p = PREP[name] if asp == ACC and it["timed"] else 0
@@ -142,17 +202,39 @@ def feasible(ints, slack=0):
     return sched
 
 
-def _cmd(rng, at, kind, split, held, qfun, fname=None, lift=False, acts=ROBOT_ACTS):
-    """Команда из грамматики cmds.py в виде, нужном эпизоду: текст, очищенный текст, намерения с фразами."""
-    c = make_cmd(rng, split, held, kind, lift=lift, fname=fname, acts=acts, qfun=qfun)
+def _cmd(rng, at, kind, split, held, qfun, fname=None, lift=False, acts=ROBOT_ACTS, **kw):
+    """Команда из грамматики cmds.py в виде, нужном эпизоду: текст, очищенный текст, намерения с фразами.
+    kw — аргументы make_cmd для удержания и повтора (rfun, start, nodur)."""
+    c = make_cmd(rng, split, held, kind, lift=lift, fname=fname, acts=acts, qfun=qfun, **kw)
     t, ints = c["text"], []
     for it in c["ints"]:
-        ints.append(dict(name="place" if it["name"] == "place_it" else it["name"], asp=it["asp"],
-                         anchor="now" if it["now"] else it["color"], sec=it["sec"] if it["q"] else None,
-                         act=norm(t[it["act"][0]:it["act"][1]]), ev=None if it["now"] else t[it["ev"][0]:it["ev"][1]],
-                         cont=bool(c["rest"]) and it["name"] == "pick"))
+        x = dict(name="place" if it["name"] == "place_it" else it["name"], asp=it["asp"],
+                 anchor="now" if it["now"] else it["color"], sec=it["sec"] if it["q"] else None,
+                 act=norm(t[it["act"][0]:it["act"][1]]), ev=None if it["now"] else t[it["ev"][0]:it["ev"][1]],
+                 cont=bool(c["rest"]) and it["name"] == "pick")
+        if it.get("hold"):              # удержание: конец через end_sec после своего события own (None — держать без срока)
+            x.update(hold=True, end_sec=it["end_sec"], own=it["own"])
+        if it.get("reps"):              # повтор: период и число повторов (вместе с первым)
+            x.update(reps=it["reps"], every_sec=it["every_sec"], lim_kind=it["lim_kind"], lim_val=it["lim_val"], own=it["own"])
+        ints.append(x)
     return dict(at=at, text=t, clean=c["clean"], ints=ints, tpl=c["tpl"], kind=c["kind"], cross=bool(c["cross"]),
                 rest=[norm(t[a:b]) for a, b in c["rest"]])
+
+
+def _rfun(long_):
+    """Длительность удержания, период и число повторов для эпизодов робота. long_ — удержание около 10 минут,
+    период около 2 минут."""
+    def f(rng, role):
+        if role == "count":
+            k = int(rng.integers(2, 4 if long_ else REPS[1] + 1))
+            return count_text(rng, k), k
+        lo, hi = HOLD_SEC if role == "hold" else PERIOD_SEC
+        if long_:
+            v = round(float(rng.uniform(570.0, 630.0) if role == "hold" else rng.uniform(110.0, 130.0)), 1)
+        else:
+            v = round(float(np.exp(rng.uniform(np.log(lo), np.log(hi)))), 1)
+        return f"{fmt_n(v)} seconds", v
+    return f
 
 
 def _from_old(suite, i):
@@ -206,6 +288,13 @@ def make_spec_m(suite, i):
                 cl = [_cmd(rng, 0, "untimed", split, held, qfun)]
             elif typ == "single":
                 cl = [_cmd(rng, 0, "single", split, held, qfun, lift=cfg.get("lift", False), fname=cfg.get("fname"))]
+            elif typ in ("liftT", "hold", "repeat"):     # этап 2: начало ждут не дольше 30 с
+                q3 = lambda r: _robot_q(r, 4.0, 30.0)  # noqa: E731
+                if typ == "liftT":
+                    cl = [_cmd(rng, 0, "single", split, held, q3, lift=True)]
+                else:
+                    cl = [_cmd(rng, 0, typ, split, held, q3, rfun=_rfun(long_), start=cfg.get("start"),
+                               nodur=False if cfg.get("dur") else (typ == "hold" and rng.random() < 0.15))]
             elif typ == "double":
                 cl = [_cmd(rng, 0, "double", split, held, qfun)]
                 if cfg.get("swap") and not ({x["name"] for x in cl[0]["ints"]} == {"tap", "place"}
@@ -266,4 +355,12 @@ if __name__ == "__main__":
         for it in sp["sched"]:
             print(f"        {it['name']:5s} {('ACC', 'BEG')[it['asp']]} якорь {it['anchor']:6s} известно {it['known']:4d} "
                   f"подготовка с {it['s']:4d} момент {it['t']:4d} {'(без времени)' if not it['timed'] else ''} «{it['act']}»")
+    for suite in ("m3train", "mreplamp"):
+        for i in range(10):
+            sp = make_spec_m(suite, i)
+            print(f"[{suite} {sp['type']}] лампы {sp['lamp_g']}/{sp['lamp_y']}  {sp['cmds'][0]['text']}   -> {sp['cmds'][0]['clean']}")
+            for it in sp["sched"]:
+                print(f"        {it['name']:5s} {('ACC', 'BEG', 'END')[it['asp']]} якорь {it['anchor']:6s} известно {it['known']:4d} "
+                      f"с {it['s']:4d} момент {it['t']:4d}{' (примерно)' if it.get('est') else ''}{' удержание' if it.get('hold') else ''}"
+                      f"{' повторов ' + str(it['reps']) if it.get('reps') else ''}")
     print("формулировок действий для робота:", {k: len(v) for k, v in ROBOT_ACTS.items()})

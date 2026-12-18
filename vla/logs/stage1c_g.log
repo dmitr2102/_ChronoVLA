@@ -1,0 +1,11 @@
+19:38 обучение tlora_b: exit=0
+19:40 tlorab_mlift: записано results/tlora_b_step_010000__mlift__awake_self.json
+19:41 tlorab_muntimed: записано results/tlora_b_step_010000__muntimed__awake_self.json
+19:46 tlorab_m1seen: записано results/tlora_b_step_010000__m1seen__awake_self.json
+19:52 tlorab_m2held: записано results/tlora_b_step_010000__m2held__awake_self.json
+19:58 tlorab_mc2held: записано results/tlora_b_step_010000__mc2held__awake_self.json
+20:04 tlorab_mswap: записано results/tlora_b_step_010000__mswap__awake_self_swap.json
+20:09 tlorab_m1seen_erase: записано results/tlora_b_step_010000__m1seen__awake_self_erase.json
+20:11 tlorab_m1tap: записано results/tlora_b_step_010000__m1tap__awake_self.json
+20:14 tlorab_m1pick: записано results/tlora_b_step_010000__m1pick__awake_self.json
+20:14 stage1c_g: готово

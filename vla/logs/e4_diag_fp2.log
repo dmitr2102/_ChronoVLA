@@ -1,0 +1,8 @@
+  готово 8/48, 31 с
+  готово 16/48, 50 с
+  готово 24/48, 70 с
+  готово 32/48, 88 с
+  готово 40/48, 100 с
+  готово 48/48, 121 с
+{"n": 48, "ok": 0.8958333333333334, "final_ok": 1.0, "false_start": 0.0, "post_move": 0.0, "infer": 52.479166666666664, "slept": 0.0, "intents": 92, "timed": 68, "int_in_015": 0.9264705882352942, "int_in_005": 0.7352941176470589, "int_done": 1.0, "int_false_start": 0.0, "med_abs": 0.05, "p90_abs": 0.15000000000000002, "by_intent": {"lift_ACC_timed": {"n": 4, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "lift_BEG_timed": {"n": 10, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "lift_BEG_untimed": {"n": 13, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "lift_END_timed": {"n": 26, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_ACC_timed": {"n": 4, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_BEG_timed": {"n": 6, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_BEG_untimed": {"n": 11, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_END_timed": {"n": 18, "ok": 0.7222222222222222, "done": 1.0, "false_start": 0.0}}, "by_type": {"hold": {"n": 48, "ok": 0.8958333333333334}}, "ckpt": "runs/tl3_a/step_012500.pt", "suite": "mhold", "sleep": 0, "replan": 10, "variant": "tl3", "mode": "oracle", "fix_pose": 2, "planner": null, "seconds": 124}
+записано results/tl3_a_step_012500__mhold__awake_oracle_s1000_fp2.json

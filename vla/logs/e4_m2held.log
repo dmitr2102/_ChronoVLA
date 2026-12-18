@@ -1,0 +1,14 @@
+  готово 8/96, 82 с
+  готово 16/96, 142 с
+  готово 24/96, 198 с
+  готово 32/96, 240 с
+  готово 40/96, 289 с
+  готово 48/96, 346 с
+  готово 56/96, 393 с
+  готово 64/96, 459 с
+  готово 72/96, 505 с
+  готово 80/96, 555 с
+  готово 88/96, 607 с
+  готово 96/96, 644 с
+{"n": 96, "ok": 0.96875, "final_ok": 1.0, "false_start": 0.020833333333333332, "post_move": 0.010416666666666666, "infer": 101.63541666666667, "slept": 0.0, "intents": 192, "timed": 192, "int_in_015": 0.984375, "int_in_005": 0.9739583333333334, "int_done": 0.9947916666666666, "int_false_start": 0.010416666666666666, "med_abs": 0.0, "p90_abs": 0.05, "by_intent": {"pick_ACC_timed": {"n": 22, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "pick_BEG_timed": {"n": 2, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "place_ACC_timed": {"n": 82, "ok": 0.9878048780487805, "done": 1.0, "false_start": 0.012195121951219513}, "place_BEG_timed": {"n": 14, "ok": 0.9285714285714286, "done": 1.0, "false_start": 0.07142857142857142}, "tap_ACC_timed": {"n": 61, "ok": 0.9836065573770492, "done": 0.9836065573770492, "false_start": 0.0}, "tap_BEG_timed": {"n": 11, "ok": 1.0, "done": 1.0, "false_start": 0.0}}, "by_type": {"double": {"n": 96, "ok": 0.96875}}, "parse_ok": 1.0, "ok_given_parse": 0.96875, "events": 156, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/tl3_a/step_012500.pt", "suite": "m2held", "sleep": 0, "replan": 10, "variant": "tl3", "mode": "self", "fix_pose": 2, "planner": "plan3_c0,plan3_c1,plan3_c2", "seconds": 647}
+записано results/tl3_a_step_012500__m2held__awake_self.json

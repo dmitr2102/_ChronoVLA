@@ -1,0 +1,14 @@
+  готово 8/96, 55 с
+  готово 16/96, 78 с
+  готово 24/96, 99 с
+  готово 32/96, 125 с
+  готово 40/96, 157 с
+  готово 48/96, 178 с
+  готово 56/96, 210 с
+  готово 64/96, 232 с
+  готово 72/96, 252 с
+  готово 80/96, 275 с
+  готово 88/96, 311 с
+  готово 96/96, 321 с
+{"n": 96, "ok": 0.65625, "final_ok": 0.96875, "false_start": 0.052083333333333336, "post_move": 0.010416666666666666, "infer": 59.177083333333336, "slept": 0.0, "intents": 172, "timed": 132, "int_in_015": 0.7348484848484849, "int_in_005": 0.5378787878787878, "int_done": 0.9476744186046512, "int_false_start": 0.029069767441860465, "med_abs": 0.05, "p90_abs": 3.04, "by_intent": {"lift_ACC_timed": {"n": 7, "ok": 0.14285714285714285, "done": 0.42857142857142855, "false_start": 0.0}, "lift_BEG_timed": {"n": 26, "ok": 0.8076923076923077, "done": 0.9615384615384616, "false_start": 0.15384615384615385}, "lift_BEG_untimed": {"n": 21, "ok": 0.9523809523809523, "done": 1.0, "false_start": 0.0}, "lift_END_timed": {"n": 43, "ok": 0.9302325581395349, "done": 0.9302325581395349, "false_start": 0.0}, "tap_ACC_timed": {"n": 9, "ok": 0.6666666666666666, "done": 0.8888888888888888, "false_start": 0.0}, "tap_BEG_timed": {"n": 14, "ok": 0.9285714285714286, "done": 1.0, "false_start": 0.07142857142857142}, "tap_BEG_untimed": {"n": 19, "ok": 0.9473684210526315, "done": 1.0, "false_start": 0.0}, "tap_END_timed": {"n": 33, "ok": 0.48484848484848486, "done": 1.0, "false_start": 0.0}}, "by_type": {"hold": {"n": 96, "ok": 0.65625}}, "parse_ok": 0.625, "ok_given_parse": 0.6666666666666666, "events": 31, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/tl3_b/step_012500.pt", "suite": "mholdh5", "sleep": 0, "replan": 10, "variant": "tl3p", "mode": "self", "fix_pose": 2, "planner": "plan3_d0,plan3_d1,plan3_d2", "seconds": 324}
+записано results/tl3_b_step_012500__mholdh5__awake_self.json

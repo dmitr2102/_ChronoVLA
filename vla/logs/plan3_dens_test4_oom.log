@@ -1,0 +1,24 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 5979.20it/s]
+Reducing the number of VLM layers to 16 ...
+Traceback (most recent call last):
+  File "/home/dmitr2102/_ChronoVLA/vla/plan3.py", line 448, in <module>
+    main()
+  File "/home/dmitr2102/_ChronoVLA/vla/plan3.py", line 428, in main
+    model = load_planner(args.name, text.din, dev, here)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/_ChronoVLA/vla/plan3.py", line 107, in load_planner
+    ck = torch.load(os.path.join(here, "runs", n, "planner3.pt"), map_location=dev)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/torch/serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/dmitr2102/_ChronoVLA/vla/runs/plan3_d0/planner3.pt'
+exit=1

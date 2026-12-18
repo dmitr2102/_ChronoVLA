@@ -1,0 +1,32 @@
+23:14 готов runs/skill_a/step_010000.pt
+23:15 skill_muntimed: записано results/skill_a_step_010000__muntimed__awake_self.json
+23:16 skill_muntimed_erase: записано results/skill_a_step_010000__muntimed__awake_self_erase.json
+23:20 skill_mlift: записано results/skill_a_step_010000__mlift__awake_self.json
+23:28 skill_m1seen: записано results/skill_a_step_010000__m1seen__awake_self.json
+00:27 готов runs/time_a/step_010000.pt
+00:30 time_mlift: записано results/time_a_step_010000__mlift__awake_self.json
+00:32 time_muntimed: записано results/time_a_step_010000__muntimed__awake_self.json
+00:39 time_m1seen: записано results/time_a_step_010000__m1seen__awake_self.json
+00:51 time_m2held: записано results/time_a_step_010000__m2held__awake_self.json
+01:07 time_mc2held: записано results/time_a_step_010000__mc2held__awake_self.json
+01:25 time_mswap: записано results/time_a_step_010000__mswap__awake_self_swap.json
+01:37 time_m1seen_erase: записано results/time_a_step_010000__m1seen__awake_self_erase.json
+02:27 готов runs/tlora_a/step_010000.pt
+02:31 tlora_mlift: записано results/tlora_a_step_010000__mlift__awake_self.json
+02:37 tlora_muntimed: записано results/tlora_a_step_010000__muntimed__awake_self.json
+02:50 tlora_m1seen: записано results/tlora_a_step_010000__m1seen__awake_self.json
+03:02 tlora_m2held: записано results/tlora_a_step_010000__m2held__awake_self.json
+03:14 tlora_mc2held: записано results/tlora_a_step_010000__mc2held__awake_self.json
+03:27 tlora_mswap: записано results/tlora_a_step_010000__mswap__awake_self_swap.json
+03:36 tlora_m1seen_erase: записано results/tlora_a_step_010000__m1seen__awake_self_erase.json
+05:27 готов runs/tl2_b/step_010000.pt
+05:37 b_m2held: записано results/tl2_b_step_010000__m2held__awake_self.json
+05:47 b_mc2held: записано results/tl2_b_step_010000__mc2held__awake_self.json
+05:55 b_m1seen: записано results/tl2_b_step_010000__m1seen__awake_self.json
+06:01 b_mshift_base: записано results/tl2_b_step_010000__mshift__awake_self.json
+06:07 b_mshift_0p: записано results/tl2_b_step_010000__mshift__awake_self_shift0p2.json
+06:13 b_mshift_1m: записано results/tl2_b_step_010000__mshift__awake_self_shift1m2.json
+06:24 b_mswap: записано results/tl2_b_step_010000__mswap__awake_self_swap.json
+06:32 b_m1seen_erase: записано results/tl2_b_step_010000__m1seen__awake_self_erase.json
+06:36 b_mlift: записано results/tl2_b_step_010000__mlift__awake_self.json
+06:36 stage1c: готово

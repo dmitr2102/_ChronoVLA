@@ -1,0 +1,2429 @@
+{
+ "summary": {
+  "n": 48,
+  "ok": 0.9791666666666666,
+  "final_ok": 1.0,
+  "false_start": 0.0,
+  "post_move": 0.0,
+  "infer": 66.29166666666667,
+  "slept": 0.0,
+  "intents": 48,
+  "timed": 48,
+  "int_in_015": 0.9791666666666666,
+  "int_done": 1.0,
+  "int_false_start": 0.0,
+  "med_abs": 0.0,
+  "p90_abs": 0.05,
+  "by_intent": {
+   "tap_ACC_timed": {
+    "n": 23,
+    "ok": 1.0,
+    "done": 1.0,
+    "false_start": 0.0
+   },
+   "tap_BEG_timed": {
+    "n": 25,
+    "ok": 0.96,
+    "done": 1.0,
+    "false_start": 0.0
+   }
+  },
+  "by_type": {
+   "single": {
+    "n": 48,
+    "ok": 0.9791666666666666
+   }
+  },
+  "parse_ok": 1.0,
+  "ok_given_parse": 0.9791666666666666,
+  "events": 35,
+  "event_exact": 1.0,
+  "event_within1": 1.0,
+  "events_missed": 0,
+  "ckpt": "runs/tlora_b/step_010000.pt",
+  "suite": "m1tap",
+  "sleep": 0,
+  "replan": 10,
+  "variant": "tl2",
+  "mode": "self",
+  "fix_pose": 2,
+  "acc_lead": null,
+  "seconds": 131
+ },
+ "episodes": [
+  {
+   "suite": "m1tap",
+   "index": 3,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 90,
+     "s": 90,
+     "moment": 30,
+     "done": 108,
+     "err": -3.0,
+     "pre_disp": 0.0048695760779082775,
+     "false_start": false,
+     "ok": false,
+     "keep": null
+    }
+   ],
+   "ok": false,
+   "touches": [
+    108
+   ],
+   "releases": [
+    115
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 108,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.26577821373939514,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 330,
+   "n_infer": 33,
+   "slept": 0,
+   "instruction": "First wait 4.5 seconds, then pat the blue cube.",
+   "parse_ok": true,
+   "ev_err": [],
+   "ev_missed": 0,
+   "clean": "pat the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 0,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 154,
+     "s": 154,
+     "moment": 153,
+     "done": 173,
+     "err": -0.05,
+     "pre_disp": 0.0014141391729936004,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    173
+   ],
+   "releases": [
+    180
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 173,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.29557177424430847,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 400,
+   "n_infer": 40,
+   "slept": 0,
+   "instruction": "When the lamp turns yellow, wait 4.8 seconds, then tap the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "tap the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 2,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 154,
+     "s": 154,
+     "moment": 154,
+     "done": 173,
+     "err": 0.0,
+     "pre_disp": 0.0011894369963556528,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    173
+   ],
+   "releases": [
+    181
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 173,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.30359551310539246,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 400,
+   "n_infer": 40,
+   "slept": 0,
+   "instruction": "After the green light comes on, wait 5.7 seconds and bump the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "bump the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 5,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 305,
+     "s": 245,
+     "moment": 306,
+     "done": 306,
+     "err": 0.05,
+     "pre_disp": 0.0034723770804703236,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    306
+   ],
+   "releases": [
+    314
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 306,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.275297075510025,
+   "post_disp": 1.6676656855452165e-07,
+   "post_move": false,
+   "steps": 500,
+   "n_infer": 50,
+   "slept": 0,
+   "instruction": "Pat the blue cube 5.3 seconds after the green lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "pat the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 8,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 82,
+     "s": 22,
+     "moment": 82,
+     "done": 82,
+     "err": 0.0,
+     "pre_disp": 0.0012351841432973742,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    82
+   ],
+   "releases": [
+    88
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 82,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.30276691913604736,
+   "post_disp": 1.3431724710244453e-07,
+   "post_move": false,
+   "steps": 280,
+   "n_infer": 28,
+   "slept": 0,
+   "instruction": "Touch the top of the blue cube 4.1 seconds from now.",
+   "parse_ok": true,
+   "ev_err": [],
+   "ev_missed": 0,
+   "clean": "touch the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 1,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 434,
+     "s": 434,
+     "moment": 434,
+     "done": 453,
+     "err": 0.0,
+     "pre_disp": 0.0010035308077931404,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    453
+   ],
+   "releases": [
+    457
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 453,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.29074370861053467,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 680,
+   "n_infer": 68,
+   "slept": 0,
+   "instruction": "When the yellow light comes on, wait 20.6 seconds, then press down on the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press down on the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 4,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 538,
+     "s": 478,
+     "moment": 539,
+     "done": 539,
+     "err": 0.05,
+     "pre_disp": 0.002345514949411154,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    539
+   ],
+   "releases": [
+    547
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 539,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.28966206312179565,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 730,
+   "n_infer": 73,
+   "slept": 0,
+   "instruction": "Press on the blue cube 22.2 seconds after the instant the yellow light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press on the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 12,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 101,
+     "s": 101,
+     "moment": 100,
+     "done": 120,
+     "err": -0.05,
+     "pre_disp": 0.002527221804484725,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    120
+   ],
+   "releases": [
+    126
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 120,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.3053651750087738,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 350,
+   "n_infer": 35,
+   "slept": 0,
+   "instruction": "After the green lamp lights up, wait for 4.1 seconds, then press on the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press on the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 9,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 444,
+     "s": 384,
+     "moment": 446,
+     "done": 446,
+     "err": 0.1,
+     "pre_disp": 0.001144043984822929,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    446
+   ],
+   "releases": [
+    453
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 446,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2606758177280426,
+   "post_disp": 1.9342832047186675e-07,
+   "post_move": false,
+   "steps": 640,
+   "n_infer": 64,
+   "slept": 0,
+   "instruction": "Touch the top of the blue cube exactly 16.1 seconds after the lamp turns green.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "touch the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 6,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 807,
+     "s": 807,
+     "moment": 807,
+     "done": 827,
+     "err": 0.0,
+     "pre_disp": 0.0010072148870676756,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    827
+   ],
+   "releases": [
+    834
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 827,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2815486192703247,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1050,
+   "n_infer": 105,
+   "slept": 0,
+   "instruction": "After the lamp turns green, wait 37 seconds and press the blue cube from above.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the blue cube from above"
+  },
+  {
+   "suite": "m1tap",
+   "index": 13,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 398,
+     "s": 398,
+     "moment": 398,
+     "done": 417,
+     "err": 0.0,
+     "pre_disp": 0.0008679730235598981,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    417
+   ],
+   "releases": [
+    425
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 417,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.298244446516037,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 640,
+   "n_infer": 64,
+   "slept": 0,
+   "instruction": "Please wait 19.9 seconds and then bump the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [],
+   "ev_missed": 0,
+   "clean": "bump the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 10,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 760,
+     "s": 700,
+     "moment": 760,
+     "done": 760,
+     "err": 0.0,
+     "pre_disp": 0.003073187079280615,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    760
+   ],
+   "releases": [
+    767
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 760,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.30384644865989685,
+   "post_disp": 2.154235829721074e-07,
+   "post_move": false,
+   "steps": 950,
+   "n_infer": 95,
+   "slept": 0,
+   "instruction": "Press on the blue cube 38 seconds from now.",
+   "parse_ok": true,
+   "ev_err": [],
+   "ev_missed": 0,
+   "clean": "press on the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 15,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 210,
+     "s": 150,
+     "moment": 210,
+     "done": 210,
+     "err": 0.0,
+     "pre_disp": 0.0021501414012163877,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    210
+   ],
+   "releases": [
+    217
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 210,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.26446333527565,
+   "post_disp": 1.0242855097430947e-07,
+   "post_move": false,
+   "steps": 400,
+   "n_infer": 40,
+   "slept": 0,
+   "instruction": "Press the top of the blue cube in 10.5 seconds.",
+   "parse_ok": true,
+   "ev_err": [],
+   "ev_missed": 0,
+   "clean": "press the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 14,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 513,
+     "s": 513,
+     "moment": 513,
+     "done": 532,
+     "err": 0.0,
+     "pre_disp": 0.0010716445976868272,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    532
+   ],
+   "releases": [
+    540
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 532,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2855481505393982,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 760,
+   "n_infer": 76,
+   "slept": 0,
+   "instruction": "After the lamp turns green, wait for 24.2 seconds, then bump the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "bump the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 7,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 1243,
+     "s": 1243,
+     "moment": 1243,
+     "done": 1264,
+     "err": 0.0,
+     "pre_disp": 0.0020574915688484907,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    1264
+   ],
+   "releases": [
+    1271
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 1264,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.30510619282722473,
+   "post_disp": 6.143906006172983e-08,
+   "post_move": false,
+   "steps": 1490,
+   "n_infer": 149,
+   "slept": 0,
+   "instruction": "Wait 55.7 seconds after the lamp turns yellow and then tap the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "tap the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 17,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 332,
+     "s": 332,
+     "moment": 332,
+     "done": 353,
+     "err": 0.0,
+     "pre_disp": 0.0009968794183805585,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    353
+   ],
+   "releases": [
+    360
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 353,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2766592800617218,
+   "post_disp": 1.433147787111011e-07,
+   "post_move": false,
+   "steps": 580,
+   "n_infer": 58,
+   "slept": 0,
+   "instruction": "After the green lamp lights up, wait 10.4 seconds and press the blue cube from above.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the blue cube from above"
+  },
+  {
+   "suite": "m1tap",
+   "index": 11,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1036,
+     "s": 976,
+     "moment": 1035,
+     "done": 1035,
+     "err": -0.05,
+     "pre_disp": 0.0012084238696843386,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    1035
+   ],
+   "releases": [
+    1043
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 1035,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.3069812059402466,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1230,
+   "n_infer": 123,
+   "slept": 0,
+   "instruction": "42.9 seconds after the green lamp lights up touch the blue cube from above.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "touch the blue cube from above"
+  },
+  {
+   "suite": "m1tap",
+   "index": 19,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 248,
+     "s": 248,
+     "moment": 248,
+     "done": 269,
+     "err": 0.0,
+     "pre_disp": 0.0011497002560645342,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    269
+   ],
+   "releases": [
+    277
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 269,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.3148004710674286,
+   "post_disp": 1.1566411473040716e-07,
+   "post_move": false,
+   "steps": 490,
+   "n_infer": 49,
+   "slept": 0,
+   "instruction": "First wait 12.4 seconds, then press the blue cube from above.",
+   "parse_ok": true,
+   "ev_err": [],
+   "ev_missed": 0,
+   "clean": "press the blue cube from above"
+  },
+  {
+   "suite": "m1tap",
+   "index": 21,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 233,
+     "s": 173,
+     "moment": 234,
+     "done": 234,
+     "err": 0.05,
+     "pre_disp": 0.002152638742700219,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    234
+   ],
+   "releases": [
+    241
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 234,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.26266857981681824,
+   "post_disp": 1.4901161193847656e-08,
+   "post_move": false,
+   "steps": 430,
+   "n_infer": 43,
+   "slept": 0,
+   "instruction": "Press the blue cube from above 7.6 seconds after the yellow lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the blue cube from above"
+  },
+  {
+   "suite": "m1tap",
+   "index": 18,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 494,
+     "s": 494,
+     "moment": 494,
+     "done": 514,
+     "err": 0.0,
+     "pre_disp": 0.002294202335178852,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    514
+   ],
+   "releases": [
+    520
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 514,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.3112214207649231,
+   "post_disp": 1.654297392406079e-07,
+   "post_move": false,
+   "steps": 740,
+   "n_infer": 74,
+   "slept": 0,
+   "instruction": "Wait 24.7 seconds, then pat the blue cube.",
+   "parse_ok": true,
+   "ev_err": [],
+   "ev_missed": 0,
+   "clean": "pat the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 22,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 535,
+     "s": 475,
+     "moment": 535,
+     "done": 535,
+     "err": 0.0,
+     "pre_disp": 0.003127755131572485,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    535
+   ],
+   "releases": [
+    542
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 535,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.282774955034256,
+   "post_disp": 2.2708998415055248e-07,
+   "post_move": false,
+   "steps": 730,
+   "n_infer": 73,
+   "slept": 0,
+   "instruction": "Tap the blue cube 23.6 seconds after the yellow light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "tap the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 16,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 1045,
+     "s": 985,
+     "moment": 1045,
+     "done": 1045,
+     "err": 0.0,
+     "pre_disp": 0.0011690933024510741,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    1045
+   ],
+   "releases": [
+    1052
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 1045,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2801518440246582,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1240,
+   "n_infer": 124,
+   "slept": 0,
+   "instruction": "Press the blue cube from above exactly 49.9 seconds after the lamp turns yellow.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the blue cube from above"
+  },
+  {
+   "suite": "m1tap",
+   "index": 26,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 177,
+     "s": 117,
+     "moment": 177,
+     "done": 177,
+     "err": 0.0,
+     "pre_disp": 0.0025275119114667177,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    177
+   ],
+   "releases": [
+    184
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 177,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.29364514350891113,
+   "post_disp": 1.4901161193847656e-07,
+   "post_move": false,
+   "steps": 370,
+   "n_infer": 37,
+   "slept": 0,
+   "instruction": "Press down on the blue cube 5 seconds after the instant the green lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press down on the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 24,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 355,
+     "s": 355,
+     "moment": 355,
+     "done": 375,
+     "err": 0.0,
+     "pre_disp": 0.0019091131398454309,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    375
+   ],
+   "releases": [
+    384
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 375,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2791122496128082,
+   "post_disp": 2.103387402030421e-07,
+   "post_move": false,
+   "steps": 600,
+   "n_infer": 60,
+   "slept": 0,
+   "instruction": "Wait 11.6 seconds after the yellow light comes on and then press down on the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press down on the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 23,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 480,
+     "s": 480,
+     "moment": 480,
+     "done": 499,
+     "err": 0.0,
+     "pre_disp": 0.0012315873755142093,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    499
+   ],
+   "releases": [
+    507
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 499,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.29717668890953064,
+   "post_disp": 2.8312206268310547e-07,
+   "post_move": false,
+   "steps": 720,
+   "n_infer": 72,
+   "slept": 0,
+   "instruction": "Please wait 24 seconds and then press the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [],
+   "ev_missed": 0,
+   "clean": "press the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 30,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 80,
+     "s": 20,
+     "moment": 80,
+     "done": 80,
+     "err": 0.0,
+     "pre_disp": 0.0,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    80
+   ],
+   "releases": [
+    87
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 80,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2606402635574341,
+   "post_disp": 2.616204426431068e-07,
+   "post_move": false,
+   "steps": 270,
+   "n_infer": 27,
+   "slept": 0,
+   "instruction": "Touch the blue cube from above in 4 seconds.",
+   "parse_ok": true,
+   "ev_err": [],
+   "ev_missed": 0,
+   "clean": "touch the blue cube from above"
+  },
+  {
+   "suite": "m1tap",
+   "index": 25,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 571,
+     "s": 511,
+     "moment": 571,
+     "done": 571,
+     "err": 0.0,
+     "pre_disp": 0.0016341591253876686,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    571
+   ],
+   "releases": [
+    581
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 571,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2526068687438965,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 770,
+   "n_infer": 77,
+   "slept": 0,
+   "instruction": "Touch the top of the blue cube 22.5 seconds after the instant the lamp turns yellow.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "touch the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 29,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 170,
+     "s": 110,
+     "moment": 170,
+     "done": 170,
+     "err": 0.0,
+     "pre_disp": 0.0019081173231825233,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    170
+   ],
+   "releases": [
+    178
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 170,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.29135289788246155,
+   "post_disp": 2.5331974029541016e-07,
+   "post_move": false,
+   "steps": 360,
+   "n_infer": 36,
+   "slept": 0,
+   "instruction": "Press on the blue cube 4.5 seconds after the instant the green light comes on.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press on the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 28,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 266,
+     "s": 266,
+     "moment": 266,
+     "done": 286,
+     "err": 0.0,
+     "pre_disp": 0.0009331580949947238,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    286
+   ],
+   "releases": [
+    294
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 286,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.29744023084640503,
+   "post_disp": 2.0171681569536304e-07,
+   "post_move": false,
+   "steps": 510,
+   "n_infer": 51,
+   "slept": 0,
+   "instruction": "When the lamp turns green, wait 10 seconds, then bump the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "bump the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 34,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 84,
+     "s": 24,
+     "moment": 86,
+     "done": 86,
+     "err": 0.1,
+     "pre_disp": 0.0014885800192132592,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    86
+   ],
+   "releases": [
+    93
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 86,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.27788376808166504,
+   "post_disp": 2.2364156393450685e-07,
+   "post_move": false,
+   "steps": 280,
+   "n_infer": 28,
+   "slept": 0,
+   "instruction": "Press the top of the blue cube 4.2 seconds from now.",
+   "parse_ok": true,
+   "ev_err": [],
+   "ev_missed": 0,
+   "clean": "press the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 20,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 1312,
+     "s": 1312,
+     "moment": 1311,
+     "done": 1330,
+     "err": -0.05,
+     "pre_disp": 0.0025151390582323074,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    1330
+   ],
+   "releases": [
+    1337
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 1330,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2915556728839874,
+   "post_disp": 2.0102766029594932e-07,
+   "post_move": false,
+   "steps": 1560,
+   "n_infer": 156,
+   "slept": 0,
+   "instruction": "When the green lamp lights up, wait 59.5 seconds, then tap the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "tap the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 35,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 152,
+     "s": 92,
+     "moment": 153,
+     "done": 153,
+     "err": 0.05,
+     "pre_disp": 0.0010896589374169707,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    153
+   ],
+   "releases": [
+    159
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 153,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2981998324394226,
+   "post_disp": 1.4175697060636594e-07,
+   "post_move": false,
+   "steps": 350,
+   "n_infer": 35,
+   "slept": 0,
+   "instruction": "Tap the blue cube 4.5 seconds after the instant the lamp turns yellow.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "tap the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 36,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 100,
+     "s": 100,
+     "moment": 100,
+     "done": 117,
+     "err": 0.0,
+     "pre_disp": 0.0010332918027415872,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    117
+   ],
+   "releases": [
+    124
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 117,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2682883143424988,
+   "post_disp": 2.252491810850188e-07,
+   "post_move": false,
+   "steps": 340,
+   "n_infer": 34,
+   "slept": 0,
+   "instruction": "Wait 5 seconds from now and then bump the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [],
+   "ev_missed": 0,
+   "clean": "bump the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 32,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 565,
+     "s": 505,
+     "moment": 566,
+     "done": 566,
+     "err": 0.05,
+     "pre_disp": 0.0017570044146850705,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    566
+   ],
+   "releases": [
+    573
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 566,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.28499773144721985,
+   "post_disp": 3.3979875979639473e-07,
+   "post_move": false,
+   "steps": 760,
+   "n_infer": 76,
+   "slept": 0,
+   "instruction": "19.4 seconds after the lamp turns yellow bump the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "bump the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 37,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 177,
+     "s": 117,
+     "moment": 177,
+     "done": 177,
+     "err": 0.0,
+     "pre_disp": 0.0012629516422748566,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    177
+   ],
+   "releases": [
+    185
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 177,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2718721330165863,
+   "post_disp": 9.185692562141412e-08,
+   "post_move": false,
+   "steps": 370,
+   "n_infer": 37,
+   "slept": 0,
+   "instruction": "Touch the top of the blue cube 6.4 seconds after the yellow lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "touch the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 27,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 1040,
+     "s": 1040,
+     "moment": 1040,
+     "done": 1060,
+     "err": 0.0,
+     "pre_disp": 0.001518681994639337,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    1060
+   ],
+   "releases": [
+    1067
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 1060,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.3147243857383728,
+   "post_disp": 1.9599417555582477e-07,
+   "post_move": false,
+   "steps": 1280,
+   "n_infer": 128,
+   "slept": 0,
+   "instruction": "When the yellow lamp lights up, wait 51.5 seconds, then bump the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "bump the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 33,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 591,
+     "s": 591,
+     "moment": 591,
+     "done": 609,
+     "err": 0.0,
+     "pre_disp": 0.00132776761893183,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    609
+   ],
+   "releases": [
+    617
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 609,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.27772659063339233,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 840,
+   "n_infer": 84,
+   "slept": 0,
+   "instruction": "Wait 20.4 seconds after the green lamp lights up and then tap the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "tap the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 31,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 876,
+     "s": 816,
+     "moment": 877,
+     "done": 877,
+     "err": 0.05,
+     "pre_disp": 0.002070071641355753,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    877
+   ],
+   "releases": [
+    885
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 877,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2768476605415344,
+   "post_disp": 1.4389461000519077e-07,
+   "post_move": false,
+   "steps": 1070,
+   "n_infer": 107,
+   "slept": 0,
+   "instruction": "40.8 seconds after the lamp turns green press the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 38,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 347,
+     "s": 287,
+     "moment": 347,
+     "done": 347,
+     "err": 0.0,
+     "pre_disp": 0.002315324964001775,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    347
+   ],
+   "releases": [
+    354
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 347,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.28329068422317505,
+   "post_disp": 2.8154914843980805e-07,
+   "post_move": false,
+   "steps": 540,
+   "n_infer": 54,
+   "slept": 0,
+   "instruction": "Tap the blue cube exactly 14 seconds after the yellow lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "tap the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 41,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 230,
+     "s": 170,
+     "moment": 231,
+     "done": 231,
+     "err": 0.05,
+     "pre_disp": 0.0008200760930776596,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    231
+   ],
+   "releases": [
+    237
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 231,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2617034614086151,
+   "post_disp": 2.682209014892578e-07,
+   "post_move": false,
+   "steps": 420,
+   "n_infer": 42,
+   "slept": 0,
+   "instruction": "Touch the top of the blue cube in 11.5 seconds.",
+   "parse_ok": true,
+   "ev_err": [],
+   "ev_missed": 0,
+   "clean": "touch the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 42,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 260,
+     "s": 200,
+     "moment": 260,
+     "done": 260,
+     "err": 0.0,
+     "pre_disp": 0.001220776466652751,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    260
+   ],
+   "releases": [
+    267
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 260,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.3135683238506317,
+   "post_disp": 2.0322474370004784e-07,
+   "post_move": false,
+   "steps": 450,
+   "n_infer": 45,
+   "slept": 0,
+   "instruction": "Touch the top of the blue cube exactly 13 seconds from now.",
+   "parse_ok": true,
+   "ev_err": [],
+   "ev_missed": 0,
+   "clean": "touch the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 39,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 493,
+     "s": 493,
+     "moment": 492,
+     "done": 512,
+     "err": -0.05,
+     "pre_disp": 0.001306555001065135,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    512
+   ],
+   "releases": [
+    521
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 512,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.29069000482559204,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 740,
+   "n_infer": 74,
+   "slept": 0,
+   "instruction": "After the green light comes on, wait 17.7 seconds and press down on the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press down on the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 44,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 129,
+     "s": 129,
+     "moment": 128,
+     "done": 148,
+     "err": -0.05,
+     "pre_disp": 0.0022617941722273827,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    148
+   ],
+   "releases": [
+    155
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 148,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.28883951902389526,
+   "post_disp": 1.6391277313232422e-07,
+   "post_move": false,
+   "steps": 370,
+   "n_infer": 37,
+   "slept": 0,
+   "instruction": "After the yellow lamp lights up, wait for 4.5 seconds, then pat the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "pat the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 43,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 0,
+     "timed": true,
+     "cont": false,
+     "t": 290,
+     "s": 230,
+     "moment": 291,
+     "done": 291,
+     "err": 0.05,
+     "pre_disp": 0.0018552766414359212,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    291
+   ],
+   "releases": [
+    300
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 291,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.2899381220340729,
+   "post_disp": 2.0322474370004784e-07,
+   "post_move": false,
+   "steps": 480,
+   "n_infer": 48,
+   "slept": 0,
+   "instruction": "Press down on the blue cube exactly 5 seconds after the green lamp lights up.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press down on the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 40,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 509,
+     "s": 509,
+     "moment": 509,
+     "done": 529,
+     "err": 0.0,
+     "pre_disp": 0.001837205607444048,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    529
+   ],
+   "releases": [
+    536
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 529,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.28112390637397766,
+   "post_disp": 1.095007249318769e-07,
+   "post_move": false,
+   "steps": 750,
+   "n_infer": 75,
+   "slept": 0,
+   "instruction": "When the green light comes on, wait 17.2 seconds, then press down on the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press down on the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 46,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 241,
+     "s": 241,
+     "moment": 241,
+     "done": 262,
+     "err": 0.0,
+     "pre_disp": 0.004034340847283602,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    262
+   ],
+   "releases": [
+    270
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 262,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.3043557405471802,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 490,
+   "n_infer": 49,
+   "slept": 0,
+   "instruction": "Wait 6.8 seconds after the yellow light comes on and then press the top of the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press the top of the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 45,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 636,
+     "s": 636,
+     "moment": 635,
+     "done": 656,
+     "err": -0.05,
+     "pre_disp": 0.0010153993498533964,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    656
+   ],
+   "releases": [
+    663
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 656,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.310468465089798,
+   "post_disp": 1.002373082314989e-07,
+   "post_move": false,
+   "steps": 880,
+   "n_infer": 88,
+   "slept": 0,
+   "instruction": "After the lamp turns yellow, wait for 23.8 seconds, then press on the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "press on the blue cube"
+  },
+  {
+   "suite": "m1tap",
+   "index": 47,
+   "type": "single",
+   "ints": [
+    {
+     "name": "tap",
+     "asp": 1,
+     "timed": true,
+     "cont": false,
+     "t": 969,
+     "s": 969,
+     "moment": 969,
+     "done": 987,
+     "err": 0.0,
+     "pre_disp": 0.0032089711166918278,
+     "false_start": false,
+     "ok": true,
+     "keep": null
+    }
+   ],
+   "ok": true,
+   "touches": [
+    987
+   ],
+   "releases": [
+    994
+   ],
+   "lowered_at": null,
+   "false_start": false,
+   "placed_at": null,
+   "grasped_at": null,
+   "touched_at": 987,
+   "lifted_at": null,
+   "rest_on_red": false,
+   "final_ok": true,
+   "max_disp": 0.32558777928352356,
+   "post_disp": 0.0,
+   "post_move": false,
+   "steps": 1210,
+   "n_infer": 121,
+   "slept": 0,
+   "instruction": "When the green lamp lights up, wait 44.5 seconds, then pat the blue cube.",
+   "parse_ok": true,
+   "ev_err": [
+    0
+   ],
+   "ev_missed": 0,
+   "clean": "pat the blue cube"
+  }
+ ]
+}

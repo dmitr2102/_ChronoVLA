@@ -1,0 +1,36 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 5882.90it/s]
+Reducing the number of VLM layers to 16 ...
+Traceback (most recent call last):
+  File "/home/dmitr2102/_ChronoVLA/vla/plan3.py", line 448, in <module>
+    main()
+  File "/home/dmitr2102/_ChronoVLA/vla/plan3.py", line 396, in main
+    text = Text(dev)
+           ^^^^^^^^^
+  File "/home/dmitr2102/_ChronoVLA/vla/plan3.py", line 135, in __init__
+    policy = build_policy("none", device)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/_ChronoVLA/vla/model.py", line 385, in build_policy
+    policy = SmolVLAPolicy.from_pretrained(BASE, config=cfg)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/_ChronoVLA/.ext/lerobot/src/lerobot/policies/pretrained.py", line 252, in from_pretrained
+    policy = cls._load_weight_files(instance, weight_files, device, strict)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/_ChronoVLA/.ext/lerobot/src/lerobot/policies/pretrained.py", line 312, in _load_weight_files
+    return cls._load_as_safetensor(model, str(files[0]), map_location, strict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/_ChronoVLA/.ext/lerobot/src/lerobot/policies/pretrained.py", line 362, in _load_as_safetensor
+    return cls._load_checkpoint(model, SafetensorsCheckpoint([Path(model_file)]), map_location, strict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/_ChronoVLA/.ext/lerobot/src/lerobot/policies/pretrained.py", line 336, in _load_checkpoint
+    missing_keys, unexpected_keys = load_model_as_safetensor(
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/safetensors/torch.py", line 228, in load_model
+    state_dict = load_file(filename, device=device, backend=backend)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dmitr2102/miniconda3/envs/chronovla-train/lib/python3.12/site-packages/safetensors/torch.py", line 360, in load_file
+    return f.get_tensors()
+           ^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 15.45 GiB of which 31.19 MiB is free. Process 1656291 has 8.44 GiB memory in use. Process 1768820 has 1.64 GiB memory in use. Process 1769107 has 269.72 MiB memory in use. Process 1769108 has 269.72 MiB memory in use. Process 1769109 has 269.72 MiB memory in use. Process 1769110 has 269.72 MiB memory in use. Process 1769111 has 269.72 MiB memory in use. Process 1769112 has 269.72 MiB memory in use. Process 1769113 has 269.72 MiB memory in use. Process 1769114 has 269.72 MiB memory in use. Process 1770362 has 1.43 GiB memory in use. Including non-PyTorch memory, this process has 988.00 MiB memory in use. Of the allocated memory 756.27 MiB is allocated by PyTorch, and 9.73 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+exit=1

@@ -1,0 +1,8 @@
+  готово 8/48, 24 с
+  готово 16/48, 38 с
+  готово 24/48, 50 с
+  готово 32/48, 64 с
+  готово 40/48, 77 с
+  готово 48/48, 95 с
+{"n": 48, "ok": 0.0, "final_ok": 1.0, "false_start": 0.9166666666666666, "post_move": 0.10416666666666667, "infer": 78.25, "slept": 0.0, "intents": 48, "timed": 48, "int_in_015": 0.0, "int_in_005": 0.0, "int_done": 0.9166666666666666, "int_false_start": 0.9166666666666666, "med_abs": 12.8, "p90_abs": 51.98500000000002, "by_intent": {"lift_ACC_timed": {"n": 28, "ok": 0.0, "done": 0.9285714285714286, "false_start": 0.9285714285714286}, "lift_BEG_timed": {"n": 20, "ok": 0.0, "done": 0.9, "false_start": 0.9}}, "by_type": {"single": {"n": 48, "ok": 0.0}}, "ckpt": "runs/none_b/step_012500.pt", "suite": "mlift", "sleep": 0, "replan": 10, "variant": "none", "mode": null, "fix_pose": 2, "planner": null, "seconds": 98}
+записано results/none_b_step_012500__mlift__awake.json

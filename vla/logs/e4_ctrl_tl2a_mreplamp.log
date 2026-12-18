@@ -1,0 +1,14 @@
+  готово 8/96, 84 с
+  готово 16/96, 131 с
+  готово 24/96, 168 с
+  готово 32/96, 206 с
+  готово 40/96, 258 с
+  готово 48/96, 293 с
+  готово 56/96, 340 с
+  готово 64/96, 380 с
+  готово 72/96, 418 с
+  готово 80/96, 463 с
+  готово 88/96, 505 с
+  готово 96/96, 530 с
+{"n": 96, "ok": 0.15625, "final_ok": 0.9895833333333334, "false_start": 0.0, "post_move": 0.0, "infer": 80.44791666666667, "slept": 0.0, "intents": 330, "timed": 330, "int_in_015": 0.6454545454545455, "int_in_005": 0.5121212121212121, "int_done": 0.8515151515151516, "int_false_start": 0.0, "med_abs": 0.05, "p90_abs": 2.7, "by_intent": {"tap_ACC_timed": {"n": 51, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_BEG_timed": {"n": 45, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_chain_timed": {"n": 234, "ok": 0.5, "done": 0.7905982905982906, "false_start": 0.0}}, "by_type": {"repeat": {"n": 96, "ok": 0.15625}}, "count_ok": 0.34375, "parse_ok": 1.0, "ok_given_parse": 0.15625, "events": 96, "event_exact": 1.0, "event_within1": 1.0, "events_missed": 0, "ckpt": "runs/tl2_a/step_010000.pt", "suite": "mreplamp", "sleep": 0, "replan": 10, "variant": "tl2", "mode": "self", "fix_pose": 2, "planner": "plan3_c0,plan3_c1,plan3_c2", "seconds": 533}
+записано results/tl2_a_step_010000__mreplamp__awake_self.json
