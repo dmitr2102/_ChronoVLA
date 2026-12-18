@@ -1,0 +1,36 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 5876.65it/s]
+Reducing the number of VLM layers to 16 ...
+параметров 2.25 млн
+шаг 250 8 с  tags 0.0048 ex 0.0000 asp 0.0000 now 0.0003 ptr 0.0003 val 0.0225
+шаг 500 16 с  tags 0.0001 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000 val 0.0032
+шаг 750 24 с  tags 0.0001 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000 val 0.0039
+шаг 1000 32 с  tags 0.0001 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000 val 0.0029
+   dev/all: целиком 0.743 привязка 0.897
+шаг 1250 40 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000 val 0.0021
+шаг 1500 48 с  tags 0.0002 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000 val 0.0020
+шаг 1750 56 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000 val 0.0008
+шаг 2000 64 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000 val 0.0008
+   dev/all: целиком 0.770 привязка 0.953
+шаг 2250 72 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000 val 0.0007
+шаг 2500 80 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000 val 0.0007
+шаг 2750 88 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000 val 0.0010
+шаг 3000 96 с  tags 0.0001 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000 val 0.0012
+
+dev: условие — целиком / привязка / действие / событие / текст | контроль «по порядку»
+  seen  0.971 / 0.993 / 0.990 / 0.993 / 0.989 | 0.863   перекрёстные (102): привязка 0.980, по порядку 0.000
+  tpl   0.920 / 0.975 / 0.969 / 0.961 / 0.969 | 0.754   перекрёстные (108): привязка 0.824, по порядку 0.000
+  act   0.958 / 0.994 / 0.973 / 0.992 / 0.975 | 0.848   перекрёстные (111): привязка 0.973, по порядку 0.000
+  evt   0.945 / 0.995 / 0.989 / 0.975 / 0.990 | 0.789   перекрёстные (163): привязка 0.994, по порядку 0.000
+  fmt   0.945 / 0.981 / 0.973 / 0.970 / 0.981 | 0.835   перекрёстные (131): привязка 0.939, по порядку 0.000
+  all   0.775 / 0.949 / 0.959 / 0.824 / 0.959 | 0.754   перекрёстные (131): привязка 0.771, по порядку 0.000
+  lift  0.968 / 1.000 / 0.993 / 1.000 / 0.993 | 1.000
+  value_robot: ошибка значения, с — медиана 0.177, 90 % 1.027, в пределах 0,15 с 0.447
+  value_holes: ошибка значения, с — медиана 1.237, 90 % 2.223, в пределах 0,15 с 0.044
+  value_x2: ошибка значения, с — медиана 41.163, 90 % 81.873, в пределах 0,15 с 0.000
+  value_dec2: ошибка значения, с — медиана 5.855, 90 % 9.997, в пределах 0,15 с 0.000
+-> /home/dmitr2102/_ChronoVLA/vla/results/plan2_val__dev.json
+exit=0

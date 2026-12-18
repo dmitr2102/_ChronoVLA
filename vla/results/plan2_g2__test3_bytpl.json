@@ -1,0 +1,328 @@
+{
+ "name": "plan2_g2",
+ "split": "test3",
+ "n": 1000,
+ "metrics": {
+  "all": {
+   "count": 1000,
+   "full": 0.96,
+   "bind": 0.961,
+   "n": 1.0,
+   "act": 1.0,
+   "asp": 0.999,
+   "num": 1.0,
+   "anchor": 0.961,
+   "color": 0.961,
+   "clean": 1.0,
+   "order_num": 0.912,
+   "order": 0.84
+  },
+  "single": {
+   "count": 390,
+   "full": 0.9974,
+   "bind": 1.0,
+   "n": 1.0,
+   "act": 1.0,
+   "asp": 0.9974,
+   "num": 1.0,
+   "anchor": 1.0,
+   "color": 1.0,
+   "clean": 1.0,
+   "order_num": 1.0,
+   "order": 1.0
+  },
+  "untimed": {
+   "count": 97,
+   "full": 1.0,
+   "bind": 1.0,
+   "n": 1.0,
+   "act": 1.0,
+   "asp": 1.0,
+   "num": 1.0,
+   "anchor": 1.0,
+   "color": 1.0,
+   "clean": 1.0,
+   "order_num": 1.0,
+   "order": 1.0
+  },
+  "double_inorder": {
+   "count": 425,
+   "full": 0.9106,
+   "bind": 0.9106,
+   "n": 1.0,
+   "act": 1.0,
+   "asp": 1.0,
+   "num": 1.0,
+   "anchor": 0.9106,
+   "color": 0.9106,
+   "clean": 1.0,
+   "order_num": 1.0,
+   "order": 0.8306
+  },
+  "double_cross": {
+   "count": 88,
+   "full": 0.9886,
+   "bind": 0.9886,
+   "n": 1.0,
+   "act": 1.0,
+   "asp": 1.0,
+   "num": 1.0,
+   "anchor": 0.9886,
+   "color": 0.9886,
+   "clean": 1.0,
+   "order_num": 0.0,
+   "order": 0.0
+  },
+  "by_tpl": {
+   "[after {E1}, wait {Q1} and then] {A1}; [after {E2}, wait {Q2} and then] {A2}.": {
+    "count": 44,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "[after {E1}, wait {Q1} and] {A1}; also {A2} [{Q2} from now].": {
+    "count": 36,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "[after {E}, wait {Q} and then] {A}{R}.": {
+    "count": 39,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "compose"
+   },
+   "[as soon as {E}, count off {Q}, then] {A}{R}.": {
+    "count": 39,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "[counting from when {E1},] {A1} [after {Q1}] and {A2} [after {Q2}].": {
+    "count": 34,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "[hold still for {Q}, after that] {A}{R}.": {
+    "count": 19,
+    "full": 0.9474,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "[let {Q} go by and then] {A}{R}.": {
+    "count": 12,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "[once {E1}, wait {Q1}, then] {A1}, and [counting from that same moment, wait {Q2}, then] {A2}.": {
+    "count": 38,
+    "full": 0.0,
+    "bind": 0.0,
+    "status": "new"
+   },
+   "[once {E}, give it {Q}, then] {A}{R}.": {
+    "count": 25,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "compose"
+   },
+   "[once {E},] {A} [{Q} later]{R}.": {
+    "count": 36,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "compose"
+   },
+   "[pause for {Q} first, and then] {A}{R}.": {
+    "count": 14,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "compose"
+   },
+   "[wait for {E1}, let {Q1} pass, then] {A1}, and {A2} [{Q2} after {E2}].": {
+    "count": 43,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "[wait for {E}, then let {Q} pass, and] {A}{R}.": {
+    "count": 30,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "[wait {Q}, then] {A}{R}.": {
+    "count": 20,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "train"
+   },
+   "[when {E1},] {A1} [{Q1} later]; [when {E2},] {A2} [{Q2} later].": {
+    "count": 41,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "compose"
+   },
+   "[{Q1} from now,] {A1}; {A2} [{Q2} after {E1}].": {
+    "count": 43,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "[{Q} after {E},] {A}{R}.": {
+    "count": 29,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "train"
+   },
+   "[{Q} from now,] {A}{R}.": {
+    "count": 10,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "compose"
+   },
+   "could you {A} [{Q} from the moment {E}]{R}?": {
+    "count": 31,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "compose"
+   },
+   "could you {A}{R}, please?": {
+    "count": 21,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "go ahead and {A}{R}.": {
+    "count": 25,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "i'd like you to {A} [in exactly {Q}]{R}.": {
+    "count": 13,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "please {A} [{Q} from now]{R}.": {
+    "count": 17,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "compose"
+   },
+   "please {A}{R}.": {
+    "count": 30,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "train"
+   },
+   "{A1} [in {Q1}] and {A2} [in {Q2}].": {
+    "count": 36,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "train"
+   },
+   "{A1} [in {Q1}], and [after {E1}, wait {Q2}, then] {A2}.": {
+    "count": 35,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "{A1} [{Q1} after {E1}], and [once {E2}, wait {Q2} before you] {A2}.": {
+    "count": 39,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "compose"
+   },
+   "{A1} [{Q1} after {E1}], and {A2} [{Q2} after {E2}].": {
+    "count": 36,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "compose"
+   },
+   "{A1} and {A2}. [For the second, wait {Q2} after {E1} before starting; for the first, wait {Q1} from now before starting].": {
+    "count": 28,
+    "full": 0.9643,
+    "bind": 0.9643,
+    "status": "new"
+   },
+   "{A1} and {A2}: [do the second one {Q2} after {E1} and the first one {Q1} after {E2}].": {
+    "count": 28,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "{A1} and {A2}: [the latter {Q2} from now, the former {Q1} after {E1}].": {
+    "count": 32,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "{A} [exactly {Q} after {E}]{R}, please.": {
+    "count": 38,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "new"
+   },
+   "{A} [in {Q}]{R}.": {
+    "count": 18,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "train"
+   },
+   "{A}{R} [right now].": {
+    "count": 21,
+    "full": 1.0,
+    "bind": 1.0,
+    "status": "train"
+   }
+  },
+  "status_train": {
+   "count": 154,
+   "full": 1.0,
+   "bind": 1.0,
+   "n": 1.0,
+   "act": 1.0,
+   "asp": 1.0,
+   "num": 1.0,
+   "anchor": 1.0,
+   "color": 1.0,
+   "clean": 1.0,
+   "order_num": 1.0,
+   "order": 1.0,
+   "templates": 6
+  },
+  "status_compose": {
+   "count": 288,
+   "full": 1.0,
+   "bind": 1.0,
+   "n": 1.0,
+   "act": 1.0,
+   "asp": 1.0,
+   "num": 1.0,
+   "anchor": 1.0,
+   "color": 1.0,
+   "clean": 1.0,
+   "order_num": 1.0,
+   "order": 1.0,
+   "templates": 10
+  },
+  "status_new": {
+   "count": 558,
+   "full": 0.9283,
+   "bind": 0.9301,
+   "n": 1.0,
+   "act": 1.0,
+   "asp": 0.9982,
+   "num": 1.0,
+   "anchor": 0.9301,
+   "color": 0.9301,
+   "clean": 1.0,
+   "order_num": 0.8423,
+   "order": 0.7133,
+   "templates": 18
+  }
+ }
+}

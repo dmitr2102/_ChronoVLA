@@ -1,0 +1,17 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 6378.35it/s]
+Reducing the number of VLM layers to 16 ...
+
+test2: условие — целиком / привязка / действие / событие / текст | контроль «по порядку»
+  seen  1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.903   перекрёстные (73): привязка 1.000, по порядку 0.000
+  tpl   1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.825   перекрёстные (118): привязка 1.000, по порядку 0.000
+  act   1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.900   перекрёстные (81): привязка 1.000, по порядку 0.000
+  evt   1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.833   перекрёстные (117): привязка 1.000, по порядку 0.000
+  fmt   1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.892   перекрёстные (77): привязка 1.000, по порядку 0.000
+  all   1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.853   перекрёстные (92): привязка 1.000, по порядку 0.000
+  lift  1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 1.000
+-> /home/dmitr2102/_ChronoVLA/vla/results/plan2_g1__test2.json
+exit=0

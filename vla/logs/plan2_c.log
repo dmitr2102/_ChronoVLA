@@ -1,0 +1,32 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 5658.17it/s]
+Reducing the number of VLM layers to 16 ...
+параметров 2.18 млн
+шаг 250 8 с  tags 0.0041 ex 0.0000 asp 0.0016 now 0.0001 ptr 0.0000
+шаг 500 16 с  tags 0.0055 ex 0.0000 asp 0.1244 now 0.0000 ptr 0.0000
+шаг 750 23 с  tags 0.0004 ex 0.0000 asp 0.0000 now 0.0003 ptr 0.0000
+шаг 1000 31 с  tags 0.0003 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000
+   dev/all: целиком 0.813 привязка 1.000
+шаг 1250 39 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000
+шаг 1500 46 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000
+шаг 1750 54 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000
+шаг 2000 62 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000
+   dev/all: целиком 0.977 привязка 1.000
+шаг 2250 70 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000
+шаг 2500 77 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000
+шаг 2750 85 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000
+шаг 3000 93 с  tags 0.0000 ex 0.0000 asp 0.0000 now 0.0000 ptr 0.0000
+
+dev: условие — целиком / привязка / действие / событие / текст | контроль «по порядку»
+  seen  1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.863   перекрёстные (102): привязка 1.000, по порядку 0.000
+  tpl   1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.754   перекрёстные (108): привязка 1.000, по порядку 0.000
+  act   1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.848   перекрёстные (111): привязка 1.000, по порядку 0.000
+  evt   1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.789   перекрёстные (163): привязка 1.000, по порядку 0.000
+  fmt   1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 0.835   перекрёстные (131): привязка 1.000, по порядку 0.000
+  all   0.968 / 1.000 / 0.974 / 0.994 / 0.974 | 0.754   перекрёстные (131): привязка 1.000, по порядку 0.000
+  lift  1.000 / 1.000 / 1.000 / 1.000 / 1.000 | 1.000
+-> /home/dmitr2102/_ChronoVLA/vla/results/plan2_c__dev.json
+exit=0
