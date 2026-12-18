@@ -1,0 +1,8 @@
+  готово 8/48, 12 с
+  готово 16/48, 17 с
+  готово 24/48, 21 с
+  готово 32/48, 26 с
+  готово 40/48, 30 с
+  готово 48/48, 34 с
+{"n": 48, "ok": 1.0, "final_ok": 1.0, "false_start": 0.0, "post_move": 0.0, "infer": 26.979166666666668, "slept": 0.0, "intents": 48, "timed": 0, "int_in_015": null, "int_done": 1.0, "int_false_start": 0.0, "med_abs": null, "p90_abs": null, "by_intent": {"lift_BEG_untimed": {"n": 12, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "pick+put_BEG_untimed": {"n": 8, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "place_BEG_untimed": {"n": 15, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_BEG_untimed": {"n": 13, "ok": 1.0, "done": 1.0, "false_start": 0.0}}, "by_type": {"untimed": {"n": 48, "ok": 1.0}}, "parse_ok": 1.0, "ok_given_parse": 1.0, "events_missed": 0, "ckpt": "runs/tl2_a/step_010000.pt", "suite": "muntimed", "sleep": 0, "replan": 10, "variant": "tl2", "mode": "self", "fix_pose": 2, "seconds": 37}
+записано results/tl2_a_step_010000__muntimed__awake_self.json

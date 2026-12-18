@@ -1,0 +1,8 @@
+  готово 8/48, 15 с
+  готово 16/48, 24 с
+  готово 24/48, 36 с
+  готово 32/48, 51 с
+  готово 40/48, 59 с
+  готово 48/48, 72 с
+{"n": 48, "ok": 0.3541666666666667, "final_ok": 0.9166666666666666, "false_start": 0.5416666666666666, "post_move": 0.10416666666666667, "infer": 62.541666666666664, "slept": 0.0, "intents": 59, "timed": 42, "int_in_015": 0.0, "int_done": 0.8983050847457628, "int_false_start": 0.5254237288135594, "med_abs": 9.950000000000001, "p90_abs": 45.500000000000014, "by_intent": {"lift_BEG_untimed": {"n": 5, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "pick+put_ACC_timed": {"n": 6, "ok": 0.0, "done": 1.0, "false_start": 1.0}, "pick+put_BEG_untimed": {"n": 5, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "pick_ACC_timed": {"n": 2, "ok": 0.0, "done": 1.0, "false_start": 1.0}, "place_ACC_timed": {"n": 10, "ok": 0.0, "done": 1.0, "false_start": 0.4}, "place_BEG_timed": {"n": 8, "ok": 0.0, "done": 1.0, "false_start": 1.0}, "place_BEG_untimed": {"n": 4, "ok": 1.0, "done": 1.0, "false_start": 0.0}, "tap_ACC_timed": {"n": 12, "ok": 0.0, "done": 0.5833333333333334, "false_start": 0.75}, "tap_BEG_timed": {"n": 4, "ok": 0.0, "done": 0.75, "false_start": 0.5}, "tap_BEG_untimed": {"n": 3, "ok": 1.0, "done": 1.0, "false_start": 0.0}}, "by_type": {"double": {"n": 11, "ok": 0.0}, "single": {"n": 20, "ok": 0.0}, "untimed": {"n": 17, "ok": 1.0}}, "ckpt": "runs/none_a/step_010000.pt", "suite": "mact", "sleep": 0, "replan": 10, "variant": "none", "mode": null, "fix_pose": 2, "seconds": 75}
+записано results/none_a_step_010000__mact__awake.json

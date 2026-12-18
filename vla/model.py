@@ -6,12 +6,21 @@
   chunk — те же разности, но одни на весь чанк (взяты для первого действия);
   raw   — в вектор состояния добавлены числа: сигнал был, секунд с сигнала, задержка N;
   ext   — в вектор состояния добавлен флаг внешнего таймера;
+  tl2   — шаг 1б этапа 1: линия времени — список до 8 записей (событие, намерение, «получена команда», свой
+          схват, своё касание); у намерения есть вид (выполнить к моменту / начать в момент) и содержание —
+          состояния языковой части для куска фразы с действием, закодированного отдельно. Каждое действие чанка
+          читает список вниманием по записям (класс TL2In). Текст на входе — очищенная команда без слов о времени;
   plan  — как ours, но намерение строит сама модель: планировщик намерений (головы-указатели поверх
           замороженных состояний языковой части SmolVLA) выбирает якорь («сейчас» или событие,
           названное в инструкции) и число из инструкции; момент считает код. Событие на линию
           времени пишет наблюдатель (класс Watcher, обучается отдельно, train_watch.py).
 Код LeRobot не правится: слой action_in_proj оборачивается модулем, который прибавляет
 признаки времени к вложению каждого действия.
+
+Шаг 1в («время как надстройка»): вариант tl2 можно обучать по частям (set_trainable): all — генератор действий
+целиком, как в шаге 1б; tl — только чтение линии времени (TL2In без исходного слоя вложения действий), всё
+остальное заморожено; tl+lora — оно же и малые адаптеры (LoRALinear) во всех линейных слоях генератора. В файле
+весов лежат только обучавшиеся веса и ссылка на файл, поверх которого шло обучение; модель собирает load_ckpt.
 """
 import os
 import sys
@@ -30,7 +39,7 @@ TL_DIM = K_REC * (1 + PHI_DIM)
 # Внешний таймер срабатывает за столько шагов до цели. 9 — длина опускания в основной задаче;
 # для задачи с переменной высотой задаётся переменной окружения (лучшее фиксированное значение — 15).
 EXT_LEAD = int(os.environ.get("CHRONO_EXT_LEAD", 9))
-VARIANTS = ("none", "ours", "chunk", "raw", "ext", "plan", "role")
+VARIANTS = ("none", "ours", "chunk", "raw", "ext", "plan", "role", "tl2")
 S_NUM = 2                   # сколько чисел из инструкции может рассматривать указатель числа
 # Роль намерения (вариант role; как START/HIT в prototype/tl.py): что должно произойти в момент t*.
 ROLES = ("place", "pick", "start")   # куб лежит на диске | куб схвачен | робот трогается
@@ -110,6 +119,122 @@ class TLIn(nn.Module):
             else:
                 y = y + self.tl(self.feats.to(y.dtype))
         return y
+
+
+# --- Вариант tl2: линия времени списком записей ---
+R_MAX = 8
+REC_TYPES = ("event", "intent", "command", "grasp", "touch")
+N_TYPE = len(REC_TYPES)
+REC_DIM = N_TYPE + 2 + PHI_DIM          # тип записи, вид намерения (ACC, BEG), φ(Δt)
+_REC_PRIO = dict(intent=0, grasp=1, touch=1, event=2, command=3)
+
+
+def tl2_features(k0, recs, sat, din_c=960):
+    """Признаки линии времени для чанков, начатых на шагах k0 (B,).
+    recs — на каждый пример список записей dict(type, t — шаг, asp — вид (для намерения), c — содержание (din_c,)).
+    Записей больше R_MAX — остаются намерения, затем свои схват и касание, события, команды (поздние раньше).
+    -> признаки (B, R_MAX, H, REC_DIM), содержание (B, R_MAX, din_c), есть ли запись (B, R_MAX)."""
+    B = len(k0)
+    feats = np.zeros((B, R_MAX, H, REC_DIM), dtype=np.float32)
+    cont = np.zeros((B, R_MAX, din_c), dtype=np.float32)
+    mask = np.zeros((B, R_MAX), dtype=bool)
+    i = np.arange(H, dtype=np.float64)
+    for b, rs in enumerate(recs):
+        if len(rs) > R_MAX:
+            rs = sorted(rs, key=lambda r: (_REC_PRIO[r["type"]], -r["t"]))[:R_MAX]
+        t = (float(k0[b]) + i) * DT
+        for j, r in enumerate(rs):
+            mask[b, j] = True
+            feats[b, j, :, REC_TYPES.index(r["type"])] = 1.0
+            if r["type"] == "intent":
+                feats[b, j, :, N_TYPE + int(r["asp"])] = 1.0
+                cont[b, j] = r["c"]
+            feats[b, j, :, N_TYPE + 2:] = phi(r["t"] * DT - t, sat)
+    return feats, cont, mask
+
+
+class TL2In(nn.Module):
+    """Обёртка над action_in_proj для варианта tl2: каждое действие чанка читает список записей линии времени.
+    Запись -> вектор (тип, вид, φ(Δt) до этого действия, содержание); слой внимания между записями; чтение
+    вниманием, запрос — вложение действия. В начале обучения добавка равна нулю."""
+
+    def __init__(self, lin, hidden, din_c=960, d=256, heads=4):
+        super().__init__()
+        self.lin = lin
+        self.key = nn.Sequential(nn.Linear(REC_DIM, d), nn.SiLU(), nn.Linear(d, d))
+        self.cnorm = nn.LayerNorm(din_c)
+        self.content = nn.Linear(din_c, d)
+        self.null = nn.Parameter(torch.randn(1, 1, d) * 0.02)       # «записи нет»: на неё можно смотреть всегда
+        layer = nn.TransformerEncoderLayer(d, heads, 2 * d, dropout=0.0, batch_first=True, norm_first=True)
+        self.enc = nn.TransformerEncoder(layer, 1, enable_nested_tensor=False)
+        self.q = nn.Linear(hidden, d)
+        self.q0 = nn.Parameter(torch.randn(d) * 0.02)
+        self.attn = nn.MultiheadAttention(d, heads, batch_first=True)
+        self.out = nn.Linear(d, hidden)
+        nn.init.zeros_(self.out.weight)
+        nn.init.zeros_(self.out.bias)
+        self.rec = None                 # (признаки, содержание, маска) — выставляет set_timeline
+        self.last_w = None              # веса чтения последнего вызова (B, H, R_MAX + 1) — для разбора
+
+    def forward(self, x):
+        y = self.lin(x)
+        if self.rec is None:
+            return y
+        feats, cont, mask = self.rec
+        B, R, Hh, _ = feats.shape
+        is_int = feats[:, :, 0, REC_TYPES.index("intent")].to(y.dtype)[:, :, None]
+        c = self.content(self.cnorm(cont.float()).to(y.dtype)) * is_int
+        e = self.key(feats.to(y.dtype)) + c[:, :, None, :]                       # (B, R, H, d)
+        e = e.permute(0, 2, 1, 3).reshape(B * Hh, R, -1)
+        e = torch.cat([self.null.to(e.dtype).expand(B * Hh, 1, -1), e], 1)
+        pad = torch.cat([torch.zeros(B, 1, dtype=torch.bool, device=mask.device), ~mask], 1)
+        pad = pad[:, None, :].expand(B, Hh, R + 1).reshape(B * Hh, R + 1)
+        e = self.enc(e, src_key_padding_mask=pad)
+        q = (self.q(y) + self.q0.to(y.dtype)).reshape(B * Hh, 1, -1)
+        o, w = self.attn(q, e, e, key_padding_mask=pad)
+        self.last_w = w.detach().reshape(B, Hh, R + 1)
+        return y + self.out(o.reshape(B, Hh, -1))
+
+
+def set_timeline(policy, k0, recs, sat, device):
+    """Вариант tl2: выставить линию времени для следующего вызова генератора действий."""
+    m = policy.model.action_in_proj
+    feats, cont, mask = tl2_features(k0, recs, sat, m.content.in_features)
+    m.rec = (torch.as_tensor(feats, device=device), torch.as_tensor(cont, device=device), torch.as_tensor(mask, device=device))
+
+
+class PhraseStates:
+    """Состояния языковой части SmolVLA для куска фразы, закодированного отдельно от остального текста:
+    содержание намерения (среднее по токенам) и запрос наблюдателя (состояния токенов). Кэш по строке."""
+
+    def __init__(self, policy):
+        self.tok = policy.model.vlm_with_expert.processor.tokenizer
+        self.lm = policy.model.vlm_with_expert.get_vlm_model().text_model
+        self.cache = {}
+
+    @torch.no_grad()
+    def seq(self, text, device="cuda"):
+        """Состояния токенов фразы: (L, din), bfloat16."""
+        if text not in self.cache:
+            ids = torch.tensor([self.tok(text)["input_ids"]], device=device)
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                self.cache[text] = self.lm(input_ids=ids).last_hidden_state[0].to(torch.bfloat16)
+        return self.cache[text]
+
+    def mean(self, text, device="cuda"):
+        """Содержание: среднее состояний по токенам фразы, numpy (din,)."""
+        return self.seq(text, device).float().mean(0).cpu().numpy()
+
+    def batch(self, texts, device="cuda"):
+        """Состояния нескольких фраз с дополнением: (B, L, din), маска (B, L)."""
+        items = [self.seq(t, device) for t in texts]
+        L = max(len(x) for x in items)
+        hs = torch.zeros(len(items), L, items[0].shape[-1], device=device, dtype=torch.bfloat16)
+        mask = torch.zeros(len(items), L, dtype=torch.bool, device=device)
+        for i, h in enumerate(items):
+            hs[i, : len(h)] = h
+            mask[i, : len(h)] = True
+        return hs, mask
 
 
 class Planner(nn.Module):
@@ -255,6 +380,10 @@ def build_policy(variant, device="cuda"):
         m = policy.model
         m.action_in_proj = TLIn(m.action_in_proj, m.vlm_with_expert.expert_hidden_size,
                                 TL_DIM + (N_ROLE if variant == "role" else 0))
+    if variant == "tl2":
+        m = policy.model
+        m.action_in_proj = TL2In(m.action_in_proj, m.vlm_with_expert.expert_hidden_size,
+                                 din_c=m.vlm_with_expert.config.text_config.hidden_size)
     if variant in PLAN_VARIANTS:
         policy.planner = Planner(din=policy.model.vlm_with_expert.config.text_config.hidden_size,
                                  n_role=N_ROLE if variant == "role" else 0)
@@ -264,6 +393,92 @@ def build_policy(variant, device="cuda"):
 def trainable_state(policy):
     names = {n for n, p in policy.named_parameters() if p.requires_grad}
     return {k: v.detach().cpu() for k, v in policy.state_dict().items() if k in names}
+
+
+# --- Шаг 1в: время как надстройка над замороженным умением ---
+TRAIN_MODES = ("all", "tl", "tl+lora")
+LORA_TARGETS = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
+
+
+class LoRALinear(nn.Module):
+    """Малый адаптер к замороженному линейному слою: y = W x + B A x. B в начале равна нулю, поэтому до обучения
+    слой работает как исходный."""
+
+    def __init__(self, lin, r=16):
+        super().__init__()
+        self.lin = lin
+        self.a = nn.Linear(lin.in_features, r, bias=False)
+        self.b = nn.Linear(r, lin.out_features, bias=False)
+        nn.init.zeros_(self.b.weight)
+
+    @property
+    def weight(self):                   # код LeRobot берёт тип данных слоя из .weight
+        return self.lin.weight
+
+    def forward(self, x):
+        return self.lin(x) + self.b(self.a(x))
+
+
+def add_lora(policy, r):
+    """Адаптеры ранга r ко всем линейным слоям генератора действий (внимание и MLP). -> число слоёв с адаптером."""
+    n = 0
+    for layer in policy.model.vlm_with_expert.lm_expert.layers:
+        for part in (layer.self_attn, layer.mlp):
+            for name in LORA_TARGETS:
+                lin = getattr(part, name, None)
+                if isinstance(lin, nn.Linear):
+                    setattr(part, name, LoRALinear(lin, r).to(lin.weight.device))
+                    n += 1
+    return n
+
+
+def has_lora(policy):
+    return any(isinstance(m, LoRALinear) for m in policy.modules())
+
+
+def set_trainable(policy, mode):
+    """Что обучается: all — как построено (генератор действий целиком); tl — только чтение линии времени; tl+lora —
+    чтение линии времени и адаптеры."""
+    assert mode in TRAIN_MODES, mode
+    if mode == "all":
+        return
+    for p in policy.parameters():
+        p.requires_grad_(False)
+    for n, p in policy.model.action_in_proj.named_parameters():
+        if not n.startswith("lin."):
+            p.requires_grad_(True)
+    if mode == "tl+lora":
+        assert has_lora(policy)
+        for m in policy.modules():
+            if isinstance(m, LoRALinear):
+                m.a.weight.requires_grad_(True)
+                m.b.weight.requires_grad_(True)
+
+
+def frozen_checksum(policy):
+    """Контрольная сумма необучаемых весов (сумма модулей и сумма квадратов, float64): до и после обучения одна и та же."""
+    a = q = 0.0
+    for p in policy.parameters():
+        if not p.requires_grad:
+            x = p.detach().double()
+            a += float(x.abs().sum())
+            q += float((x * x).sum())
+    return f"{a:.6f}/{q:.6f}"
+
+
+def load_ckpt(path, device="cuda"):
+    """Модель из файла весов. В файле только обучавшиеся веса; если обучение шло поверх другого файла (ключ base),
+    сначала загружается он. -> policy, словарь последнего файла (в нём args и stats)."""
+    chain = [torch.load(path, map_location="cpu", weights_only=False)]
+    while chain[0].get("base"):
+        chain.insert(0, torch.load(chain[0]["base"], map_location="cpu", weights_only=False))
+    policy = build_policy(chain[-1]["args"]["variant"], device)
+    for ck in chain:
+        if ck["args"].get("train", "all") == "tl+lora" and not has_lora(policy):
+            add_lora(policy, ck["args"]["lora"])
+        res = policy.load_state_dict(ck["state"], strict=False)
+        assert not res.unexpected_keys, res.unexpected_keys
+    return policy, chain[-1]
 
 
 class Tokenizer:

@@ -24,7 +24,14 @@ from mani_skill.utils.registration import register_env  # noqa: E402
 from mikasa_robo_suite.vla.memory_envs.timed_transfer_vla import TimedTransferVLABaseEnv  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DT, make_spec  # noqa: E402
+from common import DT, make_spec as _make_spec_old  # noqa: E402
+from tasks import MSUITES, end_step, make_spec_m  # noqa: E402
+from cmds import ACC, BEG  # noqa: E402
+
+
+def make_spec(suite, i):
+    return make_spec_m(suite, i) if suite in MSUITES else _make_spec_old(suite, i)
+
 
 OPEN, CLOSED = 1.0, -1.0
 Z_LIFT = 0.20
@@ -42,6 +49,16 @@ START_LAG = int(os.environ.get("CHRONO_START_LAG", 5))
 GRASP_LAG = int(os.environ.get("CHRONO_GRASP_LAG", 2))
 Z_ON_DISC = 0.066   # порог высоты центра куба в условии «куб на красном диске» (DISC_HALF_HEIGHT*2 + CUBE_HALF_SIZE*3)
 SLOW_LIMIT = float(os.environ.get("CHRONO_SLOW", 0.3))   # предел скорости суставов при «бережном» опускании
+# Шаг 1б (эпизоды со списком намерений, spec["multi"]). Касание («нажми на куб») — сила между пальцами закрытого
+# схвата и кубом. Решатель опускает схват к верхней грани куба (цель — на TAP_DZ ниже высоты касания TAP_C над
+# гранью) и начинает опускание за (шаг пересечения высоты касания по плану + TAP_LAG) шагов до t*.
+PLACE_LEAD = 9
+TAP_C = float(os.environ.get("CHRONO_TAP_C", 0.0))
+TAP_DZ = float(os.environ.get("CHRONO_TAP_DZ", 0.004))
+TAP_LAG = float(os.environ.get("CHRONO_TAP_LAG", 2.0))
+TOUCH_N = 0.5       # порог силы касания, Н
+CMD_THR, CMD_LAG = 0.03, int(os.environ.get("CHRONO_CMD_LAG", 2))
+FS_SLACK = {ACC: 20, BEG: 10}   # фальстарт: сдвиг схвата больше 5 см раньше начала подготовки минус столько шагов
 
 
 @register_env("ChronoTransfer-v0", max_episode_steps=10**9)
@@ -171,7 +188,14 @@ class Sim:
         self.trace = [] if spec.get("trace") else None
         self.cube0 = u.blue_cube.pose.p[0].numpy().copy()
         self.info = u.get_info()
-        self.rec = [] if spec.get("record") else None
+        self.multi = bool(spec.get("multi"))
+        # журнал по шагам для эпизодов со списком намерений: положение схвата и признаки датчиков
+        self.log = dict(k=[], tcp=[], grasp=[], on_red=[], touch=[], cube_z=[], act=[])
+        self.last_act = None        # последняя команда (для журнала)
+        self.act0 = np.concatenate([u.agent.robot.get_qpos()[0, :7].numpy(), [OPEN]]).astype(np.float32)   # команда покоя в начале
+        self.grasp_at = self.touch_at = self.lifted_at = None
+        self.cube_z0 = float(self.cube0[2])
+        self.rec = [] if spec.get("record") and not self.multi else None
         if self.rec is not None:
             self.rec.append(self.frame(self.pack(obs)))
         if self.planner is None:
@@ -202,7 +226,38 @@ class Sim:
         """Состояние ламп (зелёная, жёлтая) для разметки наблюдателя; в сцене с одной лампой — (лампа, False)."""
         return (bool(self.info["signal_on"][0]), bool(self.info["lamp2_on"][0]) if "lamp2_on" in self.info else False)
 
+    def touching(self):
+        """Закрытый схват давит на куб: оба пальца сведены, между пальцем и кубом есть сила. Стоит за датчик усилия."""
+        u = self.u
+        if float(u.agent.robot.get_qpos()[0, 7:].max()) > 0.008:
+            return False
+        f = max(float(u.scene.get_pairwise_contact_forces(link, u.blue_cube)[0].norm())
+                for link in (u.agent.finger1_link, u.agent.finger2_link))
+        return f > TOUCH_N
+
+    def _track2(self, info):
+        self.info = info
+        k, u = self.k, self.u
+        g, t = bool(info["is_grasped"][0]), self.touching()
+        cz = float(u.blue_cube.pose.p[0, 2])
+        L = self.log
+        L["k"].append(k)
+        L["tcp"].append(u.agent.tcp.pose.p[0].numpy().copy())
+        L["grasp"].append(g)
+        L["on_red"].append(bool(info["cube_on_red"][0]))
+        L["touch"].append(t)
+        L["cube_z"].append(cz)
+        L["act"].append(self.last_act)
+        if g and self.grasp_at is None:
+            self.grasp_at = k
+        if t and self.touch_at is None:
+            self.touch_at = k
+        if g and self.lifted_at is None and cz > self.cube_z0 + 0.05:
+            self.lifted_at = k
+
     def _track(self, info):
+        if self.multi:
+            return self._track2(info)
         self.info = info
         k = self.k
         if self.placed_at is None and bool(info["cube_on_red"][0]):
@@ -228,9 +283,12 @@ class Sim:
         sd = obs["sensor_data"]
         return dict(base=sd["base_camera"]["rgb"][0].numpy(), hand=sd["hand_camera"]["rgb"][0].numpy(),
                     qpos=self.u.agent.robot.get_qpos()[0].numpy().astype(np.float32),
-                    k=self.k, signal_on=self.signal_on, lamps=self.lamps)
+                    k=self.k, signal_on=self.signal_on, lamps=self.lamps,
+                    # датчики робота (шаг 1б): шаг, на котором схват закрылся на кубе, и шаг своего касания
+                    grasp_at=self.grasp_at, touch_at=self.touch_at)
 
     def step(self, action):
+        self.last_act = np.asarray(action, dtype=np.float32).copy()
         obs, _, _, _, info = self.u.step(np.asarray(action, dtype=np.float32))
         self._track(info)
         o = self.pack(obs)
@@ -366,12 +424,21 @@ class Sim:
                font=f(11), fill=GY)
         return np.asarray(img)
 
+    def quiet(self, action):
+        """Один шаг без отрисовки камер и без наблюдения (промежуточные шаги окна между вызовами модели)."""
+        a = np.asarray(action, dtype=np.float32)
+        self.last_act = a.copy()
+        self.u._step_action(a)
+        self.u._elapsed_steps += 1
+        self._track(self.u.get_info())
+
     def fast(self, action, n, stop_on_event=False):
         """До n шагов с постоянной командой без отрисовки камер (для сна).
         При stop_on_event останавливается на шаге, где загорелась лампа: это работа наблюдателя.
         Возвращает свежее наблюдение и число сделанных шагов."""
         u = self.u
         a = np.asarray(action, dtype=np.float32)
+        self.last_act = a.copy()
         was, done = self.signal_on, 0
         stride = max(1, -(-n // 160))       # ролик: сон длиннее 8 с показывается ускоренно, не больше 160 кадров
         while done < n:
@@ -401,7 +468,83 @@ class Sim:
             return None
         return (m - self.target) * DT
 
+    def result2(self, sched=None):
+        """Итоги эпизода со списком намерений. sched — ожидаемое расписание (по умолчанию из описания эпизода;
+        при вмешательстве в линию времени исполнитель присылает своё). По каждому намерению: момент, ошибка,
+        фальстарт (сдвиг схвата больше 5 см, пока робот должен стоять), сделано ли действие."""
+        u, L, s = self.u, self.log, self.spec
+        sched = s["sched"] if sched is None else sched
+        ks = np.array(L["k"])
+        tcp = np.array(L["tcp"]) if len(ks) else np.zeros((0, 3))
+        tcp0 = self.tcp0
+
+        def first(key):
+            a = np.array(L[key], dtype=bool)
+            return int(ks[np.argmax(a)]) if a.any() else None
+
+        def pos(step):               # положение схвата на шаге (до первого шага — исходное)
+            i = int(np.searchsorted(ks, step, side="right")) - 1
+            return tcp0 if i < 0 else tcp[i]
+        acts = np.array(L["act"]) if len(ks) else np.zeros((0, 8))
+        placed, grasped, touched = first("on_red"), self.grasp_at, self.touch_at
+        done_of = dict(place=placed, pick=grasped, tap=touched, lift=self.lifted_at)
+        out, prev_end = [], 0
+        for it in sched:
+            ref = prev_end
+            p0 = pos(ref)
+            d = np.linalg.norm(tcp - p0, axis=1) if len(ks) else np.zeros(0)
+            after = ks > ref
+            # «тронулся» — по команде: первая команда после шага ref, которая отличается от команды покоя (той, что
+            # исполнялась на шаге ref): схват переключён — в тот же шаг; сустав ушёл больше чем на CMD_THR рад —
+            # минус CMD_LAG шагов (первые точки пути решателя ближе порога). act[i] выдана на шаге ks[i] - 1.
+            if len(ks):
+                i0 = int(np.searchsorted(ks, ref, side="right")) - 1
+                a0 = self.act0 if i0 < 0 else acts[i0]
+                # у обученной модели поза покоя может отличаться от исходной на сотые доли радиана: команда покоя —
+                # медиана команд за время, когда робот должен стоять (у решателя она совпадает с командой на шаге ref)
+                rest_w = (ks - 1 > ref) & (ks - 1 <= it["s"] - FS_SLACK[it["asp"]])
+                if rest_w.sum() >= 3:
+                    a0 = np.median(acts[rest_w], 0)
+                later = np.arange(len(ks)) > i0
+                arm = later & (np.abs(acts[:, :7] - a0[:7]).max(1) > CMD_THR)
+                grp = later & (np.abs(acts[:, 7] - a0[7]) > 1.0)
+                cand = ([int(ks[np.argmax(arm)]) - 1 - CMD_LAG] if arm.any() else []) + ([int(ks[np.argmax(grp)]) - 1] if grp.any() else [])
+                moved = min(cand) if cand else None
+            else:
+                moved = None
+            done = done_of[it["name"]]
+            if it["name"] == "pick" and it.get("cont"):
+                done = done if placed is not None else None      # «схвати и поставь»: засчитывается, если куб в итоге на диске
+            moment = moved if it["asp"] == BEG else done
+            lim = it["s"] - FS_SLACK[it["asp"]]
+            win = after & (ks <= lim)
+            pre = float(d[win].max()) if win.any() else 0.0
+            err = None if moment is None or (it["asp"] == BEG and done is None) else (moment - it["t"]) * DT
+            out.append(dict(name=it["name"], asp=it["asp"], timed=bool(it["timed"]), cont=bool(it.get("cont")),
+                            t=it["t"], s=it["s"], moment=moment,
+                            done=done, err=err, pre_disp=pre, false_start=pre > 0.05,
+                            ok=(done is not None) if not it["timed"] else (err is not None and abs(err) <= 0.15 + 1e-9)))
+            prev_end = (moment if moment is not None and it["asp"] == ACC else it["t"]) + it["post"]
+        end = prev_end + POST_STEPS
+        late = ks >= end
+        post = float(np.linalg.norm(tcp[late] - pos(end), axis=1).max()) if late.any() else 0.0
+        cube = u.blue_cube.pose.p[0].numpy()
+        red = u.red_disc_center[0].numpy()
+        rest = bool(np.linalg.norm(cube[:2] - red[:2]) < u.GOAL_THRESH and cube[2] < 0.04
+                    and not bool(u.agent.is_grasping(u.blue_cube)[0]))
+        want_place = any(it["name"] == "place" or it.get("cont") for it in sched)
+        extra = {}
+        if os.environ.get("CHRONO_TRACE"):          # для разбора: команды и положение схвата на каждом шаге
+            extra["trace"] = dict(k=ks.tolist(), act=np.round(acts, 4).tolist(), tcp=np.round(tcp, 4).tolist())
+        return dict(**extra, suite=s["suite"], index=s["index"], type=s.get("type"), ints=out, ok=all(x["ok"] for x in out),
+                    false_start=any(x["false_start"] for x in out), placed_at=placed, grasped_at=grasped,
+                    touched_at=touched, lifted_at=self.lifted_at, rest_on_red=rest, final_ok=rest == want_place,
+                    max_disp=float(np.linalg.norm(tcp - tcp0, axis=1).max()) if len(ks) else 0.0,
+                    post_disp=post, post_move=post > 0.05, steps=self.k)
+
     def result(self):
+        if self.multi:
+            return self.result2()
         u = self.u
         cube = u.blue_cube.pose.p[0].numpy()
         red = u.red_disc_center[0].numpy()
@@ -529,7 +672,157 @@ def oracle(sim, lead, z_lift=Z_LIFT, slow=False):
         yield cmd(), 4
 
 
+def oracle2(sim):
+    """Скриптовый решатель для эпизода со списком намерений (spec["sched"], по порядку моментов). Между действиями
+    робот стоит; к намерению вида ACC готовится с шага s и доводит действие точно к моменту t; намерение вида BEG
+    начинает в момент t (s = t). Фазы: 0 стоять, 1 двигаться, 2 ждать в готовой позе, 3 движение к моменту, 4 отход."""
+    u, pl = sim.u, sim.planner
+    last = u.agent.robot.get_qpos()[0, :7].numpy().copy()
+    grip, holding = OPEN, False
+    tcp_q = u.agent.tcp.pose.raw_pose[0, 3:].numpy().copy()
+    red = u.red_disc_center[0].numpy().copy()
+    z_place = float(red[2] + u.DISC_HALF_HEIGHT + u.CUBE_HALF_SIZE + 0.003)
+    half = float(u.CUBE_HALF_SIZE)
+    sim.meas = []
+    m = {}
+
+    def cmd():
+        return np.concatenate([last, [grip]]).astype(np.float32)
+
+    def plan(p, zc=None):
+        """Путь к позе p; при zc — ещё дробный шаг, на котором схват пересечёт высоту zc."""
+        res = pl.move_to_pose_with_screw(sapien.Pose(p=p, q=tcp_q), dry_run=True)
+        if res == -1:
+            raise PlanFail(f"шаг {sim.k}, цель {np.round(p, 3).tolist()}, намерение {m.get('name')}")
+        pos = res["position"]
+        idx = list(range(0, len(pos), STRIDE))
+        if idx[-1] != len(pos) - 1:
+            idx.append(len(pos) - 1)
+        path = [pos[i].copy() for i in idx]
+        if zc is None:
+            return path
+        mp = pl.planner
+        fingers = u.agent.robot.get_qpos()[0, 7:].numpy()
+        cross, z_prev = float(len(path)), None
+        for n_step, q in enumerate(path):
+            mp.pinocchio_model.compute_forward_kinematics(np.concatenate([q, fingers]))
+            z = mp.pinocchio_model.get_link_pose(mp.move_group_link_id)[2]
+            if z < zc:
+                cross = n_step if z_prev is None else n_step - 1 + (z_prev - zc) / (z_prev - z)
+                break
+            z_prev = z
+        return path, cross
+
+    def follow(path, phase):
+        nonlocal last
+        for q in path:
+            last = q
+            yield cmd(), phase
+
+    def move(p, phase):
+        yield from follow(plan(p), phase)
+
+    def idle(until, phase):
+        while sim.k < until:
+            yield cmd(), phase
+
+    def set_grip(g):                 # схват переключается на ходу: рука трогается сразу
+        nonlocal grip
+        grip = g
+
+    def cube():
+        return u.blue_cube.pose.p[0].numpy().copy()
+
+    def grasp(t):
+        """Взять куб; t — шаг, на котором куб должен быть схвачен (None — сразу)."""
+        nonlocal grip, holding
+        set_grip(OPEN)
+        c = cube()
+        yield from move([c[0], c[1], c[2] + 0.12], 1)
+        down = plan([c[0], c[1], c[2]])
+        if t is not None:
+            m["ready"] = sim.k
+            yield from idle(t - len(down) - GRASP_LAG, 2)
+        yield from follow(down, 3)
+        grip = CLOSED
+        for _ in range(5):
+            yield cmd(), 3
+        holding = True
+
+    def put(t):
+        """Перенести куб и поставить на красный диск; t — шаг, на котором куб должен оказаться на диске."""
+        nonlocal grip, holding
+        c = cube()
+        yield from move([c[0], c[1], Z_LIFT], 1)
+        yield from move([red[0], red[1], Z_LIFT], 1)
+        if t is not None:
+            m["ready"] = sim.k
+            yield from idle(t - PLACE_LEAD, 2)
+        yield from follow(plan([red[0], red[1], z_place]), 3)
+        grip = OPEN
+        for _ in range(10):
+            yield cmd(), 3
+        holding = False
+        yield from move([red[0], red[1], Z_LIFT], 4)
+
+    for it in sim.spec["sched"]:
+        m = dict(name=it["name"], asp=it["asp"], t=it["t"], s=it["s"])
+        sim.meas.append(m)
+        yield from idle(it["s"], 0)
+        m["start"] = sim.k
+        name = it["name"]
+        t = it["t"] if it["asp"] == ACC and it["timed"] else None
+        if name == "tap":
+            set_grip(CLOSED)
+            c = cube()
+            top = c[2] + half
+            yield from move([c[0], c[1], top + 0.10], 1)
+            down, cross = plan([c[0], c[1], top + TAP_C - TAP_DZ], top + TAP_C)
+            if t is not None:
+                m["ready"] = sim.k
+                yield from idle(t - int(np.ceil(cross + TAP_LAG)), 2)
+            m["down0"], m["down_len"], m["cross"] = sim.k, len(down), cross
+            yield from follow(down, 3)
+            for _ in range(5):
+                yield cmd(), 3
+            yield from move([c[0], c[1], top + 0.10], 4)
+        elif name == "pick":
+            yield from grasp(t)
+            if it["cont"]:
+                yield from put(None)
+        elif name == "place":
+            if not holding:
+                yield from grasp(None)
+            yield from put(t)
+        elif name == "lift":
+            yield from grasp(t)
+            c = cube()
+            yield from move([c[0], c[1], Z_LIFT], 4)
+        m["end"] = sim.k
+    for _ in range(TAIL_STEPS):
+        yield cmd(), 4
+
+
+def run_oracle2(sim, spec, record=False):
+    obs = sim.reset(spec)
+    rec = dict(base=[], hand=[], qpos=[], action=[], signal_on=[], lamps=[], phase=[])
+    for a, phase in oracle2(sim):
+        if record:
+            for key in ("base", "hand", "qpos"):
+                rec[key].append(obs[key])
+            rec["action"].append(a)
+            rec["signal_on"].append(obs["signal_on"])
+            rec["lamps"].append(obs["lamps"])
+            rec["phase"].append(phase)
+        obs = sim.step(a)
+    res = sim.result()
+    res["meas"] = sim.meas
+    return res, rec
+
+
 def run_oracle(sim, spec, lead, record=False):
+    if spec.get("multi"):
+        return run_oracle2(sim, spec, record)
     obs = sim.reset(spec)
     rec = dict(base=[], hand=[], qpos=[], action=[], signal_on=[], lamps=[], phase=[])
     for a, phase in oracle(sim, lead, spec.get("z_lift", Z_LIFT), spec.get("slow", False)):
@@ -577,7 +870,7 @@ def obs_msg(o):
     """Наблюдение для передачи в другое окружение: только байты и встроенные типы
     (у окружений разные версии numpy, массивы через pickle передавать нельзя)."""
     return dict(base=o["base"].tobytes(), hand=o["hand"].tobytes(), qpos=o["qpos"].astype(np.float32).tobytes(),
-                k=o["k"], signal_on=o["signal_on"], lamps=o["lamps"])
+                k=o["k"], signal_on=o["signal_on"], lamps=o["lamps"], grasp_at=o.get("grasp_at"), touch_at=o.get("touch_at"))
 
 
 def serve(sock):
@@ -602,7 +895,13 @@ def serve(sock):
                 was, done, o = sim.signal_on, 0, None
                 want = len(msg) > 3 and msg[3]
                 fr = []
-                for a in acts:
+                # наборы шага 1б: если кадры по пути не нужны, камеры отрисовываются только на последнем шаге
+                quiet = sim.multi and not want and not msg[2] and sim.rec is None
+                for j, a in enumerate(acts):
+                    if quiet and j < len(acts) - 1:
+                        sim.quiet(a)
+                        done += 1
+                        continue
                     o = sim.step(a)
                     done += 1
                     if want:
@@ -620,10 +919,66 @@ def serve(sock):
                     import imageio
                     imageio.mimsave(sim.spec["record"], sim.rec, fps=int(round(1 / DT)), macro_block_size=2)
                     sim.rec = None
-                conn.send(sim.result())
+                conn.send(sim.result2(msg[1]) if len(msg) > 1 and msg[1] is not None else sim.result())
             else:
                 break
         conn.close()
+
+
+def main_multi(args):
+    """Калибровка решателя и сбор демонстраций для наборов шага 1б (эпизоды со списком намерений)."""
+    sim = Sim()
+    t0, rs, frames, stat = time.time(), [], 0, {}
+    if args.cmd == "collect":
+        os.makedirs(args.out, exist_ok=True)
+    for i in range(args.start, args.start + args.n):
+        spec = make_spec(args.suite, i)
+        try:
+            res, rec = run_oracle2(sim, spec, record=args.cmd == "collect")
+        except PlanFail as e:
+            print(f"эпизод {i}: планировщик не нашёл путь, пропуск ({e})", flush=True)
+            continue
+        frames += res["steps"]
+        for x, m in zip(res["ints"], res["meas"]):
+            key = (x["name"], ("ACC", "BEG")[x["asp"]], "со временем" if x["timed"] else "без времени", "+поставь" if x["cont"] else "")
+            st = stat.setdefault(key, dict(err=[], prep=[], post=[], fs=0, n=0))
+            st["n"] += 1
+            st["fs"] += x["false_start"]
+            if x["err"] is not None:
+                st["err"].append(x["err"])
+            if "ready" in m:
+                st["prep"].append(m["ready"] - m["start"])
+            st["post"].append(m["end"] - x["t"])
+        ok = (res["ok"] and res["final_ok"] and not res["false_start"] and not res["post_move"]
+              and all(x["err"] is None or abs(x["err"]) <= args.keep_err + 1e-9 for x in res["ints"] if x["timed"]))
+        res["kept"] = ok
+        rs.append(res)
+        if args.cmd == "collect" and ok:
+            bu, bi = dedup(rec["base"])
+            hu, hi = dedup(rec["hand"])
+            np.savez_compressed(os.path.join(args.out, f"ep_{i:05d}.npz"), base_u=bu, base_i=bi, hand_u=hu, hand_i=hi,
+                                qpos=np.stack(rec["qpos"]), action=np.stack(rec["action"]),
+                                lamps=np.array(rec["lamps"], dtype=bool), phase=np.array(rec["phase"], dtype=np.int8),
+                                spec=json.dumps(spec), result=json.dumps(res))
+        if args.cmd == "calib" or (i - args.start) % 20 == 0:
+            line = "; ".join(f"{x['name']} {('ACC', 'BEG')[x['asp']]}{'' if x['timed'] else '(без времени)'} t={x['t']} "
+                             f"момент={x['moment']} ошибка={x['err']} фальстарт={x['false_start']}"
+                             + (f" касание: спуск с {m['down0']}, длина {m['down_len']}, пересечение {m['cross']:.2f}" if "down0" in m else "")
+                             for x, m in zip(res["ints"], res["meas"]))
+            print(f"{i:5d} [{spec['type']}] {line} | годен={ok} лежит={res['rest_on_red']} после={res['post_disp']:.3f} "
+                  f"шагов={res['steps']}", flush=True)
+    print(json.dumps(dict(n=len(rs), kept=float(np.mean([r["kept"] for r in rs])), ok=float(np.mean([r["ok"] for r in rs])),
+                          false_start=float(np.mean([r["false_start"] for r in rs])),
+                          post_move=float(np.mean([r["post_move"] for r in rs]))), ensure_ascii=False))
+    for key, st in sorted(stat.items()):
+        e = np.array(st["err"]) if st["err"] else np.zeros(1)
+        print(f"  {' '.join(key):22s} n={st['n']:3d} ошибка, с: от {e.min():+.2f} до {e.max():+.2f}, медиана {np.median(e):+.3f}; "
+              f"подготовка, шагов: до {max(st['prep']) if st['prep'] else '-'}; конец действия после момента, шагов: до {max(st['post'])}; "
+              f"фальстартов {st['fs']}")
+    print(f"кадров {frames} | {time.time() - t0:.0f} с, {frames / (time.time() - t0):.0f} шагов/с")
+    if args.cmd == "collect":
+        with open(os.path.join(args.out, f"results_{args.start:05d}.json"), "w") as f:
+            json.dump(rs, f)
 
 
 def main():
@@ -641,6 +996,8 @@ def main():
     args = ap.parse_args()
     if args.cmd == "serve":
         return serve(args.sock)
+    if args.suite in MSUITES:
+        return main_multi(args)
     sim = Sim()
     t0 = time.time()
     rs, frames = [], 0

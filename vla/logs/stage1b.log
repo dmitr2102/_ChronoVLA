@@ -1,0 +1,33 @@
+18:10 tl2_a готов
+18:21 tl2_m2held: записано results/tl2_a_step_010000__m2held__awake_self.json
+18:31 tl2_mc2held: записано results/tl2_a_step_010000__mc2held__awake_self.json
+18:39 tl2_m1seen: записано results/tl2_a_step_010000__m1seen__awake_self.json
+18:47 tl2_m1held: записано results/tl2_a_step_010000__m1held__awake_self.json
+18:56 tl2_m1w600: записано results/tl2_a_step_010000__m1w600__sleep_self.json
+19:01 tl2_mshift_base: записано results/tl2_a_step_010000__mshift__awake_self.json
+19:07 tl2_mshift_0p: записано results/tl2_a_step_010000__mshift__awake_self_shift0p2.json
+19:13 tl2_mshift_1m: записано results/tl2_a_step_010000__mshift__awake_self_shift1m2.json
+19:19 tl2_mswap_base: записано results/tl2_a_step_010000__mswap__awake_self.json
+19:30 tl2_mswap: записано results/tl2_a_step_010000__mswap__awake_self_swap.json
+19:37 tl2_m1seen_erase: записано results/tl2_a_step_010000__m1seen__awake_self_erase.json
+19:39 tl2_muntimed_erase: записано results/tl2_a_step_010000__muntimed__awake_self_erase.json
+19:48 tl2_m2w600: записано results/tl2_a_step_010000__m2w600__sleep_self.json
+19:55 tl2_mc2w600: записано results/tl2_a_step_010000__mc2w600__sleep_self.json
+20:02 tl2_m2held_sleep: записано results/tl2_a_step_010000__m2held__sleep_self.json
+20:07 tl2_m1seen_sleep: записано results/tl2_a_step_010000__m1seen__sleep_self.json
+20:10 tl2_mact: записано results/tl2_a_step_010000__mact__awake_self.json
+20:14 tl2_mseen: записано results/tl2_a_step_010000__mseen__awake_self.json
+20:16 tl2_m2held_oracle: записано results/tl2_a_step_010000__m2held__awake_oracle.json
+20:19 tl2_m2held_fix1: записано results/tl2_a_step_010000__m2held__awake_self_fix1.json
+20:21 tl2_m2held_fix0: записано results/tl2_a_step_010000__m2held__awake_self_fix0.json
+20:21 проверки tl2_a закончены
+20:26 none_m2held: записано results/none_a_step_010000__m2held__awake.json
+20:29 none_mc2held: записано results/none_a_step_010000__mc2held__awake.json
+20:32 none_m1seen: записано results/none_a_step_010000__m1seen__awake.json
+20:33 none_m1held: записано results/none_a_step_010000__m1held__awake.json
+20:35 none_mseen: записано results/none_a_step_010000__mseen__awake.json
+20:36 none_mact: записано results/none_a_step_010000__mact__awake.json
+20:37 none_muntimed: записано results/none_a_step_010000__muntimed__awake.json
+20:37 stage1b: готово
+20:41 stage1b_extra: готово
+20:41 stage1b_extra2: готово
